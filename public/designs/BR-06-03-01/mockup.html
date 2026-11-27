@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รอบสั่งซื้อและจัดส่ง</title>
+
+<style>
+:root{--bg:#eff8ff;--card:#fff;--head:#f5fbff;--line:#dcecf8;--field:#eef8ff;--fline:#c9e4f7;--text:#1f2d3d;--sub:#5b7089;--pri:#38a3ee;--pri-d:#1470b8;--ok:#17864a;--ok-bg:#e3f8ec;--warn:#9a5700;--warn-bg:#fff5dc;--warn-line:#f5cf7a;--bad:#d4234a;--bad-bg:#ffeef1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'IBM Plex Sans Thai',sans-serif}
+button,input,select{font:inherit;color:inherit}
+.top{background:#fff;padding:12px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.top span{color:var(--sub);font-weight:400}
+.demo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#1f2d3d;color:#fff;padding:7px 20px;font-size:13px}
+.demo button{background:transparent;color:#fff;border:1px solid #5b7089;border-radius:8px;padding:3px 12px;cursor:pointer}
+.demo button.on{background:#fff;color:#1f2d3d}
+main{padding:16px 20px 40px}
+h1{font-size:19px;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.ch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--head);border-bottom:1px solid var(--line)}
+.ch h2{font-size:16px;margin:0 auto 0 0}
+.cb{padding:14px 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-bottom:2px}
+.f{flex:1;min-width:180px}
+input[type=text],input[type=time],input[type=date],select{width:100%;height:38px;background:var(--field);border:1px solid var(--fline);border-radius:10px;padding:0 10px}
+input:disabled,select:disabled{opacity:.55}
+.ro{min-height:38px;display:flex;align-items:center;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.btn{height:38px;border:1px solid var(--fline);background:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.del{color:var(--bad)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+:focus-visible{outline:2px solid var(--pri-d);outline-offset:1px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--sub);background:var(--head);font-weight:600;vertical-align:bottom}
+th select,th input{display:block;height:32px;margin-top:3px;font-weight:400;min-width:110px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;background:#e6f4fe;color:var(--pri-d)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.off{background:#eef1f4;color:var(--sub)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:8px;min-width:790px}
+.day{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;font-size:12.5px}
+.day>b{display:block;font-size:13px;margin-bottom:4px}
+.ev{border-radius:7px;padding:3px 7px;margin-top:4px}
+.ev.o{background:#e6f4fe;color:var(--pri-d)}.ev.d{background:var(--ok-bg);color:var(--ok)}
+.note{font-size:13px;color:var(--sub)}
+.alert{display:flex;gap:12px;border-radius:12px;padding:12px 16px;margin-bottom:14px;border:1px solid}
+.alert i{font-style:normal;font-size:20px;line-height:1.3}
+.alert.ok{background:var(--ok-bg);border-color:#a8e3c0;color:#0f6336}
+.alert.warn{background:var(--warn-bg);border-color:var(--warn-line);color:#7a4500}
+.alert b{display:block;font-size:15px}
+.ov{position:fixed;inset:0;background:#0f1e2d80;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal{background:#fff;border-radius:16px;width:min(940px,100%);max-height:92vh;display:flex;flex-direction:column}
+.modal.narrow{width:min(500px,100%)}
+.modal header,.modal footer{padding:13px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.modal footer{border:0;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal .body{padding:14px 18px;overflow:auto}
+.checks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.checks label{border:1px solid var(--fline);border-radius:10px;padding:5px 12px;color:var(--text);cursor:pointer;margin:0}
+.err{color:var(--bad);font-weight:500;margin-top:8px;white-space:pre-line}
+code{font-size:12.5px;background:#eef1f4;padding:1px 5px;border-radius:5px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+</head>
+<body>
+<div class="top">03018 : BK Srinakarin KM.10 (OB)</div>
+<nav class="demo">มุมมองตัวอย่าง:
+  <button data-view="setup">1. ตั้งค่ารอบ (ข้อมูลผู้จำหน่าย)</button>
+  <button data-view="po">2. เปิดใบสั่งซื้อ</button>
+  <button data-view="staging">3. Data Staging View</button>
+  <button data-view="news">4. ข่าวสารแจ้งเตือน</button>
+  <button data-view="mail">5. อีเมลแจ้งเตือน</button>
+</nav>
+<main id="app"></main>
+<div id="modal"></div>
+
+<script>
+const DAYS=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const ORDER=[1,2,3,4,5,6,0];
+// ข้อมูลสาขาอื่นนอกจาก 03018 และรอบทั้งหมดเป็นข้อมูลสมมติ
+const BRANCHES={'03018':'BK Srinakarin KM.10 (OB)','TEST-02':'สาขาตัวอย่าง 2','TEST-03':'สาขาตัวอย่าง 3'};
+const SUPPLIER='SUP-TEST-A : ผู้จำหน่ายตัวอย่าง A';
+let seq=0;
+const mk=(branch,day,cutoff,lead,from,to,active=true)=>({id:++seq,branch,day,cutoff,lead,from,to,active});
+let rules=[mk('03018',1,'14:00',2,'06:00','10:00'),mk('03018',3,'14:00',2,'06:00','10:00'),mk('03018',5,'12:00',3,'08:00','12:00'),mk('TEST-02',2,'15:00',1,'13:00','16:00'),mk('TEST-02',4,'15:00',1,'13:00','16:00')];
+let staging=[];
+let view='setup',filterBranch='',filterDay='';
+let po={branch:'03018',scenario:'live',now:null,openedAt:null,openCheck:null,saved:null,no:1};
+
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,'0');
+const fd=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`;
+const ft=d=>`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+const fdd=d=>`${DAYS[d.getDay()]} ${fd(d)}`;
+const iso=d=>d?`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${ft(d)}`:null;
+const isoD=d=>d?iso(d).slice(0,10):null;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const at=(d,hm)=>{const x=new Date(d),[h,m]=hm.split(':');x.setHours(+h,+m,0,0);return x};
+const scen={live:null,ontime:'2026-11-27T10:15:00',late:'2026-11-27T12:25:00',offday:'2026-11-28T09:30:00',near:'2026-11-27T11:59:45'};
+let scenStart=Date.now();
+const serverNow=()=>po.scenario==='live'?new Date():new Date(new Date(scen[po.scenario]).getTime()+(Date.now()-scenStart));
+
+/* ---------- ตรรกะตรวจรอบ ---------- */
+function check(branch,now){
+  const mine=rules.filter(r=>r.branch===branch&&r.active);
+  if(!mine.length) return {status:'NO_SCHEDULE'};
+  const today=mine.find(r=>r.day===now.getDay());
+  // ถึงเวลาตัดรอบพอดี (เช่น 12:00:00) ถือว่าเกินรอบ
+  if(today&&now<at(now,today.cutoff)) return {status:'ON_TIME',rule:today,cutoffAt:at(now,today.cutoff),delivery:addDays(now,today.lead)};
+  let next=null;
+  for(let i=1;i<=7&&!next;i++){
+    const d=addDays(now,i),r=mine.find(x=>x.day===d.getDay());
+    if(r) next={rule:r,orderDate:d,delivery:addDays(d,r.lead)};
+  }
+  return {status:today?'AFTER_CUTOFF':'NOT_ORDER_DAY',rule:today||null,cutoffAt:today?at(now,today.cutoff):null,next};
+}
+const STATUS={ON_TIME:['ตรงรอบ','ok'],AFTER_CUTOFF:['เกินเวลาตัดรอบ','warn'],NOT_ORDER_DAY:['ไม่อยู่ในรอบวันสั่ง','warn'],NO_SCHEDULE:['ยังไม่ตั้งค่ารอบ','off']};
+const pill=s=>`<span class="pill ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
+const opts=(list,sel)=>list.map(([v,t])=>`<option value="${v}" ${String(v)===String(sel)?'selected':''}>${t}</option>`).join('');
+const branchOpts=sel=>opts(Object.entries(BRANCHES).map(([k,v])=>[k,`${k} : ${v}`]),sel);
+
+/* ---------- 1. ตั้งค่ารอบ ---------- */
+function setupView(){
+  const list=rules.filter(r=>(!filterBranch||r.branch===filterBranch)&&(filterDay===''||r.day==filterDay))
+    .sort((a,b)=>a.branch.localeCompare(b.branch)||ORDER.indexOf(a.day)-ORDER.indexOf(b.day));
+  const calBranch=filterBranch||'03018';
+  const cal=rules.filter(r=>r.branch===calBranch&&r.active);
+  const configured=new Set(rules.filter(r=>r.active).map(r=>r.branch)).size;
+  return `<h1>สินค้าและราคาผู้จำหน่าย</h1>
+  <div class="card"><div class="cb row">
+    <div class="f" style="flex:3"><label>ผู้จำหน่าย</label><div class="ro">${SUPPLIER}</div></div>
+    <button class="btn">ค้นหาผู้จำหน่าย</button>
+    <button class="btn">รายการสินค้า (3)</button>
+    <button class="btn">ราคาสัญญา (1)</button>
+    <button class="btn pri" aria-current="page">รอบสั่งซื้อ &amp; จัดส่ง (${rules.length})</button>
+  </div></div>
+
+  <div class="card">
+    <div class="ch"><h2>ตารางรอบสั่งซื้อและจัดส่ง</h2>
+      <span class="pill">ตั้งค่าแล้ว ${configured}/${Object.keys(BRANCHES).length} สาขา</span>
+      <button class="btn">Export Excel</button><button class="btn">Import Excel</button>
+      <button class="btn" data-act="copy">คัดลอกไปสาขาอื่น</button>
+      <button class="btn pri" data-act="add">＋ เพิ่มรอบ</button></div>
+    <div class="scroll"><table><thead><tr>
+      <th>สาขา<select id="fb" aria-label="กรองสาขา"><option value="">ทุกสาขา</option>${branchOpts(filterBranch)}</select></th>
+      <th>วันสั่งซื้อ<select id="fdy" aria-label="กรองวันสั่งซื้อ"><option value="">ทั้งหมด</option>${opts(ORDER.map(d=>[d,DAYS[d]]),filterDay)}</select></th>
+      <th>เวลาตัดรอบ</th><th>วันจัดส่ง</th><th>ช่วงเวลาจัดส่ง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
+    ${list.map(r=>`<tr><td>${r.branch} : ${BRANCHES[r.branch]}</td><td><b>${DAYS[r.day]}</b></td><td>ก่อน ${r.cutoff} น.</td>
+      <td>${DAYS[(r.day+r.lead)%7]} <span class="note">(+${r.lead} วัน)</span></td><td>${r.from} – ${r.to} น.</td>
+      <td><span class="pill ${r.active?'ok':'off'}">${r.active?'ใช้อยู่':'ปิดใช้'}</span></td>
+      <td><button class="btn sm" data-act="edit" data-id="${r.id}">แก้ไข</button> <button class="btn sm del" data-act="del" data-id="${r.id}">ลบ</button></td></tr>`).join('')
+      ||`<tr><td colspan="7" class="note">ยังไม่มีรอบตามเงื่อนไขนี้ กด “เพิ่มรอบ” เพื่อตั้งค่า</td></tr>`}
+    </tbody></table></div>
+  </div>
+
+  <div class="card"><div class="ch"><h2>ปฏิทินรายสัปดาห์</h2><span class="note">${calBranch} : ${BRANCHES[calBranch]}</span></div>
+    <div class="cb scroll"><div class="week">${ORDER.map(d=>`<div class="day"><b>${DAYS[d]}</b>
+      ${cal.filter(r=>r.day===d).map(r=>`<div class="ev o">สั่ง ก่อน ${r.cutoff}<br>→ ส่ง${DAYS[(d+r.lead)%7]} (+${r.lead})</div>`).join('')}
+      ${cal.filter(r=>(r.day+r.lead)%7===d).map(r=>`<div class="ev d">รับของ ${r.from}–${r.to}<br>จากรอบ${DAYS[r.day]}</div>`).join('')}
+    </div>`).join('')}</div></div></div>`;
+}
+
+function ruleModal(id,keep){
+  const r=rules.find(x=>x.id===id);
+  const branch=r?r.branch:(filterBranch||'03018');
+  const rows=ORDER.map(d=>{
+    const x=r&&r.day===d?r:null,on=!!x,v=x||{cutoff:'14:00',lead:1,from:'06:00',to:'10:00',active:true};
+    if(r&&!on) return '';
+    return `<tr data-day="${d}"><td><label style="color:var(--text);margin:0"><input type="checkbox" class="on" ${on?'checked':''}> ${DAYS[d]}</label></td>
+    <td><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" class="cut" value="${v.cutoff}" aria-label="เวลาตัดรอบ ${DAYS[d]}"></td>
+    <td><select class="lead" aria-label="วันจัดส่ง ${DAYS[d]}" style="min-width:190px">${opts([...Array(15).keys()].map(n=>[n,`${DAYS[(d+n)%7]} (+${n} วัน)`]),v.lead)}</select></td>
+    <td><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" class="from" value="${v.from}" aria-label="จัดส่งตั้งแต่ ${DAYS[d]}"></td>
+    <td><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" class="to" value="${v.to}" aria-label="จัดส่งถึง ${DAYS[d]}"></td></tr>`}).join('');
+  $('#modal').innerHTML=`<div class="ov"><div class="modal" role="dialog" aria-modal="true">
+  <header>${r?'แก้ไข':'เพิ่ม'}รอบสั่งซื้อและจัดส่ง<div class="note">${SUPPLIER}</div></header>
+  <div class="body"><label>สาขาที่ใช้รอบนี้</label><div class="checks">${Object.entries(BRANCHES).map(([k,v])=>`<label><input type="checkbox" class="br" value="${k}" ${k===branch?'checked':''} ${r?'disabled':''}> ${k} : ${v}</label>`).join('')}</div>
+  <div class="scroll"><table id="grid"><thead><tr><th>วันสั่งซื้อ</th><th>เวลาตัดรอบ</th><th>วันจัดส่ง</th><th>ส่งตั้งแต่</th><th>ส่งถึง</th></tr></thead><tbody>${rows}</tbody></table></div>
+  ${r?`<label style="margin-top:12px;color:var(--text)"><input type="checkbox" id="act" ${r.active?'checked':''}> เปิดใช้รอบนี้</label>`:'<div class="note" style="margin-top:8px">เลือกได้หลายวันและหลายสาขาพร้อมกัน (1 สาขา : 1 วันสั่งซื้อ มีได้ 1 รอบ)</div>'}
+  <div class="err" id="err" role="alert"></div></div>
+  <footer><button class="btn" data-act="close">ยกเลิก</button><button class="btn pri" data-act="save" data-id="${r?r.id:''}">บันทึก</button></footer></div></div>`;
+  syncRows();
+}
+function syncRows(){document.querySelectorAll('#grid tbody tr').forEach(tr=>{const on=tr.querySelector('.on').checked;tr.querySelectorAll('input[type=text],select').forEach(e=>e.disabled=!on)})}
+function saveRules(id){
+  const branches=[...document.querySelectorAll('.br:checked')].map(e=>e.value);
+  const rows=[...document.querySelectorAll('#grid tbody tr')].filter(t=>t.querySelector('.on').checked);
+  const errs=[],made=[];
+  if(!branches.length) errs.push('เลือกสาขาอย่างน้อย 1 สาขา');
+  if(!rows.length) errs.push('เลือกวันสั่งซื้ออย่างน้อย 1 วัน');
+  rows.forEach(t=>{
+    const day=+t.dataset.day,v=c=>t.querySelector('.'+c).value;
+    if(!['cut','from','to'].every(k=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v(k)))) return errs.push(`${DAYS[day]}: กรอกเวลาแบบ 24 ชั่วโมง (HH:MM)`);
+    if(v('from')>=v('to')) errs.push(`${DAYS[day]}: เวลาสิ้นสุดจัดส่งต้องหลังเวลาเริ่ม`);
+    if(+v('lead')===0&&v('from')<v('cut')) errs.push(`${DAYS[day]}: ส่งวันเดียวกัน ช่วงจัดส่งต้องเริ่มหลังเวลาตัดรอบ`);
+    branches.forEach(b=>{
+      if(rules.some(r=>r.branch===b&&r.day===day&&r.id!==id)) errs.push(`${BRANCHES[b]}: มีรอบวัน${DAYS[day]}อยู่แล้ว`);
+      made.push(mk(b,day,v('cut'),+v('lead'),v('from'),v('to'),id?$('#act').checked:true));
+    });
+  });
+  if(errs.length){$('#err').textContent=errs.join('\n');return}
+  if(id) rules=rules.filter(r=>r.id!==id);
+  rules.push(...made);close_();render();
+}
+function copyModal(){
+  const src=filterBranch||'03018';
+  $('#modal').innerHTML=`<div class="ov"><div class="modal narrow" role="dialog" aria-modal="true"><header>คัดลอกรอบไปสาขาอื่น</header>
+  <div class="body"><label>สาขาต้นทาง</label><select id="src">${branchOpts(src)}</select>
+  <label style="margin-top:12px">สาขาปลายทาง (รอบเดิมของสาขาปลายทางจะถูกแทนที่)</label><div class="checks">${Object.entries(BRANCHES).map(([k,v])=>`<label><input type="checkbox" class="br" value="${k}"> ${v}</label>`).join('')}</div><div class="err" id="err" role="alert"></div></div>
+  <footer><button class="btn" data-act="close">ยกเลิก</button><button class="btn pri" data-act="docopy">คัดลอกและแทนที่</button></footer></div></div>`;
+}
+function doCopy(){
+  const src=$('#src').value,dst=[...document.querySelectorAll('.br:checked')].map(e=>e.value).filter(b=>b!==src);
+  const from=rules.filter(r=>r.branch===src);
+  if(!from.length) return $('#err').textContent='สาขาต้นทางยังไม่มีรอบ';
+  if(!dst.length) return $('#err').textContent='เลือกสาขาปลายทางที่ไม่ใช่สาขาต้นทาง';
+  rules=rules.filter(r=>!dst.includes(r.branch));
+  dst.forEach(b=>from.forEach(r=>rules.push(mk(b,r.day,r.cutoff,r.lead,r.from,r.to,r.active))));
+  close_();render();
+}
+const close_=()=>$('#modal').innerHTML='';
+
+/* ---------- 2. เปิดใบสั่งซื้อ ---------- */
+function openPO(){po.openedAt=serverNow();po.openCheck=check(po.branch,po.openedAt);po.saved=null;po.lastKey=key(po.openCheck);render();if(po.openCheck.status!=='ON_TIME')warnModal(po.openCheck,false)}
+const key=c=>c.status+(c.rule?c.rule.id:'');
+function reason(c,now){
+  if(c.status==='AFTER_CUTOFF') return `เลยเวลาตัดรอบวัน${DAYS[now.getDay()]} (${c.rule.cutoff} น.) แล้ว`;
+  if(c.status==='NOT_ORDER_DAY') return `วัน${DAYS[now.getDay()]}ไม่ใช่วันสั่งซื้อของผู้จำหน่ายรายนี้`;
+  return 'สาขานี้ยังไม่มีรอบสั่งซื้อของผู้จำหน่ายรายนี้';
+}
+const nextText=c=>c.next?`รอบถัดไป: สั่ง${fdd(c.next.orderDate)} ก่อน ${c.next.rule.cutoff} น. · คาดว่าจัดส่ง ${fdd(c.next.delivery)} เวลา ${c.next.rule.from}–${c.next.rule.to} น.`:'กรุณาติดต่อผู้ดูแลระบบเพื่อตั้งค่ารอบ';
+function warnModal(c,onSave){
+  $('#modal').innerHTML=`<div class="ov"><div class="modal narrow" role="alertdialog" aria-modal="true">
+  <header>⚠️ ${STATUS[c.status][0]}</header>
+  <div class="body"><p style="margin-top:0">${reason(c,serverNow())}</p><p>${nextText(c)}</p>
+  <p class="note">${onSave?'หากบันทึกต่อ':'สร้างเอกสารต่อได้ เมื่อบันทึก'} ระบบจะส่งข้อมูลเข้า Data Staging View ให้ Middleware ประมวลผลเข้ารอบถัดไป${c.next?' วันจัดส่งด้านบนเป็นเพียงการคาดการณ์':''}</p></div>
+  <footer><button class="btn" data-act="close">${onSave?'กลับไปแก้ไข':'ปิด'}</button><button class="btn pri" data-act="${onSave?'commit':'close'}">${onSave?'ยืนยันบันทึกเอกสาร':'สร้างเอกสารต่อ'}</button></footer></div></div>`;
+}
+function banner(c,now){
+  if(c.status==='ON_TIME') return `<div class="alert ok"><i>✓</i><div><b>อยู่ในรอบสั่งซื้อ · เหลือเวลา <span class="clock" id="left">${left(c.cutoffAt,now)}</span></b>ตัดรอบ ${c.rule.cutoff} น. · กำหนดวันและช่วงเวลาจัดส่งให้อัตโนมัติแล้ว</div></div>`;
+  return `<div class="alert warn" role="alert"><i>⚠</i><div><b>${STATUS[c.status][0]}: ${reason(c,now)}</b>${nextText(c)}<br>สร้างเอกสารต่อได้${c.status==='NO_SCHEDULE'?'':' · Middleware จะประมวลผลเข้ารอบถัดไป'}</div></div>`;
+}
+const left=(end,now)=>{const s=Math.max(0,Math.floor((end-now)/1000));return `${p2(Math.floor(s/3600))}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`};
+function poView(){
+  const now=serverNow(),c=po.saved?po.saved.check:check(po.branch,now),ok=c.status==='ON_TIME';
+  const wait=c.next?`รอ Middleware · คาดการณ์ `:'—';
+  return `<h1>สร้างใบสั่งซื้อ <span class="pill ${po.saved?'ok':'off'}">${po.saved?'บันทึกแล้ว':'ฉบับร่าง'}</span></h1>
+  <div class="card"><div class="cb row">
+    <div class="f"><label>จำลองเวลาเซิร์ฟเวอร์ (เฉพาะ mockup)</label><select id="sc">${opts([['live','เวลาจริงของเครื่อง'],['ontime','ศุกร์ 10:15 — ตรงรอบ'],['near','ศุกร์ 11:59:45 — กำลังจะตัดรอบ'],['late','ศุกร์ 12:25 — เกินเวลาตัดรอบ'],['offday','เสาร์ 09:30 — ไม่ใช่วันสั่ง']],po.scenario)}</select></div>
+    <div class="f"><label>สาขา</label><select id="pb">${branchOpts(po.branch)}</select></div>
+    <button class="btn" data-act="reopen">เปิดเอกสารใหม่</button></div></div>
+  ${po.saved?`<div class="alert ${ok?'ok':'warn'}"><i>${ok?'✓':'⚠'}</i><div><b>บันทึก DRAFT-${p2(po.saved.no)} แล้ว · ${STATUS[c.status][0]}</b>${ok?`จัดส่ง ${fdd(c.delivery)} · เพิ่มรายการใน Data Staging View แล้ว`:'เพิ่มรายการใน Data Staging View แล้ว สถานะรอ Middleware ดึงข้อมูล'}</div></div>`:`<div id="banner">${banner(c,now)}</div>`}
+  <div class="card"><div class="ch"><h2>ข้อมูลเอกสาร</h2><span class="note">เวลาเซิร์ฟเวอร์ <span class="clock" id="clock">${fd(now)} ${ft(now)}</span></span></div>
+   <div class="cb row">
+    <div class="f" style="flex:2"><label>ผู้จำหน่าย</label><div class="ro">${SUPPLIER}</div></div>
+    <div class="f"><label>เปิดเอกสารเมื่อ</label><div class="ro">${fd(po.openedAt)} ${ft(po.openedAt)}</div></div></div>
+   <div class="cb row" style="padding-top:0">
+    <div class="f"><label>วันจัดส่ง ${ok?'<span class="pill ok">อัตโนมัติ</span>':''}</label><div class="ro">${ok?fdd(c.delivery):c.next?wait+fdd(c.next.delivery):'—'}</div></div>
+    <div class="f"><label>ช่วงเวลาจัดส่ง ${ok?'<span class="pill ok">อัตโนมัติ</span>':''}</label><div class="ro">${ok?`${c.rule.from} – ${c.rule.to} น.`:c.next?wait+`${c.next.rule.from}–${c.next.rule.to} น.`:'—'}</div></div></div></div>
+  <div class="card"><div class="ch"><h2>รายการสินค้า</h2><span class="pill">3 รายการ</span></div><div class="scroll"><table>
+    <thead><tr><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>หน่วย</th><th>จำนวน</th><th>ราคาสุทธิ</th></tr></thead><tbody>
+    ${[['JF-DEMO-001','น้ำดื่ม 600 มล.','ขวด','10.00'],['JF-DEMO-002','กาแฟพร้อมดื่ม 180 มล.','กระป๋อง','17.00'],['JF-DEMO-003','แซนด์วิชแฮมชีส','ชิ้น','35.00']].map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td>10</td><td>${i[3]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="cb" style="text-align:right"><button class="btn pri" data-act="submit" ${po.saved?'disabled style="opacity:.5"':''}>บันทึกเอกสาร</button></div></div>`;
+}
+function submit(){
+  const now=serverNow(),c=check(po.branch,now); // ตรวจซ้ำด้วยเวลา ณ ตอนบันทึก
+  if(c.status!=='ON_TIME') warnModal(c,true); else commit();
+}
+function commit(){
+  const now=serverNow(),c=check(po.branch,now),no=po.no++;
+  po.saved={check:c,no};
+  staging.unshift({
+    po_ref:`DRAFT-${p2(no)}`,supplier_code:'SUP-TEST-A',branch_code:po.branch,
+    opened_at:iso(po.openedAt),checked_at:iso(now),round_status:c.status,
+    cutoff_at:iso(c.cutoffAt),next_order_date:c.next?isoD(c.next.orderDate):null,
+    next_schedule_id:c.next?c.next.rule.id:null,
+    est_delivery_date:c.next?isoD(c.next.delivery):isoD(c.delivery),
+    est_delivery_from:c.next?c.next.rule.from:(c.rule?c.rule.from:null),est_delivery_to:c.next?c.next.rule.to:(c.rule?c.rule.to:null)});
+  close_();render();
+}
+
+/* ---------- 3. Staging ---------- */
+const COLS=[['po_ref','เลขอ้างอิงใบสั่งซื้อ'],['supplier_code','รหัสผู้จำหน่าย'],['branch_code','รหัสสาขา'],['opened_at','เวลาเปิดเอกสาร'],['checked_at','เวลาตรวจรอบ ณ ตอนบันทึก'],['round_status','ผลตรวจรอบ'],['cutoff_at','เวลาตัดรอบที่พลาด (ว่างได้)'],['next_order_date','วันสั่งของรอบถัดไป'],['next_schedule_id','รหัสรอบถัดไป'],['est_delivery_date','วันจัดส่ง (ใบนอกรอบเป็นค่าคาดการณ์)'],['est_delivery_from','เริ่มช่วงจัดส่ง'],['est_delivery_to','สิ้นสุดช่วงจัดส่ง']];
+function stagingView(){
+  return `<h1>Data Staging View สำหรับ Middleware</h1>
+  <div class="card"><div class="ch"><h2><code>vw_po_round_staging</code></h2><span class="pill">${staging.length} รายการ</span></div>
+  <div class="scroll"><table><thead><tr>${COLS.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>
+  ${staging.map(s=>`<tr>${COLS.map(c=>`<td>${c[0]==='round_status'?`<code>${s[c[0]]}</code>`:s[c[0]]??'NULL'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length}" class="note">ยังไม่มีข้อมูล ให้บันทึกใบสั่งซื้อในมุมมองที่ 2</td></tr>`}
+  </tbody></table></div></div>
+  <div class="card"><div class="ch"><h2>คำอธิบายคอลัมน์ (ร่างเสนอ)</h2></div><div class="scroll"><table><tbody>${COLS.map(c=>`<tr><td><code>${c[0]}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------- 4-5. แจ้งเตือนจากระบบ Ordering (เฉพาะคลัง DC / Chill / Xdock) ---------- */
+const WH=[['99001','DC'],['99002','Chill'],['99003','Xdock']];
+const failedRows=()=>`<div class="scroll"><table><thead><tr><th>เอกสารอ้างอิง</th><th>คลัง</th><th>สถานะที่ได้รับจาก Ordering</th></tr></thead><tbody>${WH.map((w,i)=>`<tr><td>PO-SAMPLE-W00${i+1}</td><td>${w[0]} : ${w[1]}</td><td><span class="pill warn">${i===1?'ไม่ผ่านการ Process':'ถูกตัดออกจากรอบ'}</span></td></tr>`).join('')}</tbody></table></div>`;
+function newsView(){
+  return `<h1>ข่าวสารประชาสัมพันธ์</h1><div class="alert warn" id="newsitem"><i>⚠</i><div><b>แจ้งสถานะคำสั่งซื้อ: มีรายการคลังไม่ผ่านการตัดรอบ</b>สาขา 03018 : BK Srinakarin KM.10 (OB) · ${DATE_TEXT} (ข้อความตัวอย่าง)</div></div>
+  <div class="card"><div class="ch"><h2>รายการที่ได้รับผลกระทบ</h2></div>${failedRows()}</div>
+  <p class="note">แจ้งเฉพาะรอบสั่งของคลัง DC (99001), Chill (99002) และ Xdock (99003) ผู้จำหน่ายอื่นไม่อยู่ในการแจ้งเตือนนี้</p>`;
+}
+function mailView(){
+  return `<h1>อีเมลแจ้งเตือนสาขา (ตัวอย่าง)</h1><div class="card" id="mailitem"><div class="ch"><h2>เรื่อง: คำสั่งซื้อของคลังไม่ผ่านการตัดรอบ</h2></div>
+  <div class="cb"><p>ถึง: branch-03018@example.com<br>จาก: ระบบ Ordering</p><p>สาขา 03018 : BK Srinakarin KM.10 (OB) มีคำสั่งซื้อที่ถูกตัดออกจากรอบหรือไม่ผ่านการ Process ดังนี้</p></div>${failedRows()}</div>`;
+}
+const DATE_TEXT='27/11/2026';
+
+/* ---------- events ---------- */
+function render(){
+  $('#app').innerHTML=view==='setup'?setupView():view==='po'?poView():view==='news'?newsView():view==='mail'?mailView():stagingView();
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.view){view=b.dataset.view;close_();view==='po'&&!po.saved?openPO():render();return}
+  const id=+b.dataset.id||null;
+  ({add:()=>ruleModal(null),edit:()=>ruleModal(id),save:()=>saveRules(id),close:close_,copy:copyModal,docopy:doCopy,reopen:openPO,submit,commit,
+    del:()=>{const r=rules.find(x=>x.id===id);if(confirm(`ลบรอบวัน${DAYS[r.day]} ของ ${BRANCHES[r.branch]} ?`)){rules=rules.filter(x=>x!==r);render()}}
+  })[b.dataset.act]?.();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='fb'){filterBranch=t.value;render()}
+  else if(t.id==='fdy'){filterDay=t.value;render()}
+  else if(t.id==='sc'){po.scenario=t.value;scenStart=Date.now();openPO()}
+  else if(t.id==='pb'){po.branch=t.value;openPO()}
+  else if(t.classList.contains('on'))syncRows();
+});
+setInterval(()=>{
+  if(view!=='po'||!$('#clock'))return;
+  const now=serverNow();$('#clock').textContent=`${fd(now)} ${ft(now)}`;
+  if(po.saved)return;
+  const c=check(po.branch,now);
+  if(key(c)!==po.lastKey){ // สถานะรอบเปลี่ยนระหว่างเปิดเอกสาร
+    po.lastKey=key(c);render();if(c.status!=='ON_TIME')warnModal(c,false);
+  } else if($('#left')) $('#left').textContent=left(c.cutoffAt,now);
+},1000);
+render();
+</script>
+</body>
+</html>

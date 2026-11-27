@@ -1,0 +1,1106 @@
+{
+ "BR-06-01-02": {
+  "name": "BR-06-01-02 การดึงรายการสินค้าและกำหนดหน่วยสั่งซื้อ (Product & Order UOM Selection)",
+  "mockup": "/designs/BR-06-01-02/mockup.html",
+  "version": 1795750354,
+  "steps": [
+   {
+    "src": "/designs/BR-06-01-02/01.png",
+    "title": "เปิดใบสั่งซื้อ แล้วเลือกผู้ขาย"
+   },
+   {
+    "src": "/designs/BR-06-01-02/02.png",
+    "title": "กด “เลือกสินค้า”"
+   },
+   {
+    "src": "/designs/BR-06-01-02/03.png",
+    "title": "ระบบแสดงเฉพาะสินค้าของผู้ขายที่เลือก"
+   },
+   {
+    "src": "/designs/BR-06-01-02/04.png",
+    "title": "ติ๊กหลายรายการ แล้วเพิ่มเข้า PO ครั้งเดียว"
+   },
+   {
+    "src": "/designs/BR-06-01-02/05.png",
+    "title": "เลือกหน่วยสั่งซื้อรายบรรทัด และใส่จำนวน"
+   },
+   {
+    "src": "/designs/BR-06-01-02/06.png",
+    "title": "เพิ่มสินค้าเดิมอีกบรรทัดโดยเลือกหน่วยอื่น"
+   },
+   {
+    "src": "/designs/BR-06-01-02/07.png",
+    "title": "กรณีข้อมูลไม่ถูกต้อง: ระบบห้ามบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-01-02/08.png",
+    "title": "ข้อมูลถูกต้อง: บันทึกใบสั่งซื้อสำเร็จ"
+   }
+  ]
+ },
+ "BR-06-01-03": {
+  "name": "BR-06-01-03 การดึงราคาต่อหน่วยสินค้าจาก Price Book (Unit Price Auto-Inquiry)",
+  "mockup": "/designs/BR-06-01-03/mockup.html",
+  "version": 1795750363,
+  "steps": [
+   {
+    "src": "/designs/BR-06-01-03/01.png",
+    "title": "เลือกสินค้าลงใน PO"
+   },
+   {
+    "src": "/designs/BR-06-01-03/02.png",
+    "title": "ระบบค้นราคาจาก Price Book ที่เปิดใช้งาน"
+   },
+   {
+    "src": "/designs/BR-06-01-03/03.png",
+    "title": "ราคาแสดงอัตโนมัติ และแก้ไขไม่ได้"
+   },
+   {
+    "src": "/designs/BR-06-01-03/04.png",
+    "title": "กด “บันทึกใบสั่งซื้อ”"
+   },
+   {
+    "src": "/designs/BR-06-01-03/05.png",
+    "title": "สินค้าไม่มีราคาใน Price Book"
+   },
+   {
+    "src": "/designs/BR-06-01-03/06.png",
+    "title": "ระบบแจ้งเตือนและห้ามบันทึกเอกสาร"
+   },
+   {
+    "src": "/designs/BR-06-01-03/07.png",
+    "title": "ทุกรายการมีราคา: บันทึกสำเร็จ"
+   }
+  ]
+ },
+ "BR-06-01-04": {
+  "name": "BR-06-01-04 ระบบสั่งซื้อสินค้าตามปริมาณแนะนำอัตโนมัติ (Suggest Order Mode)",
+  "mockup": "/designs/BR-06-01-04/mockup.html",
+  "version": 1795750373,
+  "steps": [
+   {
+    "src": "/designs/BR-06-01-04/01.png",
+    "title": "เลือกโหมด “สั่งตามจำนวนแนะนำ”"
+   },
+   {
+    "src": "/designs/BR-06-01-04/02.png",
+    "title": "ระบบแสดงจำนวนแนะนำ (แก้ไม่ได้) คู่กับจำนวนสั่งจริง"
+   },
+   {
+    "src": "/designs/BR-06-01-04/03.png",
+    "title": "(ขายเฉลี่ย/วัน × Lead Time) + Safety − คงเหลือ − รอรับ แล้วคูณตัวคูณ 4 ตัว"
+   },
+   {
+    "src": "/designs/BR-06-01-04/04.png",
+    "title": "กด “ยืนยันรับจำนวนแนะนำทั้งหมด”"
+   },
+   {
+    "src": "/designs/BR-06-01-04/05.png",
+    "title": "จำนวนสั่งจริงเท่ากับจำนวนแนะนำ"
+   },
+   {
+    "src": "/designs/BR-06-01-04/06.png",
+    "title": "แก้จำนวนสั่งจริงให้ต่างจากค่าแนะนำ แล้วกดบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-01-04/07.png",
+    "title": "ไม่ระบุเหตุผล: ระบบแจ้งเตือนและห้ามบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-01-04/08.png",
+    "title": "ระบุเหตุผลแล้วกดบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-01-04/09.png",
+    "title": "บันทึกใบสั่งซื้อพร้อมเหตุผล"
+   }
+  ]
+ },
+ "BR-06-02-01": {
+  "name": "BR-06-02-01 ระบบแยกใบสั่งซื้ออัตโนมัติตาม Supplier (Auto Split PO & Numbering)",
+  "mockup": "/designs/BR-06-02-01/mockup.html",
+  "version": 1795750386,
+  "steps": [
+   {
+    "src": "/designs/BR-06-02-01/01.png",
+    "title": "โหลด Master Data ลงเครื่อง HHT"
+   },
+   {
+    "src": "/designs/BR-06-02-01/02.png",
+    "title": "โหลดข้อมูลสำเร็จ แล้วเข้า Smart Order"
+   },
+   {
+    "src": "/designs/BR-06-02-01/03.png",
+    "title": "สแกนบาร์โค้ดสินค้า"
+   },
+   {
+    "src": "/designs/BR-06-02-01/04.png",
+    "title": "ระบุจำนวนสั่ง แล้วเพิ่มรายการ"
+   },
+   {
+    "src": "/designs/BR-06-02-01/05.png",
+    "title": "HHT แสดงชื่อสินค้าและ Pack size สำหรับสั่งซื้อ"
+   },
+   {
+    "src": "/designs/BR-06-02-01/06.png",
+    "title": "ตรวจรายการ แล้วกด Sync"
+   },
+   {
+    "src": "/designs/BR-06-02-01/07.png",
+    "title": "สร้างใบสั่งซื้อผ่าน Smart Order ใน vTec Cloud Inventory"
+   },
+   {
+    "src": "/designs/BR-06-02-01/08.png",
+    "title": "Cloud Inventory รับรายการ และจัดกลุ่มตามแหล่งสั่งซื้อ"
+   },
+   {
+    "src": "/designs/BR-06-02-01/09.png",
+    "title": "แสดงใบสั่งซื้อทั้งหมดที่สร้าง"
+   },
+   {
+    "src": "/designs/BR-06-02-01/10.png",
+    "title": "ทำรายการผ่าน HHT: ส่งผลสรุปกลับไปแสดงบนเครื่อง"
+   },
+   {
+    "src": "/designs/BR-06-02-01/11.png",
+    "title": "คลิกดูใบสั่งซื้อจาก Popup"
+   }
+  ]
+ },
+ "BR-06-03-01": {
+  "name": "BR-06-03-01 ระบบตารางเวลาการสั่งซื้อ (Schedule Order)",
+  "mockup": "/designs/BR-06-03-01/mockup.html",
+  "version": 1795752221,
+  "steps": [
+   {
+    "src": "/designs/BR-06-03-01/01-setup.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/02-add-round.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/03-saved-round.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/04-po-ontime.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/05-po-ontime-saved.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/06-po-late-popup.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/07-po-late-draft.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/08-po-late-confirm.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/09-po-late-saved.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/10-staging.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/11-notify-news.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-01/12-notify-email.png",
+    "title": ""
+   }
+  ]
+ },
+ "BR-06-03-02": {
+  "name": "BR-06-03-02 กระบวนการ Process Order เป็นใบสั่งซื้อสาขา (Ordering Process to PO)",
+  "mockup": "/designs/BR-06-03-02/mockup.html",
+  "version": 1795750395,
+  "steps": [
+   {
+    "src": "/designs/BR-06-03-02/01.png",
+    "title": "ค้นหาและเปิดเอกสารใบสั่งซื้อที่ต้องการส่ง"
+   },
+   {
+    "src": "/designs/BR-06-03-02/02.png",
+    "title": "ตรวจรายการ แล้วกด “ยืนยันส่งคำสั่งซื้อ”"
+   },
+   {
+    "src": "/designs/BR-06-03-02/03.png",
+    "title": "ข้อมูลไม่ครบ: ระบบไม่บันทึกลง Staging"
+   },
+   {
+    "src": "/designs/BR-06-03-02/04.png",
+    "title": "ข้อมูลครบ: บันทึกลง Order Data Staging Table"
+   },
+   {
+    "src": "/designs/BR-06-03-02/05.png",
+    "title": "เปิด View ที่มีฟิลด์ครบตามสเปก"
+   },
+   {
+    "src": "/designs/BR-06-03-02/06.png",
+    "title": "ดึงข้อมูลไปสร้าง PO ปลายทาง แล้วส่งเลข PO กลับ"
+   },
+   {
+    "src": "/designs/BR-06-03-02/07.png",
+    "title": "เอกสารสาขาแสดงเลข PO อ้างอิง"
+   }
+  ]
+ },
+ "BR-06-03-03": {
+  "name": "BR-06-03-03 แดชบอร์ดตรวจสอบสถานะการสั่งซื้อของสาขา (HQ Order Monitoring Dashboard)",
+  "mockup": "/designs/BR-06-03-03/mockup.html",
+  "version": 1795752262,
+  "steps": [
+   {
+    "src": "/designs/BR-06-03-03/01-permission.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/02-home-kpi-dashboard.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/03-filters.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/04-click-kpi.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/05-not-ordered-list.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/06-status-groups.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/07-risk-watch.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/08-drill-draft.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/09-drill-history.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/10-after-cutoff.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/11-branch-dashboard.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/12-branch-orders.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/13-branch-drill.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-03/14-no-permission.png",
+    "title": ""
+   }
+  ]
+ },
+ "BR-06-03-04": {
+  "name": "BR-06-03-04 ระบบการส่งรายการสั่งซื้อซ้ำ (Re-submit Order Capability)",
+  "mockup": "/designs/BR-06-03-04/mockup.html",
+  "version": 1795752295,
+  "steps": [
+   {
+    "src": "/designs/BR-06-03-04/01-login-home.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/02-menu.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/03-search-po.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/04-approved-po.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/05-reason.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/06-before-cutoff.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/07-after-cutoff.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/08-edit-qty.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/09-send-approval.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/10-central-cancel.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/11-central-new.png",
+    "title": ""
+   },
+   {
+    "src": "/designs/BR-06-03-04/12-complete.png",
+    "title": ""
+   }
+  ]
+ },
+ "BR-06-04-01": {
+  "name": "BR-06-04-01 การรับสินค้าอ้างอิงเอกสารใบสั่งซื้อ และ e-Invoice (Receiving Reference PO - e-Invoice)",
+  "mockup": "/designs/BR-06-04-01/mockup.html",
+  "version": 1795750408,
+  "steps": [
+   {
+    "src": "/designs/BR-06-04-01/01.png",
+    "title": "สร้างใบรับสินค้าโดยเลือกอ้างอิง PO"
+   },
+   {
+    "src": "/designs/BR-06-04-01/02.png",
+    "title": "GR อ้างอิง PO: แก้จำนวนรับจริงได้"
+   },
+   {
+    "src": "/designs/BR-06-04-01/03.png",
+    "title": "กรอกจำนวนเกิน PO: ระบบไม่ยอมให้บันทึก"
+   },
+   {
+    "src": "/designs/BR-06-04-01/04.png",
+    "title": "แก้ราคาต้นทุน: สีตัวอักษรเปลี่ยนทันที"
+   },
+   {
+    "src": "/designs/BR-06-04-01/05.png",
+    "title": "ทางที่ 2: รับ JSON e-Invoice จาก Middleware"
+   },
+   {
+    "src": "/designs/BR-06-04-01/06.png",
+    "title": "เลขซ้ำและเอกสารเดิมยังไม่อนุมัติ: อัปเดตทับใบเดิม"
+   },
+   {
+    "src": "/designs/BR-06-04-01/07.png",
+    "title": "สาขาค้นหาและเปิด GR สถานะรอตรวจสอบ / รออนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-04-01/08.png",
+    "title": "GR จาก e-Invoice: ห้ามแก้จำนวนรับจริง"
+   },
+   {
+    "src": "/designs/BR-06-04-01/09.png",
+    "title": "อนุมัติ GR จาก e-Invoice: เพิ่มสต็อกและปิด PO"
+   },
+   {
+    "src": "/designs/BR-06-04-01/10.png",
+    "title": "GR อ้างอิง PO ที่รับไม่ครบ: กด Approve"
+   },
+   {
+    "src": "/designs/BR-06-04-01/11.png",
+    "title": "GR = Approved · เพิ่มสต็อก · บันทึก Movement · PO = Closed"
+   }
+  ]
+ },
+ "BR-06-04-03": {
+  "name": "BR-06-04-03 การตรวจสอบจำนวนรับและเกณฑ์ผ่อนผันการรับสินค้า (QTY Validation & Tolerance Limit)",
+  "mockup": "/designs/BR-06-04-03/mockup.html",
+  "version": 1795750417,
+  "steps": [
+   {
+    "src": "/designs/BR-06-04-03/01.png",
+    "title": "ตั้งค่า Receiving Tolerance Limit ระดับ Brand"
+   },
+   {
+    "src": "/designs/BR-06-04-03/02.png",
+    "title": "กรณีที่ 1: รับตรงตามเอกสาร บันทึกได้โดยไม่มีคำเตือน"
+   },
+   {
+    "src": "/designs/BR-06-04-03/03.png",
+    "title": "สาขาคีย์จำนวนรับจริงที่ไม่ตรงเอกสาร"
+   },
+   {
+    "src": "/designs/BR-06-04-03/04.png",
+    "title": "กดบันทึกหรืออนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-04-03/05.png",
+    "title": "ผลต่าง −3.00% อยู่ในเกณฑ์"
+   },
+   {
+    "src": "/designs/BR-06-04-03/06.png",
+    "title": "ตัวอย่างที่ 2: รับ 90 ผลต่าง −10.00% เกินเกณฑ์"
+   },
+   {
+    "src": "/designs/BR-06-04-03/07.png",
+    "title": "บันทึกสำเร็จหลังยืนยันรับทราบ"
+   },
+   {
+    "src": "/designs/BR-06-04-03/08.png",
+    "title": "ดูประวัติผลต่างการรับสินค้า"
+   }
+  ]
+ },
+ "BR-06-04-04": {
+  "name": "BR-06-04-04 การตรวจสอบราคาสินค้า ภาษี และการคำนวณต้นทุนใหม่ (Price, Tax Validation & Cost Recalculation)",
+  "mockup": "/designs/BR-06-04-04/mockup.html",
+  "version": 1795750425,
+  "steps": [
+   {
+    "src": "/designs/BR-06-04-04/01.png",
+    "title": "เปรียบเทียบราคาและ VAT ระหว่าง PO กับ Invoice"
+   },
+   {
+    "src": "/designs/BR-06-04-04/02.png",
+    "title": "ราคาและ VAT ตรงกับ PO: แสดงสถานะข้อมูลถูกต้อง"
+   },
+   {
+    "src": "/designs/BR-06-04-04/03.png",
+    "title": "ราคาหรือ VAT ไม่ตรง: ระบบแจ้งเตือน"
+   },
+   {
+    "src": "/designs/BR-06-04-04/04.png",
+    "title": "กดอนุมัติโดยยังไม่กรอกเหตุผล"
+   },
+   {
+    "src": "/designs/BR-06-04-04/05.png",
+    "title": "กรอกเหตุผลครบ แล้วกดอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-04-04/06.png",
+    "title": "GR ได้รับอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-04-04/07.png",
+    "title": "ข้อมูลที่ส่งให้ระบบคำนวณ WAC สิ้นวัน"
+   }
+  ]
+ },
+ "BR-06-04-05": {
+  "name": "BR-06-04-05 ระบบคำนวณต้นทุน WAC (Weighted Average Costing)",
+  "mockup": "/designs/BR-06-04-05/mockup.html",
+  "version": 1795750436,
+  "steps": [
+   {
+    "src": "/designs/BR-06-04-05/01.png",
+    "title": "ต้นวัน: แต่ละ SKU มี BOD WAC ของสาขา"
+   },
+   {
+    "src": "/designs/BR-06-04-05/02.png",
+    "title": "รวบรวมรายการรับเข้าที่อนุมัติแล้วทุกเอกสารของวัน"
+   },
+   {
+    "src": "/designs/BR-06-04-05/03.png",
+    "title": "โอนออก / คืนผู้ขายไม่มี GR / ปรับสต็อก ใช้ BOD WAC ทันที"
+   },
+   {
+    "src": "/designs/BR-06-04-05/04.png",
+    "title": "บิลขายรอ WAC สิ้นวันเพื่อคิด COGS"
+   },
+   {
+    "src": "/designs/BR-06-04-05/05.png",
+    "title": "เริ่ม Batch ปิดสิ้นวัน"
+   },
+   {
+    "src": "/designs/BR-06-04-05/06.png",
+    "title": "(มูลค่าต้นวัน + มูลค่ารับ) ÷ (จำนวนต้นวัน + จำนวนรับ)"
+   },
+   {
+    "src": "/designs/BR-06-04-05/07.png",
+    "title": "สินค้าใหม่ไม่มีสต็อกต้นวัน: คำนวณจากรายการรับเข้า"
+   },
+   {
+    "src": "/designs/BR-06-04-05/08.png",
+    "title": "อัปเดตต้นทุนขายของบิลวันนั้นด้วย EOD WAC"
+   },
+   {
+    "src": "/designs/BR-06-04-05/09.png",
+    "title": "เก็บประวัติรายวันครบทุกคอลัมน์"
+   },
+   {
+    "src": "/designs/BR-06-04-05/10.png",
+    "title": "EOD WAC เป็น BOD WAC ของวันถัดไปอัตโนมัติ"
+   }
+  ]
+ },
+ "BR-06-05-01": {
+  "name": "BR-06-05-01 การสร้างใบคืนสินค้าและการระบุเหตุผลการคืน (Return Note Creation & Reason Codes)",
+  "mockup": "/designs/BR-06-05-01/mockup.html",
+  "version": 1795750447,
+  "steps": [
+   {
+    "src": "/designs/BR-06-05-01/01.png",
+    "title": "สร้างใบคืนสินค้า แล้วเลือกผู้ขาย"
+   },
+   {
+    "src": "/designs/BR-06-05-01/02.png",
+    "title": "ระบุเลข Invoice อ้างอิง"
+   },
+   {
+    "src": "/designs/BR-06-05-01/03.png",
+    "title": "กด “เลือกสินค้า”"
+   },
+   {
+    "src": "/designs/BR-06-05-01/04.png",
+    "title": "เลือกสินค้าที่จะคืน"
+   },
+   {
+    "src": "/designs/BR-06-05-01/05.png",
+    "title": "เลือกเหตุผลการคืนจาก Dropdown"
+   },
+   {
+    "src": "/designs/BR-06-05-01/06.png",
+    "title": "แถวใดไม่ระบุจำนวนหรือเหตุผล: ห้ามบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-05-01/07.png",
+    "title": "กรอกครบทุกบรรทัด แล้วกดบันทึก"
+   },
+   {
+    "src": "/designs/BR-06-05-01/08.png",
+    "title": "บันทึกใบคืนสินค้าพร้อมเหตุผลรายบรรทัด"
+   },
+   {
+    "src": "/designs/BR-06-05-01/09.png",
+    "title": "ตรวจสอบประวัติการคืนสินค้าย้อนหลัง"
+   }
+  ]
+ },
+ "BR-06-05-02": {
+  "name": "BR-06-05-02 การจัดการต้นทุนสินค้าส่งคืน (Return Cost Handling Logic)",
+  "mockup": "/designs/BR-06-05-02/mockup.html",
+  "version": 1795750456,
+  "steps": [
+   {
+    "src": "/designs/BR-06-05-02/01.png",
+    "title": "ระบุเลขใบรับสินค้าอ้างอิง"
+   },
+   {
+    "src": "/designs/BR-06-05-02/02.png",
+    "title": "กด “ดึงต้นทุน”"
+   },
+   {
+    "src": "/designs/BR-06-05-02/03.png",
+    "title": "พบ GR: ใช้ต้นทุนจากใบ GR นั้น"
+   },
+   {
+    "src": "/designs/BR-06-05-02/04.png",
+    "title": "ไม่ระบุ GR: ใช้ WAC ต้นวันของวันที่ทำรายการ"
+   },
+   {
+    "src": "/designs/BR-06-05-02/05.png",
+    "title": "ระบุเลข GR ที่ไม่มีในระบบ"
+   },
+   {
+    "src": "/designs/BR-06-05-02/06.png",
+    "title": "ใช้ WAC ต้นวัน และบันทึกแหล่งที่มา"
+   },
+   {
+    "src": "/designs/BR-06-05-02/07.png",
+    "title": "ยืนยันเอกสาร: ตัดสต็อกและมูลค่าสินค้าคงคลัง"
+   },
+   {
+    "src": "/designs/BR-06-05-02/08.png",
+    "title": "ตรวจย้อนหลังแหล่งที่มาของต้นทุน"
+   }
+  ]
+ },
+ "BR-06-05-04": {
+  "name": "BR-06-05-04 การอนุมัติใบคืนสินค้าและการแจ้งเตือน (Return Approval & Email Notification)",
+  "mockup": "/designs/BR-06-05-04/mockup.html",
+  "version": 1795750470,
+  "steps": [
+   {
+    "src": "/designs/BR-06-05-04/01.png",
+    "title": "สร้างใบคืนสินค้าแล้วกดบันทึก: สถานะ Draft"
+   },
+   {
+    "src": "/designs/BR-06-05-04/02.png",
+    "title": "พนักงานกด “Submit for Approval”"
+   },
+   {
+    "src": "/designs/BR-06-05-04/03.png",
+    "title": "สถานะเปลี่ยนเป็นรออนุมัติ และส่งอีเมล"
+   },
+   {
+    "src": "/designs/BR-06-05-04/04.png",
+    "title": "ผู้อนุมัติได้รับอีเมลสรุป พร้อมลิงก์เปิดเอกสาร"
+   },
+   {
+    "src": "/designs/BR-06-05-04/05.png",
+    "title": "ผู้จัดการเห็นปุ่ม Approve / Reject"
+   },
+   {
+    "src": "/designs/BR-06-05-04/06.png",
+    "title": "กด Reject แล้วระบุเหตุผล"
+   },
+   {
+    "src": "/designs/BR-06-05-04/07.png",
+    "title": "อีกทางเลือก: ผู้จัดการไม่อนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-05-04/08.png",
+    "title": "พนักงานนำเอกสารที่ถูก Reject กลับไปแก้ไข"
+   },
+   {
+    "src": "/designs/BR-06-05-04/09.png",
+    "title": "หลัง Approve: อนุมัติให้ส่งของคืนได้ แต่สต็อกยังเท่าเดิม"
+   },
+   {
+    "src": "/designs/BR-06-05-04/10.png",
+    "title": "พนักงานส่งมอบของแล้ว กดยืนยันการส่งคืนจริง"
+   },
+   {
+    "src": "/designs/BR-06-05-04/11.png",
+    "title": "สถานะ Completed และตัดสต็อก"
+   },
+   {
+    "src": "/designs/BR-06-05-04/12.png",
+    "title": "Cancel เอกสารตามสิทธิ์และเงื่อนไข"
+   },
+   {
+    "src": "/designs/BR-06-05-04/13.png",
+    "title": "ตรวจประวัติการอนุมัติ"
+   }
+  ]
+ },
+ "BR-06-05-05": {
+  "name": "BR-06-05-05 รายงานสรุปการคืนสินค้าให้ผู้ขาย (Return to Vendor Reports)",
+  "mockup": "/designs/BR-06-05-05/mockup.html",
+  "version": 1795750479,
+  "steps": [
+   {
+    "src": "/designs/BR-06-05-05/01.png",
+    "title": "กำหนดตัวกรอง แล้วกด “แสดงรายงาน”"
+   },
+   {
+    "src": "/designs/BR-06-05-05/02.png",
+    "title": "สรุปตามเหตุผลการคืน (Return by Reason Code)"
+   },
+   {
+    "src": "/designs/BR-06-05-05/03.png",
+    "title": "คลิกดูเอกสารย่อยของเหตุผล Damaged"
+   },
+   {
+    "src": "/designs/BR-06-05-05/04.png",
+    "title": "เลือกแท็บ “สรุปตามผู้ขาย”"
+   },
+   {
+    "src": "/designs/BR-06-05-05/05.png",
+    "title": "สรุปตามผู้ขาย (Return by Supplier)"
+   },
+   {
+    "src": "/designs/BR-06-05-05/06.png",
+    "title": "สรุปตามสินค้า (Return by Item)"
+   },
+   {
+    "src": "/designs/BR-06-05-05/07.png",
+    "title": "กด “Export Excel”"
+   },
+   {
+    "src": "/designs/BR-06-05-05/08.png",
+    "title": "สร้างไฟล์ Spreadsheet"
+   }
+  ]
+ },
+ "BR-06-06-01": {
+  "name": "BR-06-06-01 กระบวนการโอนย้ายสินค้าและการแจ้งเตือนสาขาปลายทางเมื่อไม่ทำรับเข้า (Transfer Process)",
+  "mockup": "/designs/BR-06-06-01/mockup.html",
+  "version": 1795750498,
+  "steps": [
+   {
+    "src": "/designs/BR-06-06-01/01.png",
+    "title": "ตั้งจำนวนวันครบกำหนดรับโอน และผู้รับอีเมลรายสาขา"
+   },
+   {
+    "src": "/designs/BR-06-06-01/02.png",
+    "title": "ตั้งค่าเริ่มต้นระดับ Brand และ Override ระดับ Shop"
+   },
+   {
+    "src": "/designs/BR-06-06-01/03.png",
+    "title": "สต็อกไม่พอ: อนุมัติโอนออกไม่ได้"
+   },
+   {
+    "src": "/designs/BR-06-06-01/04.png",
+    "title": "สต็อกพอ: ส่งใบโอนออกเข้าสู่การอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-06-01/05.png",
+    "title": "สต็อกพอ: กดอนุมัติใบโอนออก"
+   },
+   {
+    "src": "/designs/BR-06-06-01/06.png",
+    "title": "ตัดสต็อกต้นทางและจบงานฝั่งต้นทางทันที"
+   },
+   {
+    "src": "/designs/BR-06-06-01/07.png",
+    "title": "สาขาปลายทางเห็นรายการ Transfer In สถานะรอรับ"
+   },
+   {
+    "src": "/designs/BR-06-06-01/08.png",
+    "title": "สาขาปลายทางระบุจำนวนรับจริงและหมายเหตุ"
+   },
+   {
+    "src": "/designs/BR-06-06-01/09.png",
+    "title": "ส่งใบรับโอนเข้าสู่การอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-06-01/10.png",
+    "title": "กดอนุมัติรับโอน: เพิ่มสต็อกตามที่รับจริง"
+   },
+   {
+    "src": "/designs/BR-06-06-01/11.png",
+    "title": "สต็อกปลายทางเพิ่มตามจำนวนรับจริง"
+   },
+   {
+    "src": "/designs/BR-06-06-01/12.png",
+    "title": "อีกกรณี: เกินกำหนดแล้วยังไม่อนุมัติรับ ตอน EOD เปลี่ยนเป็น Overdue"
+   },
+   {
+    "src": "/designs/BR-06-06-01/13.png",
+    "title": "ส่งอีเมล Overdue พร้อมลิงก์เอกสาร"
+   },
+   {
+    "src": "/designs/BR-06-06-01/14.png",
+    "title": "ส่วนกลางจับคู่ใบโอนออกกับใบรับโอน"
+   },
+   {
+    "src": "/designs/BR-06-06-01/15.png",
+    "title": "ดูประวัติสถานะและการดำเนินการของเอกสารโอน"
+   }
+  ]
+ },
+ "BR-06-07-01": {
+  "name": "BR-06-07-01 ประเภทการตรวจนับและการคำนวณผลต่างสต็อก (Stock Count Types & Variance Calculation)",
+  "mockup": "/designs/BR-06-07-01/mockup.html",
+  "version": 1795750509,
+  "steps": [
+   {
+    "src": "/designs/BR-06-07-01/01.png",
+    "title": "เลือกประเภท Store Count"
+   },
+   {
+    "src": "/designs/BR-06-07-01/02.png",
+    "title": "บันทึกผลนับได้ทั้งผ่านระบบและ HHT Device"
+   },
+   {
+    "src": "/designs/BR-06-07-01/03.png",
+    "title": "บันทึกจำนวนนับจริง"
+   },
+   {
+    "src": "/designs/BR-06-07-01/04.png",
+    "title": "เก็บผลต่างเป็นประวัติเท่านั้น"
+   },
+   {
+    "src": "/designs/BR-06-07-01/05.png",
+    "title": "เลือกประเภท Audit Count"
+   },
+   {
+    "src": "/designs/BR-06-07-01/06.png",
+    "title": "บันทึกจำนวนนับจริง แล้วส่งอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-07-01/07.png",
+    "title": "ผู้อนุมัติตรวจมูลค่าผลต่าง แล้วกด Approve"
+   },
+   {
+    "src": "/designs/BR-06-07-01/08.png",
+    "title": "Stock On Hand เท่ากับจำนวนนับจริงทันที"
+   },
+   {
+    "src": "/designs/BR-06-07-01/09.png",
+    "title": "บันทึกการปรับจาก Audit Count เป็น Non-Sales Transaction"
+   }
+  ]
+ },
+ "BR-06-07-03": {
+  "name": "BR-06-07-03 การกำหนดรอบเวลาการตรวจนับและการแจ้งเตือนจาก HQ (Counting Schedule & HQ Mandatory Count Alerts)",
+  "mockup": "/designs/BR-06-07-03/mockup.html",
+  "version": 1795750523,
+  "steps": [
+   {
+    "src": "/designs/BR-06-07-03/01.png",
+    "title": "เลือก Brand หรือกลุ่มสาขา และความถี่การนับ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/02.png",
+    "title": "กำหนดหมวดบังคับนับ 3 Department ต่อเดือน"
+   },
+   {
+    "src": "/designs/BR-06-07-03/03.png",
+    "title": "กำหนดรอบ ช่วงวันที่ ประเภทการนับ และสถานะ Policy"
+   },
+   {
+    "src": "/designs/BR-06-07-03/04.png",
+    "title": "บันทึกและส่งตารางนับไปยังสาขา"
+   },
+   {
+    "src": "/designs/BR-06-07-03/05.png",
+    "title": "สาขาได้รับการแจ้งเตือน Counting Task"
+   },
+   {
+    "src": "/designs/BR-06-07-03/06.png",
+    "title": "สาขาดูรายการงานตรวจนับที่ได้รับจาก HQ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/07.png",
+    "title": "รายการสินค้าใน 3 Departments ลงเครื่อง HHT"
+   },
+   {
+    "src": "/designs/BR-06-07-03/08.png",
+    "title": "สแกนนับโดยไม่แสดงยอดในระบบ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/09.png",
+    "title": "นับครบแล้วส่งผลกลับให้ผู้จัดการ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/10.png",
+    "title": "ระบบคำนวณ Variance จากผลที่ส่ง ด้วย Beginning WAC"
+   },
+   {
+    "src": "/designs/BR-06-07-03/11.png",
+    "title": "ผู้จัดการตรวจและอนุมัติผลการนับ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/12.png",
+    "title": "HQ ดูสถานะรายสาขาครบ 5 สถานะ"
+   },
+   {
+    "src": "/designs/BR-06-07-03/13.png",
+    "title": "HQ เปิดดูผลการนับและผลต่างของสาขา"
+   }
+  ]
+ },
+ "BR-06-08-01": {
+  "name": "BR-06-08-01 การกำหนดและการควบคุมเหตุผลการปรับปรุงสต็อก (Stock Adjustment Reason Codes & HQ Master Control)",
+  "mockup": "/designs/BR-06-08-01/mockup.html",
+  "version": 1795750533,
+  "steps": [
+   {
+    "src": "/designs/BR-06-08-01/01.png",
+    "title": "เปิดหน้าจัดการ Master Reason Code แล้วกดเพิ่ม"
+   },
+   {
+    "src": "/designs/BR-06-08-01/02.png",
+    "title": "ระบุเหตุผล ประเภทปรับเพิ่ม/ลด และสถานะเปิดใช้งาน"
+   },
+   {
+    "src": "/designs/BR-06-08-01/03.png",
+    "title": "บันทึกแล้วซิงค์ลงทุกสาขาอัตโนมัติ"
+   },
+   {
+    "src": "/designs/BR-06-08-01/04.png",
+    "title": "หน้าปรับลดสต็อก: กดช่อง Reason Code"
+   },
+   {
+    "src": "/designs/BR-06-08-01/05.png",
+    "title": "แสดงเฉพาะเหตุผลที่ HQ เปิดใช้งาน"
+   },
+   {
+    "src": "/designs/BR-06-08-01/06.png",
+    "title": "หน้าปรับเพิ่มสต็อกใช้ Dropdown เช่นเดียวกัน"
+   },
+   {
+    "src": "/designs/BR-06-08-01/07.png",
+    "title": "บน HHT เลือกเหตุผลจากรายการเท่านั้น"
+   }
+  ]
+ },
+ "BR-06-08-02": {
+  "name": "BR-06-08-02 การแสดงมูลค่าต้นทุนและการอนุมัติรายการปรับปรุงสต็อก (Adjustment Cost Display & Approval Decision)",
+  "mockup": "/designs/BR-06-08-02/mockup.html",
+  "version": 1795750539,
+  "steps": [
+   {
+    "src": "/designs/BR-06-08-02/01.png",
+    "title": "แสดงราคาทุนต่อหน่วยและมูลค่ารายรายการ"
+   },
+   {
+    "src": "/designs/BR-06-08-02/02.png",
+    "title": "แสดงมูลค่าต้นทุนรวมทั้งเอกสารก่อนปุ่มอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-08-02/03.png",
+    "title": "ผู้จัดการตรวจมูลค่า แล้วกดอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-08-02/04.png",
+    "title": "เอกสารได้รับอนุมัติ"
+   },
+   {
+    "src": "/designs/BR-06-08-02/05.png",
+    "title": "กรณีดึง WAC ไม่ได้: ปุ่มอนุมัติถูกปิด"
+   }
+  ]
+ },
+ "BR-06-10-01": {
+  "name": "BR-06-10-01 การจัดการป้ายราคาปกติและการสั่งพิมพ์ ณ สาขา (Regular Price Tag Management)",
+  "mockup": "/designs/BR-06-10-01/mockup.html",
+  "version": 1795750551,
+  "steps": [
+   {
+    "src": "/designs/BR-06-10-01/01.png",
+    "title": "เปิดให้สร้างและส่งคิวป้ายราคาอัตโนมัติ"
+   },
+   {
+    "src": "/designs/BR-06-10-01/02.png",
+    "title": "อนุมัติเปลี่ยนราคาขาย"
+   },
+   {
+    "src": "/designs/BR-06-10-01/03.png",
+    "title": "ระบบส่งสินค้าที่เปลี่ยนราคาเข้าคิวพิมพ์ของสาขา"
+   },
+   {
+    "src": "/designs/BR-06-10-01/04.png",
+    "title": "POS / Backoffice แจ้งเตือนมีคิวป้ายราคาใหม่"
+   },
+   {
+    "src": "/designs/BR-06-10-01/05.png",
+    "title": "เปิดรายการป้ายรอพิมพ์จากระบบ POS ได้โดยตรง"
+   },
+   {
+    "src": "/designs/BR-06-10-01/06.png",
+    "title": "เลือกพิมพ์เฉพาะรายการ"
+   },
+   {
+    "src": "/designs/BR-06-10-01/07.png",
+    "title": "กด “พิมพ์ที่เลือก”"
+   },
+   {
+    "src": "/designs/BR-06-10-01/08.png",
+    "title": "อีกทางเลือก: กด “พิมพ์ทั้งหมด”"
+   },
+   {
+    "src": "/designs/BR-06-10-01/09.png",
+    "title": "ส่งป้ายออกเครื่องพิมพ์ป้ายราคาประจำสาขา"
+   },
+   {
+    "src": "/designs/BR-06-10-01/10.png",
+    "title": "รายการเปลี่ยนเป็นพิมพ์แล้ว"
+   }
+  ]
+ },
+ "BR-06-10-03": {
+  "name": "BR-06-10-03 แม่แบบป้ายราคาสำหรับสินค้าจัดรายการโปรโมชั่น (Promotion Price Tag Templates)",
+  "mockup": "/designs/BR-06-10-03/mockup.html",
+  "version": 1795750561,
+  "steps": [
+   {
+    "src": "/designs/BR-06-10-03/01.png",
+    "title": "จัดวาง Layout และผูกฟิลด์ข้อมูลลงแม่แบบ"
+   },
+   {
+    "src": "/designs/BR-06-10-03/02.png",
+    "title": "เลือกขนาดแม่แบบ 3×2 นิ้ว"
+   },
+   {
+    "src": "/designs/BR-06-10-03/03.png",
+    "title": "เลือกรหัสโปรโมชั่นหรือสินค้า"
+   },
+   {
+    "src": "/designs/BR-06-10-03/04.png",
+    "title": "ชื่อ รหัส ราคาปกติ ราคาโปรโมชั่น และระยะเวลา เติมบนป้าย"
+   },
+   {
+    "src": "/designs/BR-06-10-03/05.png",
+    "title": "เปลี่ยนเป็นแม่แบบ 5×8 นิ้ว"
+   },
+   {
+    "src": "/designs/BR-06-10-03/06.png",
+    "title": "เปลี่ยนเป็นแม่แบบ 8×10 นิ้ว"
+   },
+   {
+    "src": "/designs/BR-06-10-03/07.png",
+    "title": "กด “พิมพ์ป้าย”"
+   },
+   {
+    "src": "/designs/BR-06-10-03/08.png",
+    "title": "ส่งคำสั่งพิมพ์แล้ว"
+   }
+  ]
+ },
+ "BR-06-11-01": {
+  "name": "BR-06-11-01 ฟังก์ชันหลักบนแอปพลิเคชัน HHT Device (HHT Device Core Application)",
+  "mockup": "/designs/BR-06-11-01/mockup.html",
+  "version": 1795750575,
+  "steps": [
+   {
+    "src": "/designs/BR-06-11-01/01.png",
+    "title": "พนักงานเข้าสู่ระบบ"
+   },
+   {
+    "src": "/designs/BR-06-11-01/02.png",
+    "title": "กรณีพนักงานไม่มีสิทธิ์: เข้าใช้งานไม่ได้"
+   },
+   {
+    "src": "/designs/BR-06-11-01/03.png",
+    "title": "เมนูหลัก 5 ฟังก์ชัน"
+   },
+   {
+    "src": "/designs/BR-06-11-01/04.png",
+    "title": "สแกนสินค้าและระบุจำนวนสั่ง"
+   },
+   {
+    "src": "/designs/BR-06-11-01/05.png",
+    "title": "Smart Order: ดูสต็อกและยอดแนะนำ แล้วส่งร่างใบสั่งซื้อ"
+   },
+   {
+    "src": "/designs/BR-06-11-01/06.png",
+    "title": "นับแบบ Blind Count ไม่แสดงยอดในระบบ"
+   },
+   {
+    "src": "/designs/BR-06-11-01/07.png",
+    "title": "เลือกรอบการนับ: Cycle Count หรือ Full Count"
+   },
+   {
+    "src": "/designs/BR-06-11-01/08.png",
+    "title": "บันทึกรับสินค้าอ้างอิง PO / Invoice"
+   },
+   {
+    "src": "/designs/BR-06-11-01/09.png",
+    "title": "โอนย้ายสินค้าออก / เข้า"
+   },
+   {
+    "src": "/designs/BR-06-11-01/10.png",
+    "title": "สแกนตรวจรับสินค้าโอนเข้า"
+   },
+   {
+    "src": "/designs/BR-06-11-01/11.png",
+    "title": "สแกนดูราคา สต็อก และโปรโมชั่น"
+   },
+   {
+    "src": "/designs/BR-06-11-01/12.png",
+    "title": "ไม่มีสัญญาณ: พักข้อมูลไว้ในเครื่อง"
+   },
+   {
+    "src": "/designs/BR-06-11-01/13.png",
+    "title": "กลับมาออนไลน์: ส่งข้อมูลเข้า Cloud Inventory"
+   }
+  ]
+ }
+}

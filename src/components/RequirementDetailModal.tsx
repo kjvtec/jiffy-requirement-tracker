@@ -41,6 +41,8 @@ import LightboxModal from './LightboxModal';
 import ImageUploader from './ImageUploader';
 import FormattedText from './FormattedText';
 import RichCommentEditor from './RichCommentEditor';
+import DesignScreensPanel from './DesignScreensPanel';
+import { findDesignSet } from '@/lib/designScreens';
 import { encodeMessage, splitMessage } from '@/lib/activityImages';
 
 interface RequirementDetailModalProps {
@@ -104,6 +106,7 @@ export default function RequirementDetailModal({
   loadActivity,
   onAddComment,
 }: RequirementDetailModalProps) {
+  const [view, setView] = useState<'detail' | 'design'>('detail');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxImages, setLightboxImages] = useState<RequirementImage[]>([]);
@@ -160,6 +163,7 @@ export default function RequirementDetailModal({
   // Re-sync local fields whenever a different requirement is shown.
   useEffect(() => {
     if (!requirement) return;
+    setView('detail');
     setDevAssigned(requirement.dev_assigned || '');
     setAsking(false);
     setAskNote('');
@@ -193,6 +197,8 @@ export default function RequirementDetailModal({
   const CoreIcon = CORE_ICON[requirement.core_function];
   const images = requirement.images;
   const needsInfo = requirement.info_requested && requirement.status !== 'Done';
+  const design = findDesignSet(requirement.title);
+  const activeView = design ? view : 'detail';
 
   const handleStatusClick = async (next: RequirementStatusType) => {
     if (next === requirement.status) return;
@@ -351,8 +357,38 @@ export default function RequirementDetailModal({
           </div>
         </div>
 
+        {/* View switcher: shown only when this requirement has design screens */}
+        {design && (
+          <div className="border-b border-line px-5 py-2 flex flex-wrap gap-2 shrink-0" role="tablist">
+            {(
+              [
+                { key: 'detail', label: 'รายละเอียด Requirement', icon: FileText },
+                { key: 'design', label: `หน้าจอ Design (${design.steps.length})`, icon: Images },
+              ] as const
+            ).map(({ key, label, icon: Icon }) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={activeView === key}
+                onClick={() => setView(key)}
+                className={activeView === key ? 'btn-brand' : 'btn-secondary'}
+              >
+                <Icon className="w-4 h-4" aria-hidden />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {activeView === 'design' && design && (
+          <div key={requirement.id} className="p-4 lg:p-6 overflow-y-auto flex-1 text-base text-slate-700">
+            <DesignScreensPanel design={design} />
+          </div>
+        )}
+
         {/* Body */}
-        <div className="p-6 lg:p-8 space-y-7 overflow-y-auto flex-1 text-base text-slate-700">
+        <div hidden={activeView !== 'detail'} className="p-6 lg:p-8 space-y-7 overflow-y-auto flex-1 text-base text-slate-700">
           {/* Dev is waiting for more information */}
           {needsInfo && (
             <div className="need-info-beacon rounded-xl border-2 p-4 space-y-3">

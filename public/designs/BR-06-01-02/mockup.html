@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BR-06-01-02 Product &amp; Order UOM Selection</title><style>*{box-sizing:border-box}
+body{margin:0;background:#eff8ff;color:#1f2d3d;font:14px/1.5 'IBM Plex Sans Thai',sans-serif}
+button,select{font:inherit}
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#111c28;color:#fff;padding:7px 16px;font-size:13px}
+.demo button,.demo select{background:#fff;color:#1f2d3d;border:0;border-radius:7px;padding:3px 10px;cursor:pointer;max-width:100%}
+.cap{display:flex;gap:14px;align-items:center;background:#1f2d3d;color:#fff;padding:10px 20px;min-height:72px;position:relative;z-index:20}
+.cap>b{background:#7c3aed;border-radius:10px;padding:4px 14px;font-size:20px;white-space:nowrap}
+.cap h3{margin:0;font-size:18px;font-weight:600}
+.cap p{margin:0;font-size:13px;opacity:.82}
+#screen{position:relative;min-height:568px;display:flex;flex-direction:column}
+.hl{outline:4px solid #7c3aed!important;outline-offset:2px;cursor:pointer}
+.scroll.hl,tr.hl{outline-offset:-4px}
+.shell{display:flex;flex:1}
+aside{width:62px;flex:none;background:#fff;border-right:1px solid #dcecf8;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0}
+aside span{width:42px;height:40px;border-radius:10px;display:grid;place-items:center;color:#1470b8;font-size:20px}
+aside span.on{background:#e3f2fd}
+.page{flex:1;min-width:0}
+.top{background:#fff;padding:12px 20px;border-bottom:1px solid #dcecf8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top span{color:#5b7089}
+main{padding:16px 20px 26px}
+.title{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:19px;margin:0}
+.crumb{margin-left:auto;color:#5b7089;font-size:13px}
+.card{background:#fff;border:1px solid #dcecf8;border-radius:14px;margin-bottom:14px}
+.ch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#f5fbff;border-bottom:1px solid #dcecf8;border-radius:14px 14px 0 0}
+.ch h2{font-size:16px;margin:0 auto 0 0}
+.cb{padding:14px 16px}
+.cb.foot{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fld.wide{grid-column:1/-1}
+label{display:block;font-size:13px;color:#5b7089;font-weight:500}
+.ro,.inp{min-height:38px;display:flex;align-items:center;gap:8px;border:1px solid #dcecf8;border-radius:10px;padding:4px 10px;background:#f6f8fa}
+.inp{background:#eef8ff;border-color:#b9dcf5}
+.inp i{margin-left:auto;font-style:normal;color:#5b7089}
+.mini{min-height:32px;min-width:84px;display:inline-flex}
+.changed{color:#d6336c;font-weight:700;background:#fff0f6;border-color:#f7a8c4}
+.bad{border:2px solid #d03b3b;background:#fff5f5}
+.chk{display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid #8fb9d8;border-radius:5px;font-size:13px;color:#fff}
+.chk.on{background:#38a3ee;border-color:#38a3ee}
+.btn{min-height:36px;border:1px solid #c9e4f7;background:#fff;border-radius:10px;padding:0 14px;font-weight:500;color:inherit;white-space:nowrap}
+.btn.pri{background:#38a3ee;border-color:#38a3ee;color:#fff}
+.btn.danger{color:#c92a2a;border-color:#f1b4b4}
+.btn:disabled{background:#e9eef2;border-color:#dde3e8;color:#97a4b0}
+.right{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:4px 0 14px}
+.cb .right{margin:0}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.c-green{background:#e4f6e4;color:#0b6b0b;border-color:#9fdc9f}
+.c-amber{background:#fff4d9;color:#7a5200;border-color:#f0cd75}
+.c-red{background:#fdeaea;color:#a02222;border-color:#efb0b0}
+.c-blue{background:#e6f0fc;color:#1b569c;border-color:#a9c9f2}
+.c-gray{background:#eef1f4;color:#4d5c6c;border-color:#d3dae1}
+.alert{border:1px solid;border-radius:12px;padding:10px 16px;margin-bottom:14px}
+.alert b{display:block;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #dcecf8}
+th{font-size:13px;color:#5b7089;background:#f5fbff;font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.dim td{color:#8693a0;background:#fafafa}
+tr.good td{background:#f1fbf1}
+tr.warn td{background:#fff8e6}
+tr.bad2 td{background:#fff0f0}
+.note{font-size:13px;color:#5b7089;margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid #c9e4f7;background:#fff;border-radius:10px;padding:6px 14px;font-weight:500}
+.tab.on{background:#38a3ee;border-color:#38a3ee;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #dcecf8;border-radius:14px;padding:12px 16px}
+.kpi span{font-weight:600;font-size:13px}
+.kpi b{display:block;font-size:28px}
+.kpi small,.tile small{color:#5b7089;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid #dcecf8;border-radius:14px;padding:22px 14px;text-align:center}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.flow span{border:1px solid #d3dae1;background:#fff;border-radius:99px;padding:3px 14px;font-size:13px}
+.flow span.done{background:#e4f6e4;border-color:#9fdc9f}
+.flow span.on{background:#1470b8;border-color:#1470b8;color:#fff;font-weight:600}
+.flow i{font-style:normal;color:#8693a0}
+.ov{position:absolute;inset:0;background:#0f1e2d80;display:flex;align-items:flex-start;justify-content:center;padding:90px 16px 16px;z-index:9}
+.modal{background:#fff;border-radius:16px;width:min(560px,100%)}
+.modal.wide{width:min(980px,100%)}
+.modal header{padding:13px 18px;border-bottom:1px solid #dcecf8;font-weight:700;font-size:16px;border-radius:16px 16px 0 0}
+.modal .body{padding:14px 18px}
+.modal footer{padding:12px 18px;border-top:1px solid #dcecf8;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap;flex:1}
+.stage .side{width:440px;max-width:100%}
+.stage .side:empty{display:none}
+.phone{width:390px;max-width:100%;min-height:640px;background:#fff;border:10px solid #263445;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pbar{display:flex;justify-content:space-between;font-size:12px;padding:5px 14px;background:#263445;color:#fff}
+.pbar span:last-child{color:#7ee787}
+.pbar span.off{color:#ffc069}
+.phead{background:#1470b8;color:#fff;padding:10px 14px;font-weight:700;font-size:17px}
+.phead small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.pbody{padding:12px;flex:1;background:#f5fbff}
+.pbody .btn{width:100%;margin-top:6px}
+.pfoot{padding:10px 12px;border-top:1px solid #dcecf8}
+.pfoot .btn{width:100%}
+.phone .ov{padding:90px 14px}
+.phone .modal footer .btn{width:auto}
+.scanbox{border:2px dashed #38a3ee;border-radius:12px;padding:14px;text-align:center;color:#1470b8;font-weight:600;background:#fff;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid #dcecf8;border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.line small{display:block;color:#5b7089;font-size:12px}
+.line>span{text-align:right;font-weight:600}
+.mail{max-width:760px;margin:28px auto;background:#fff;border:1px solid #dcecf8;border-radius:14px;width:calc(100% - 32px)}
+.mhead{padding:14px 20px;border-bottom:1px solid #dcecf8;background:#f5fbff;border-radius:14px 14px 0 0}
+.mhead label{display:inline-block;width:52px}
+.mbody{padding:16px 20px}
+.link{color:#1470b8;font-weight:700;text-decoration:underline}
+.labels{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.label{background:#fff;border:2px solid #1f2d3d;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+.label .lh{background:#d6336c;color:#fff;font-weight:700;padding:3px}
+.label .lb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 8px}
+.label del{color:#5b7089}
+.label strong{color:#d6336c;line-height:1.1}
+.label small{font-size:11px;color:#46566a}
+.s32{width:300px;height:200px}.s32 strong{font-size:40px}
+.s58{width:250px;height:400px}.s58 strong{font-size:56px}
+.s810{width:400px;height:500px}.s810 strong{font-size:84px}.s810 .lb{font-size:20px}
+.reg{width:230px;height:140px}.reg .lh{background:#1f2d3d}.reg strong{font-size:38px;color:#1f2d3d}
+.dev{background:#fff;border-top:4px solid #1f2d3d;padding:12px 20px 14px;font:14px/1.55 'IBM Plex Sans Thai',sans-serif;color:#1f2d3d}
+.dev h4{margin:0 0 8px;font-size:16px}
+.dev ul{list-style:none;margin:0;padding:0}
+.dev li{display:grid;grid-template-columns:24px 150px 1fr;gap:10px;align-items:start;padding:5px 0;border-bottom:1px solid #e6eef5}
+.dev li i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;background:#1f2d3d;color:#fff;display:grid;place-items:center;font-size:12px}
+.dev li b{font-size:13px;color:#46566a}
+.dev li.kW{background:#fff6dd;border-radius:6px;border-bottom-color:#fff}
+.dev li.kW i{background:#a86400}
+.dev li.kW b{color:#7a4a00}
+.dev p{margin:8px 0 0;font-size:12.5px;color:#5b7089}
+@media (max-width:700px){.dev li{grid-template-columns:24px 1fr}.dev li span{grid-column:2}}
+</style></head><body>
+<nav class="demo">แถบจำลอง: กดกรอบสีม่วงเพื่อไปต่อ <button id="prev">‹ ก่อนหน้า</button><select id="pick" aria-label="เลือก Step"></select><button id="next">ถัดไป ›</button></nav>
+<div class="cap" id="cap"></div><div id="screen"></div><div id="dev"></div>
+<script>
+/* ตัวสร้างหน้าจอกลาง: ใช้ร่วมกันทุกหัวข้อเพื่อให้รูปแบบเหมือนกัน */
+const TOPICS = [];
+const T = t => TOPICS.push(t);
+
+/* ---------- ข้อมูลตัวอย่างมาตรฐาน ---------- */
+const BR = '03018 : BK Srinakarin KM.10 (OB)';
+const BR2 = 'TEST-02 : สาขาตัวอย่าง 02';
+const DATE = '27/11/2026';
+const SUP = 'SUP-TEST-A : ผู้จำหน่ายตัวอย่าง A';
+const SUP2 = 'SUP-TEST-B : ผู้จำหน่ายตัวอย่าง B';
+// [รหัส, ชื่อ, หน่วย, ราคาซื้อตัวอย่าง, บาร์โค้ดสมมติ]
+const P = [
+  ['JF-DEMO-001', 'น้ำดื่ม 600 มล.', 'ขวด', 10, 'DEMO000000011'],
+  ['JF-DEMO-002', 'กาแฟพร้อมดื่ม 180 มล.', 'กระป๋อง', 17, 'DEMO000000028'],
+  ['JF-DEMO-003', 'แซนด์วิชแฮมชีส', 'ชิ้น', 35, 'DEMO000000035']];
+
+const money = n => Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+/* ---------- ชิ้นส่วนหน้าจอ (hl = จุดที่ต้องกดหรือต้องดู) ---------- */
+const H = on => on ? ' hl' : '';
+const tag = (t, c = 'gray') => `<span class="tag c-${c}">${t}</span>`;
+const btn = (t, o = {}) => `<button class="btn${o.pri ? ' pri' : ''}${o.danger ? ' danger' : ''}${H(o.hl)}"${o.dis ? ' disabled' : ''}>${t}</button>`;
+const field = (label, value, o = {}) => `<div class="fld${o.wide ? ' wide' : ''}"><label>${label}</label><div class="${o.input ? 'inp' : 'ro'}${o.err ? ' bad' : ''}${H(o.hl)}">${value}${o.drop ? '<i>▾</i>' : ''}</div></div>`;
+const fields = list => `<div class="facts">${list.join('')}</div>`;
+const cell = (v, o = {}) => `<div class="${o.lock ? 'ro' : 'inp'} mini${o.changed ? ' changed' : ''}${o.err ? ' bad' : ''}${H(o.hl)}">${v}${o.drop ? '<i>▾</i>' : ''}${o.lock ? ' 🔒' : ''}</div>`;
+const chk = (on, hl) => `<span class="chk${on ? ' on' : ''}${H(hl)}">${on ? '✓' : ''}</span>`;
+function table(cols, rows, o = {}) {
+  const num = o.num || [];
+  const nc = i => num.includes(i) ? ' class="n"' : '';
+  return `<div class="scroll${H(o.hl)}"><table><thead><tr>${cols.map((c, i) => `<th${nc(i)}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r, ri) => `<tr class="${(o.rowClass || {})[ri] || ''}${H(o.hlRow === ri)}">${r.map((c, i) => `<td${nc(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const card = (title, body, actions = '', o = {}) => `<div class="card${H(o.hl)}">${title ? `<div class="ch"><h2>${title}</h2>${actions}</div>` : ''}${o.flush ? body : `<div class="cb">${body}</div>`}</div>`;
+const tcard = (title, tableHtml, actions = '', foot = '') => card(title, tableHtml + (foot ? `<div class="cb foot">${foot}</div>` : ''), actions, {flush: true});
+const alertBox = (c, title, text = '', hl) => `<div class="alert c-${c}${H(hl)}"><b>${title}</b>${text}</div>`;
+const modal = (title, body, foot, o = {}) => `<div class="ov"><div class="modal${o.wide ? ' wide' : ''}${H(o.hl)}"><header class="${o.color ? 'c-' + o.color : ''}">${title}</header><div class="body">${body}</div><footer>${foot}</footer></div></div>`;
+const tabs = (list, active, hl) => `<div class="tabs">${list.map((t, i) => `<span class="tab${i === active ? ' on' : ''}${H(i === hl)}">${t}</span>`).join('')}</div>`;
+const kpis = list => `<div class="kpis">${list.map(k => `<div class="kpi${H(k[3])}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2] || ''}</small></div>`).join('')}</div>`;
+const tiles = list => `<div class="tiles">${list.map(t => `<div class="tile${H(t[2])}"><b>${t[0]}</b><small>${t[1] || ''}</small></div>`).join('')}</div>`;
+const note = t => `<p class="note">${t}</p>`;
+const right = h => `<div class="right">${h}</div>`;
+const flow = (list, active) => `<div class="flow">${list.map((x, i) => `<span class="${i === active ? 'on' : i < active ? 'done' : ''}">${x}</span>`).join('<i>→</i>')}</div>`;
+
+/* ---------- โครงหน้าจอแต่ละระบบ ---------- */
+const SYS = {inv: 'vTec Cloud Inventory', hq: 'vTec Cloud HQ', bo: 'vTec Store Backoffice', pos: 'vTec POS', batch: 'vTec Cloud Inventory · งานประมวลผลกลาง'};
+const web = o => `<div class="shell"><aside>${['⌂', '≣', '▦', '⚙'].map((x, i) => `<span class="${i === 1 ? 'on' : ''}">${x}</span>`).join('')}</aside><div class="page"><div class="top"><b>${o.who || BR}</b><span>${SYS[o.sys || 'inv']}${o.user ? ' · ' + o.user : ''}</span></div><main><div class="title"><h1>${o.title}</h1>${o.status || ''}${o.menu ? `<span class="crumb">${o.menu}</span>` : ''}</div>${o.body}</main></div></div>${o.modal || ''}`;
+const hht = o => `<div class="stage"><div class="side">${o.side || ''}</div><div class="phone"><div class="pbar"><span>vTec HHT App</span><span class="${o.offline ? 'off' : ''}">${o.offline ? '● ออฟไลน์' : '● ออนไลน์'}</span></div><div class="phead">${o.title}<small>${o.sub || BR}</small></div><div class="pbody">${o.body}</div>${o.foot ? `<div class="pfoot">${o.foot}</div>` : ''}${o.modal || ''}</div></div>`;
+const scan = (text, hl) => `<div class="scanbox${H(hl)}">▥ ${text}</div>`;
+const line = (a, b, c = '', hl) => `<div class="line${H(hl)}"><div><b>${a}</b><small>${b}</small></div><span>${c}</span></div>`;
+const email = o => `<div class="mail"><div class="mhead"><div><label>ถึง</label>${o.to}</div><div><label>เรื่อง</label><b>${o.subject}</b></div></div><div class="mbody">${o.body}<p><span class="link${H(o.hl)}">เปิดเอกสารในระบบ ›</span></p><p class="note">ตัวอย่างอีเมล ผู้รับและลิงก์เป็นข้อมูลสมมติ</p></div></div>`;
+
+const S = (g, t, d, s) => ({g, t, d, s});
+const PO_MENU = 'จัดซื้อ > เอกสารใบสั่งซื้อ';
+
+/* ===== 06-01-02 ===== */
+(() => {
+  const head = hl => card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย (Supplier)', hl ? 'เลือกผู้ขาย' : SUP, {input: true, drop: true, hl}), field('วันที่เอกสาร', DATE)]));
+  const cols = ['#', 'รหัสสินค้า', 'ชื่อสินค้า', 'หน่วยสั่งซื้อ', 'จำนวนสั่งซื้อ', 'ราคา/หน่วย', 'ราคารวม'];
+  const ratio = u => u.startsWith('ลัง') ? 24 : u.startsWith('แพ็ค') ? 6 : 1;
+  const priced = (p, uom, qty) => uom === 'เลือกหน่วย' || !(qty > 0) ? ['—', '—'] : [money(p[3] * ratio(uom)), money(p[3] * ratio(uom) * qty)];
+  const items = (rows, add) => tcard('รายการสินค้าใน PO', rows.length ? table(cols, rows) : '<div class="cb note">ยังไม่มีรายการสินค้า</div>', btn('＋ เลือกสินค้า', {hl: add}));
+  const po = o => web({title: 'สร้างใบสั่งซื้อ', status: tag('ร่าง'), menu: PO_MENU, body: head(o.sup) + items(o.rows || [], o.add) + (o.save !== undefined ? right(btn('บันทึกใบสั่งซื้อ', {pri: true, hl: o.save})) : ''), modal: o.modal});
+  const picker = checked => modal('ค้นหาสินค้าของ ' + SUP, field('ค้นหารหัส / ชื่อ / บาร์โค้ด', 'พิมพ์เพื่อค้นหา', {input: true}) + table(['เลือก', 'รหัสสินค้า', 'ชื่อสินค้า', 'หน่วยสั่งซื้อที่กำหนด'], P.map((p, i) => [chk(checked), p[0], p[1], ['ขวด · แพ็ค · ลัง', 'กระป๋อง · แพ็ค · ลัง', 'ชิ้น'][i]]), {hl: !checked}) + note('แสดงเฉพาะสินค้าที่ผูกกับผู้ขายที่เลือก'), btn('ยกเลิก') + btn(checked ? 'เพิ่ม 3 รายการเข้า PO' : 'เพิ่มรายการเข้า PO', {pri: true, dis: !checked, hl: checked}), {wide: true});
+  const row = (n, p, uom, qty, o = {}) => [n, p[0], p[1], cell(uom, {drop: true, err: o.uomErr, hl: o.uomHl}), cell(qty, {err: o.qtyErr, hl: o.qtyHl}), ...priced(p, uom, qty)];
+  const base = [row(1, P[0], 'เลือกหน่วย', '', {uomHl: true}), row(2, P[1], 'เลือกหน่วย', ''), row(3, P[2], 'เลือกหน่วย', '')];
+  const good = [row(1, P[0], 'ลัง (24 ขวด)', 2), row(2, P[1], 'แพ็ค (6 กระป๋อง)', 4), row(3, P[2], 'ชิ้น', 10), row(4, P[0], 'แพ็ค (6 ขวด)', 3)];
+  const bad = [row(1, P[0], 'ลัง (24 ขวด)', 2, {uomErr: true}), row(2, P[1], 'เลือกหน่วย', 4, {uomErr: true}), row(3, P[2], 'ชิ้น', 0, {qtyErr: true}), row(4, P[0], 'ลัง (24 ขวด)', 3, {uomErr: true})];
+  T({code: 'BR-06-01-02', req: 'JFY-REQ-01', file: 'product-uom-selection',
+    th: 'การดึงรายการสินค้าและกำหนดหน่วยสั่งซื้อ', en: 'Product & Order UOM Selection',
+    notes: ['อัตราแปลงหน่วย (ลัง 24, แพ็ค 6) เป็นข้อมูลสมมติ', 'การตรวจสอบเกิดตอนกดบันทึก และแสดงทุกข้อผิดพลาดพร้อมกัน'],
+    steps: [
+      S('ความต้องการ: กรองสินค้าตามผู้ขาย', 'เปิดใบสั่งซื้อ แล้วเลือกผู้ขาย', 'ต้องเลือกผู้ขายก่อนเลือกสินค้า', () => po({sup: true})),
+      S('หน้าจอ PO', 'กด “เลือกสินค้า”', 'เปิดหน้าต่างค้นหาสินค้า', () => po({add: true})),
+      S('Popup ค้นหาสินค้า', 'ระบบแสดงเฉพาะสินค้าของผู้ขายที่เลือก', 'ติ๊กเลือกได้หลายรายการ', () => po({modal: picker(false)})),
+      S('Multi-select', 'ติ๊กหลายรายการ แล้วเพิ่มเข้า PO ครั้งเดียว', 'ดึง 3 รายการเข้าตารางพร้อมกัน', () => po({modal: picker(true)})),
+      S('ตารางสินค้าใน PO', 'เลือกหน่วยสั่งซื้อรายบรรทัด และใส่จำนวน', 'ขั้นตอนต่อจากการเพิ่มสินค้า', () => po({rows: base})),
+      S('สินค้าเดิม คนละหน่วย', 'เพิ่มสินค้าเดิมอีกบรรทัดโดยเลือกหน่วยอื่น', 'บรรทัด 1 สั่งเป็นลัง บรรทัด 4 สั่งเป็นแพ็ค แล้วกดบันทึก', () => po({rows: good, add: false, save: true})),
+      S('Validation', 'กรณีข้อมูลไม่ถูกต้อง: ระบบห้ามบันทึก', 'ไม่เลือกหน่วย / จำนวน ≤ 0 / สินค้าและหน่วยซ้ำบรรทัด', () => po({rows: bad, save: false, modal: modal('บันทึกไม่ได้', '<p>• บรรทัด 2: ยังไม่เลือกหน่วยสั่งซื้อ</p><p>• บรรทัด 3: จำนวนสั่งซื้อต้องเป็นจำนวนเต็มบวกมากกว่า 0</p><p>• บรรทัด 1 และ 4: สินค้าและหน่วยสั่งซื้อซ้ำกัน</p><p class="note">กรณียังไม่มีสินค้าในเอกสาร ระบบแจ้ง “ยังไม่ได้เลือกรายการสินค้า” และไม่ให้บันทึก</p>', btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('ผลลัพธ์', 'ข้อมูลถูกต้อง: บันทึกใบสั่งซื้อสำเร็จ', 'สินค้าเดียวกันต่างหน่วยอยู่ใน PO ใบเดียวกัน', () => web({title: 'ใบสั่งซื้อ PO-SAMPLE-0001', status: tag('บันทึกแล้ว', 'green'), menu: PO_MENU, body: alertBox('green', '✓ บันทึกใบสั่งซื้อแล้ว', 'มี 4 บรรทัด', true) + tcard('รายการสินค้าใน PO', table(cols, [[0, 'ลัง (24 ขวด)', 2], [1, 'แพ็ค (6 กระป๋อง)', 4], [2, 'ชิ้น', 10], [0, 'แพ็ค (6 ขวด)', 3]].map((x, n) => [n + 1, P[x[0]][0], P[x[0]][1], x[1], x[2], ...priced(P[x[0]], x[1], x[2])])))}))
+    ]});
+})();
+
+/* ===== 06-01-03 ===== */
+(() => {
+  const qty = [24, 12, 10];
+  const head = () => card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('วันที่ออกเอกสาร', DATE)]));
+  const rows = o => P.map((p, i) => { const miss = o.missing && i === 2; return [p[0], p[1], p[2], cell(qty[i]), cell(miss ? 'ไม่พบราคา' : money(p[3]), {lock: true, err: miss, hl: (o.lock && i === 0) || (o.mark && miss)}), miss ? '—' : money(p[3] * qty[i])]; });
+  const po = o => web({title: 'สร้างใบสั่งซื้อ', status: tag('ร่าง'), menu: PO_MENU, body: head() + tcard('รายการสินค้าใน PO', table(['รหัสสินค้า', 'ชื่อสินค้า', 'หน่วย', 'จำนวน', 'ราคาต่อหน่วย', 'รวม (บาท)'], rows(o), {num: [5]}), btn('＋ เลือกสินค้า', {hl: o.add}), o.missing ? '<b>ยอดรวมยังไม่ครบ</b>' : `<b>ยอดรวม ${money(sum(P.map((p, i) => p[3] * qty[i])))} บาท</b>`) + right(btn('บันทึกใบสั่งซื้อ', {pri: true, hl: o.save})), modal: o.modal});
+  T({code: 'BR-06-01-03', req: 'JFY-REQ-02', file: 'pricebook-unit-price',
+    th: 'การดึงราคาต่อหน่วยสินค้าจาก Price Book', en: 'Unit Price Auto-Inquiry',
+    notes: ['ราคาและช่วงวันที่มีผลเป็นข้อมูลสมมติ', 'ข้อกำหนดไม่ได้ระบุกรณีมีราคาใน Price Book ที่มีผลซ้อนกันมากกว่า 1 รายการ'],
+    steps: [
+      S('หน้าจอ PO', 'เลือกสินค้าลงใน PO', 'มีผู้ขายและวันที่ออกเอกสารแล้ว', () => web({title: 'สร้างใบสั่งซื้อ', status: tag('ร่าง'), menu: PO_MENU, body: head() + tcard('รายการสินค้าใน PO', '<div class="cb note">ยังไม่มีรายการสินค้า</div>', btn('＋ เลือกสินค้า', {hl: true}))})),
+      S('ลอจิกดึงราคา', 'ระบบค้นราคาจาก Price Book ที่เปิดใช้งาน', 'ใช้ 4 เงื่อนไข: รหัสสาขา + รหัสผู้ขาย + รหัสสินค้า + วันที่ออกเอกสาร', () => po({modal: modal('ผลการค้นราคาใน Price Book', note(`สาขา 03018 · ผู้ขาย SUP-TEST-A · วันที่ ${DATE}`) + table(['รหัสสินค้า', 'มีผลตั้งแต่', 'ถึง', 'ราคา'], P.map(p => [p[0], '01/11/2026', '31/12/2026', money(p[3])]), {num: [3]}), btn('ใช้ราคานี้', {pri: true, hl: true}), {wide: true})})),
+      S('Read-only', 'ราคาแสดงอัตโนมัติ และแก้ไขไม่ได้', 'ช่องราคาต่อหน่วยถูกล็อก', () => po({lock: true})),
+      S('Validation ตอนบันทึก', 'กด “บันทึกใบสั่งซื้อ”', 'ระบบตรวจราคาซ้ำทุกรายการ', () => po({save: true})),
+      S('กรณีไม่พบราคา', 'สินค้าไม่มีราคาใน Price Book', 'อีกกรณีหนึ่ง: แถวที่ไม่พบราคาถูกเน้นสีแดง', () => po({missing: true, mark: true})),
+      S('Popup แจ้งเตือน', 'ระบบแจ้งเตือนและห้ามบันทึกเอกสาร', 'บันทึกไม่ได้จนกว่าทุกรายการมีราคา', () => po({missing: true, modal: modal('ไม่สามารถบันทึกใบสั่งซื้อได้', `<p>ไม่พบราคาของสินค้าในตารางราคาคู่ค้า (Price Book):</p><p><b>${P[2][0]} ${P[2][1]}</b></p>`, btn('รับทราบ', {pri: true, hl: true}), {color: 'red'})})),
+      S('ผลลัพธ์', 'ทุกรายการมีราคา: บันทึกสำเร็จ', 'ราคาที่บันทึกมาจาก Price Book', () => web({title: 'ใบสั่งซื้อ PO-SAMPLE-0001', status: tag('บันทึกแล้ว', 'green'), menu: PO_MENU, body: alertBox('green', '✓ บันทึกใบสั่งซื้อแล้ว', 'ตรวจพบราคาใน Price Book ครบทุกรายการ', true) + tcard('รายการสินค้า', table(['สินค้า', 'จำนวน', 'ราคาต่อหน่วย', 'รวม'], P.map((p, i) => [p[1], qty[i], money(p[3]), money(p[3] * qty[i])]), {num: [1, 2, 3]}))}))
+    ]});
+})();
+
+/* ===== 06-01-04 ===== */
+(() => {
+  // ขายเฉลี่ย 14 วัน, lead time, safety, คงเหลือ, รอรับ, ตัวคูณ [ใหม่, โปร, ฤดูกาล, planogram]
+  const D = [[12, 3, 20, 18, 12, [1, 1.2, 1, 1]], [5, 3, 10, 8, 0, [1, 1, 1.1, 1]], [4, 2, 4, 15, 6, [1, 1, 1, 1]]];
+  const calc = D.map(d => { const base = d[0] * d[1] + d[2] - d[3] - d[4]; const f = d[5].reduce((a, b) => a * b, 1); const v = base * f; return {base, f, raw: v, sgo: v <= 0 ? 0 : Math.round(v)}; });
+  const head = (mode, hl) => card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('วันที่เอกสาร', DATE)].concat(mode ? [field('ยอดขายเฉลี่ยย้อนหลัง (วัน)', '14', {input: true})] : []))) + tabs(['สั่งปกติ', 'สั่งตามจำนวนแนะนำ'], mode, hl);
+  const po = o => web({title: 'สร้างใบสั่งซื้อ', status: tag('ร่าง'), menu: PO_MENU, body: head(1) + tcard('จำนวนแนะนำสั่งซื้อ (Suggest Order)', table(['สินค้า', 'จำนวนแนะนำ', 'จำนวนสั่งซื้อจริง', 'เหตุผล (เมื่อต่างจากค่าแนะนำ)'], P.map((p, i) => [p[1], cell(calc[i].sgo, {lock: true}), cell(o.q ? o.q[i] : '', {err: o.err === i, hl: o.edit === i}), o.reason && o.reason[i] !== undefined ? cell(o.reason[i], {drop: true, err: o.err === i, hl: o.reasonHl === i}) : '—'])), btn('ดูวิธีคำนวณ', {hl: o.how}) + btn('ยืนยันรับจำนวนแนะนำทั้งหมด', {hl: o.accept})) + right(btn('บันทึกใบสั่งซื้อ', {pri: true, hl: o.save})), modal: o.modal});
+  const q0 = calc.map(c => c.sgo);
+  const q1 = [q0[0] + 12, q0[1], q0[2]];
+  T({code: 'BR-06-01-04', req: 'JFY-REQ-03', file: 'suggest-order',
+    th: 'ระบบสั่งซื้อสินค้าตามปริมาณแนะนำอัตโนมัติ', en: 'Suggest Order Mode',
+    notes: ['ข้อกำหนดไม่ได้ระบุวิธีปัดเศษของผลคูณ แบบนี้สมมติให้ปัดเป็นจำนวนเต็มที่ใกล้ที่สุด', 'ค่าแนะนำเป็น 0 ได้ แต่ BR-06-01-02 ห้ามบันทึกบรรทัดที่จำนวน ≤ 0 ต้องยืนยันว่าให้ตัดบรรทัดนั้นออกหรืออนุญาตให้บันทึก', 'ข้อกำหนดไม่ได้ระบุการปัดตามขนาดบรรจุ (แพ็ค/ลัง) แบบนี้คิดเป็นหน่วยย่อย', 'ตัวอย่างเหตุผลใน dropdown เป็นข้อมูลสมมติ'],
+    steps: [
+      S('หน้าจอ PO', 'เลือกโหมด “สั่งตามจำนวนแนะนำ”', 'เพิ่มโหมดใหม่บนหน้าสร้างใบสั่งซื้อ', () => web({title: 'สร้างใบสั่งซื้อ', status: tag('ร่าง'), menu: PO_MENU, body: head(0, 1)})),
+      S('คอลัมน์จำนวนแนะนำ', 'ระบบแสดงจำนวนแนะนำ (แก้ไม่ได้) คู่กับจำนวนสั่งจริง', 'กด “ดูวิธีคำนวณ” เพื่อตรวจที่มา', () => po({how: true})),
+      S('สูตรคำนวณ SGO', '(ขายเฉลี่ย/วัน × Lead Time) + Safety − คงเหลือ − รอรับ แล้วคูณตัวคูณ 4 ตัว', 'ยอดขายเฉลี่ยย้อนหลัง 14 วัน · ผลที่ ≤ 0 ปัดเป็น 0', () => po({modal: modal('ที่มาของจำนวนแนะนำ', table(['สินค้า', 'ขาย/วัน', 'LT', 'Safety', 'คงเหลือ', 'รอรับ', 'SGO Base', 'ใหม่×โปร×ฤดู×ผัง', 'ผลคูณ', 'แนะนำ'], P.map((p, i) => [p[1], D[i][0], D[i][1], D[i][2], D[i][3], D[i][4], calc[i].base, D[i][5].join(' × '), +calc[i].raw.toFixed(2), `<b>${calc[i].sgo}</b>`]), {num: [1, 2, 3, 4, 5, 6, 8, 9]}), btn('ปิด', {pri: true, hl: true}), {wide: true})})),
+      S('รับค่าแนะนำคลิกเดียว', 'กด “ยืนยันรับจำนวนแนะนำทั้งหมด”', 'คัดลอกค่าแนะนำลงช่องสั่งจริงทุกรายการ', () => po({accept: true})),
+      S('ผลการรับค่า', 'จำนวนสั่งจริงเท่ากับจำนวนแนะนำ', 'ไม่ต้องระบุเหตุผล', () => po({q: q0, edit: 0})),
+      S('แก้จำนวน', 'แก้จำนวนสั่งจริงให้ต่างจากค่าแนะนำ แล้วกดบันทึก', 'มีช่องเหตุผลรายบรรทัด', () => po({q: q1, reason: {0: 'เลือกเหตุผล'}, save: true})),
+      S('Validation', 'ไม่ระบุเหตุผล: ระบบแจ้งเตือนและห้ามบันทึก', 'จำนวนสั่งจริง ≠ จำนวนแนะนำ', () => po({q: q1, reason: {0: 'เลือกเหตุผล'}, err: 0, modal: modal('บันทึกไม่ได้', `<p>กรุณาระบุเหตุผลของ <b>${P[0][1]}</b><br>แนะนำ ${q0[0]} แต่สั่งจริง ${q1[0]}</p>`, btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('บันทึก', 'ระบุเหตุผลแล้วกดบันทึก', 'บันทึกได้เมื่อทุกแถวที่ต่างมีเหตุผล', () => po({q: q1, reason: {0: 'เตรียมรองรับกิจกรรมหน้าร้าน'}, save: true})),
+      S('ผลลัพธ์', 'บันทึกใบสั่งซื้อพร้อมเหตุผล', 'เก็บทั้งจำนวนแนะนำและจำนวนสั่งจริง', () => web({title: 'ใบสั่งซื้อ PO-SAMPLE-0001', status: tag('บันทึกแล้ว', 'green'), menu: PO_MENU, body: alertBox('green', '✓ บันทึกใบสั่งซื้อแล้ว', '', true) + tcard('รายการสินค้า', table(['สินค้า', 'จำนวนแนะนำ', 'จำนวนสั่งจริง', 'เหตุผล'], P.map((p, i) => [p[1], q0[i], q1[i], i === 0 ? 'เตรียมรองรับกิจกรรมหน้าร้าน' : '—']), {num: [1, 2]}))}))
+    ]});
+})();
+
+/* ===== 06-02-01 ===== */
+(() => {
+  const groups = [['DC', 'คลัง DC (ตัวอย่าง)', [0, 1], [24, 12]], ['DSA', SUP, [2], [10]], ['DSB', SUP2, [1], [6]]];
+  const nos = groups.map((g, i) => `03018PO1126${String(i + 1).padStart(4, '0')}`);
+  const scanned = [[0, 24, 'คลัง DC'], [1, 12, 'คลัง DC'], [2, 10, 'ผู้ขายส่งตรง A'], [1, 6, 'ผู้ขายส่งตรง B']];
+  const menu = (h) => `<div>${line('Smart Order', 'สแกนสั่งซื้อ', '›', h === 'so')}${line('โหลด Master Data', 'สินค้า บาร์โค้ด ผู้ขาย', '⭳', h === 'load')}</div>`;
+  const result = hl => web({sys: 'inv', title: 'รายการสั่งซื้อจาก HHT / Smart Order', menu: 'จัดซื้อ > รับรายการสั่งซื้อ', body: tcard('รายการที่ได้รับ รอแยกใบสั่งซื้อ', table(['สินค้า', 'จำนวน', 'กลุ่มปลายทาง'], scanned.map(x => [P[x[0]][1], x[1], x[2]]), {num: [1]}), btn('แยกและสร้างใบสั่งซื้ออัตโนมัติ', {pri: true, hl}))});
+  T({code: 'BR-06-02-01', req: 'JFY-REQ-04', file: 'auto-split-po',
+    th: 'ระบบแยกใบสั่งซื้ออัตโนมัติตาม Supplier', en: 'Auto Split PO & Numbering',
+    notes: ['เลขรูปแบบ BBBBBPOMMYYXXXX เช่น 03018PO11260001 ยาว 15 ตัวอักษร', 'ข้อกำหนดไม่ได้ระบุว่าเลขรัน 4 หลักเริ่มใหม่ทุกเดือนหรือไม่', 'ตัวอย่างให้สินค้าเดียวกันอยู่ได้ทั้งกลุ่ม DC และผู้ขายส่งตรง ต้องยืนยันกฎการกำหนดแหล่งสั่งของสินค้า', 'ขั้นกดปุ่ม “แยกและสร้าง” ใส่ไว้เพื่อให้เห็นภาพ ระบบจริงอาจแยกอัตโนมัติทันทีที่รับข้อมูล'],
+    steps: [
+      S('HHT: Master Data', 'โหลด Master Data ลงเครื่อง HHT', 'เตรียมข้อมูลสินค้าและบาร์โค้ดก่อนสแกน', () => hht({title: 'เมนูสั่งซื้อ', body: menu('load')})),
+      S('HHT: Master Data', 'โหลดข้อมูลสำเร็จ แล้วเข้า Smart Order', 'ข้อมูลตัวอย่าง 3 สินค้า', () => hht({title: 'เมนูสั่งซื้อ', body: alertBox('green', '✓ โหลด Master Data แล้ว', 'สินค้า 3 รายการ') + menu('so')})),
+      S('HHT: สแกนสั่งซื้อ', 'สแกนบาร์โค้ดสินค้า', 'สแกนรวมกันได้โดยไม่ต้องแยกผู้ขาย', () => hht({title: 'Smart Order', body: scan('สแกนบาร์โค้ดสินค้า', true)})),
+      S('HHT: ระบุจำนวน', 'ระบุจำนวนสั่ง แล้วเพิ่มรายการ', P[0][4] + ' (บาร์โค้ดสมมติ)', () => hht({title: 'Smart Order', body: scan(P[0][4]) + line(P[0][1], P[0][0], 'ขวด') + field('จำนวนสั่ง', '24', {input: true}) + btn('เพิ่มรายการ', {pri: true, hl: true})})),
+      S('HHT: Sync', 'ตรวจรายการ แล้วกด Sync', 'ส่งรายการเข้า vTec Cloud Inventory', () => hht({title: 'รายการสั่งซื้อ (4)', body: scanned.map(x => line(P[x[0]][1], x[2], x[1])).join(''), foot: btn('Sync ส่งรายการ', {pri: true, hl: true})})),
+      S('Auto Split PO', 'Cloud Inventory รับรายการ และจัดกลุ่มตามแหล่งสั่งซื้อ', 'คลัง DC 1 ใบ และผู้ขายส่งตรงแยกใบตามผู้ขาย', () => result(true)),
+      S('Popup สรุป', 'แสดงใบสั่งซื้อทั้งหมดที่สร้าง', 'เลขเอกสาร 15 ตัวอักษร · คลิกดูหรือพิมพ์ได้ทันที', () => web({title: 'รายการสั่งซื้อจาก HHT / Smart Order', menu: 'จัดซื้อ > รับรายการสั่งซื้อ', body: '', modal: modal('✓ สร้างใบสั่งซื้อ 3 ใบ', table(['เลขที่ PO', 'ความยาว', 'ปลายทาง', 'รายการ', ''], groups.map((g, i) => [`<b>${nos[i]}</b>`, nos[i].length, g[1], g[2].length, btn('ดู', {hl: i === 0}) + ' ' + btn('พิมพ์')])), btn('ปิด'), {wide: true, color: 'green'})})),
+      S('ตรวจรายละเอียด', 'คลิกดูใบสั่งซื้อจาก Popup', 'ใบของคลัง DC มีเฉพาะสินค้ากลุ่ม DC', () => web({title: `ใบสั่งซื้อ ${nos[0]}`, status: tag('สร้างแล้ว', 'green'), menu: PO_MENU, body: card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ปลายทาง', groups[0][1])])) + tcard('รายการสินค้า', table(['รหัส', 'สินค้า', 'จำนวน'], [[P[0][0], P[0][1], 24], [P[1][0], P[1][1], 12]], {num: [2]}), btn('พิมพ์ใบสั่งซื้อ', {pri: true, hl: true}))}))
+    ]});
+})();
+
+/* ===== 06-03-02 ===== */
+(() => {
+  const qty = [24, 12, 10];
+  const total = sum(P.map((p, i) => p[3] * qty[i]));
+  const items = () => tcard('รายการสั่งซื้อ', table(['สินค้า', 'ขนาดบรรจุ', 'หน่วย', 'จำนวน', 'ราคา', 'ยอดรวม'], P.map((p, i) => [p[1], 1, p[2], qty[i], money(p[3]), money(p[3] * qty[i])]), {num: [1, 3, 4, 5]}), '', `<b>รวมทั้งสิ้น ${money(total)} บาท</b>`);
+  const doc = (st, ref, extra, o = {}) => web({title: 'คำสั่งซื้อสาขา ORD-SAMPLE-0001', status: st, menu: PO_MENU, body: (o.top || '') + card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('เลขที่ PO อ้างอิงจาก Middleware', ref, {hl: o.refHl})])) + items() + extra, modal: o.modal});
+  const cols = ['รหัสสาขา', 'รหัสผู้ขาย', 'ชื่อผู้ขาย', 'รหัสสินค้า', 'บาร์โค้ด', 'ชื่อสินค้า', 'จำนวน', 'บรรจุ', 'หน่วย', 'ราคา', 'ยอดรวม', 'เลขเอกสาร', 'วันเวลา'];
+  const rows = P.map((p, i) => ['03018', 'SUP-TEST-A', 'ผู้จำหน่ายตัวอย่าง A', p[0], p[4], p[1], qty[i], 1, p[2], money(p[3]), money(p[3] * qty[i]), 'ORD-SAMPLE-0001', `${DATE} 10:15`]);
+  const view = (title, hl) => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title, menu: 'Order Data View', body: tcard('Order Data View (ใช้ให้ Middleware / Ordering ดึงข้อมูล)', `<div style="font-size:11.5px">${table(cols, rows, {hl})}</div>`, tag('3 แถว', 'blue'))});
+  T({code: 'BR-06-03-02', req: 'JFY-REQ-06', file: 'process-order-to-po',
+    th: 'กระบวนการ Process Order เป็นใบสั่งซื้อสาขา', en: 'Ordering Process to PO',
+    notes: ['หน้าจอ Data View และรูปแบบข้อความจาก Middleware เป็นภาพแสดงข้อมูลสำหรับทีมพัฒนา', 'ข้อกำหนดไม่ได้ระบุรูปแบบ API การส่งเลข PO กลับ และการจัดการเมื่อส่งเลขซ้ำหรือไม่พบเอกสาร', 'ขนาดบรรจุตัวอย่างเป็น 1 หน่วยย่อย', 'สถานะเอกสาร “ส่งคำสั่งซื้อแล้ว / ผูกเลข PO แล้ว” เป็นชื่อสมมติ'],
+    steps: [
+      S('สาขายืนยันคำสั่งซื้อ', 'ตรวจรายการ แล้วกด “ยืนยันส่งคำสั่งซื้อ”', 'คำสั่งซื้อของสาขา 03018', () => doc(tag('รอยืนยัน', 'amber'), '—', right(btn('ยืนยันส่งคำสั่งซื้อ', {pri: true, hl: true})))),
+      S('ตรวจความครบถ้วน', 'ข้อมูลไม่ครบ: ระบบไม่บันทึกลง Staging', 'กรณีตัวอย่าง: สินค้าไม่มีบาร์โค้ด', () => doc(tag('รอยืนยัน', 'amber'), '—', '', {modal: modal('ส่งคำสั่งซื้อไม่ได้', `<p>ข้อมูลไม่ครบ: <b>${P[2][1]}</b> ไม่มีบาร์โค้ด</p>`, btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('บันทึก Staging', 'ข้อมูลครบ: บันทึกลง Order Data Staging Table', 'รวบรวมคำสั่งซื้อที่ยืนยันแล้วเข้าฐานข้อมูลกลาง', () => doc(tag('ส่งคำสั่งซื้อแล้ว', 'blue'), 'รอ Middleware', '', {top: alertBox('green', '✓ ตรวจข้อมูลครบ และบันทึกลง Order Data Staging Table แล้ว', 'รอ Middleware ดึงไปประมวลผล', true)})),
+      S('Order Data View', 'เปิด View ที่มีฟิลด์ครบตามสเปก', 'รหัสสาขา ผู้ขาย สินค้า บาร์โค้ด จำนวน บรรจุ หน่วย ราคา ยอดรวม เลขเอกสาร วันเวลา', () => view('Order Data View', true)),
+      S('Middleware / Ordering', 'ดึงข้อมูลไปสร้าง PO ปลายทาง แล้วส่งเลข PO กลับ', 'ตัวอย่างข้อมูลที่ Cloud Inventory ได้รับ', () => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title: 'รับเลขอ้างอิงจาก Middleware', menu: 'API / กลไกรับเลข PO', body: card('ข้อมูลที่ได้รับ', fields([field('เลขเอกสารสาขา', 'ORD-SAMPLE-0001'), field('PO No. จาก Middleware', 'MW-PO-SAMPLE-9001'), field('ผลการประมวลผล', 'สร้าง PO สำเร็จ')]) + right(btn('บันทึกผูกกับใบสั่งซื้อสาขา', {pri: true, hl: true})))})),
+      S('ผูกเลขอ้างอิง', 'เอกสารสาขาแสดงเลข PO อ้างอิง', 'ตรวจย้อนกลับระหว่างสาขากับระบบปลายทางได้', () => doc(tag('ผูกเลข PO แล้ว', 'green'), 'MW-PO-SAMPLE-9001', '', {refHl: true}))
+    ]});
+})();
+
+const GR_MENU = 'คลังสินค้า > ใบรับสินค้า (RO/GR)';
+const stockRows = (add) => table(['สินค้า', 'สต็อกก่อน', 'รับเข้า', 'สต็อกหลัง'], P.map((p, i) => [p[1], [18, 8, 15][i], add[i], [18, 8, 15][i] + add[i]]), {num: [1, 2, 3]});
+
+/* ===== 06-04-01 ===== */
+(() => {
+  const po = [48, 24, 10], got = [48, 20, 10];
+  const line$ = (o, i) => o.q[i] * (o.cost ? o.cost[i] : P[i][3]);
+  const totals = o => { const c = sum(P.map((p, i) => line$(o, i))); return `<div class="cb foot">Total Cost <b>${money(c)}</b> · Receiving Tax (7% ตัวอย่าง) <b>${money(c * 0.07)}</b> · Total Amount <b>${money(c * 1.07)}</b></div>`; };
+  const grid = o => table(['สินค้า', 'Barcode', 'หน่วย', 'จำนวนตาม PO', 'จำนวนรับจริง', 'ราคาต้นทุน (Cost)', 'Total Cost'], P.map((p, i) => [p[1], p[4], p[2], po[i], cell(o.q[i], {lock: o.lock, err: o.err === i, hl: o.qHl === i}), cell(money(o.cost ? o.cost[i] : p[3]), {changed: o.cost && o.cost[i] !== p[3], hl: o.cHl === i}), money(line$(o, i))]), {num: [3, 6]}) + totals(o);
+  const gr = (o) => web({title: o.title || 'ใบรับสินค้า GR-SAMPLE-0001', status: o.status || tag('ร่าง'), menu: GR_MENU, body: (o.top || '') + card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('อ้างอิง PO', o.po || 'PO-SAMPLE-0001'), field('ที่มาเอกสาร', o.src || 'อ้างอิง PO'), field('e-Invoice No.', o.src ? 'EINV-SAMPLE-001' : '—'), field('Invoice / Delivery Note No.', o.src ? 'DN-SAMPLE-009' : 'DN-SAMPLE-001')])) + tcard('รายการรับสินค้า', grid(o)) + (o.foot || ''), modal: o.modal});
+  T({code: 'BR-06-04-01', req: 'JFY-REQ-08', file: 'receiving-po-einvoice',
+    th: 'การรับสินค้าอ้างอิงเอกสารใบสั่งซื้อ และ e-Invoice', en: 'Receiving Reference PO - e-Invoice',
+    notes: ['ข้อ “ห้ามรับเกินจำนวนในเอกสารอ้างอิง” ต้องตรวจร่วมกับ BR-06-04-03 ซึ่งกล่าวถึงเกณฑ์ผลต่าง ±5% โดยไม่ระบุว่ารวมกรณีรับเกินหรือไม่', 'กรณี e-Invoice ของขาด: รับตามบิลแล้วทำใบคืนแยก', 'ข้อกำหนดไม่ได้ระบุกรณี eInvoiceNo ซ้ำกับเอกสารที่อนุมัติแล้ว', 'สีที่ใช้เน้นราคาทุนที่แก้ไข (ชมพูแดง) เป็นสีสมมติ'],
+    steps: [
+      S('GR อ้างอิง PO', 'สร้างใบรับสินค้าโดยเลือกอ้างอิง PO', 'ทางที่ 1: สร้างจากหน้าจอ', () => web({title: 'สร้างใบรับสินค้า', menu: GR_MENU, body: tcard('เลือกเอกสารอ้างอิง: ใบสั่งซื้อรอรับ', table(['เลขที่ PO', 'ผู้ขาย', 'สถานะ', ''], [['PO-SAMPLE-0001', SUP, tag('อนุมัติแล้ว', 'green'), btn('สร้าง GR', {pri: true, hl: true})]]))})),
+      S('แก้จำนวนรับได้', 'GR อ้างอิง PO: แก้จำนวนรับจริงได้', 'ตัวอย่างรับกาแฟ 20 จากที่สั่ง 24', () => gr({q: got, qHl: 1, foot: right(btn('บันทึก'))})),
+      S('ห้ามรับเกิน', 'กรอกจำนวนเกิน PO: ระบบไม่ยอมให้บันทึก', 'กาแฟสั่ง 24 แต่กรอก 30', () => gr({q: [48, 30, 10], err: 1, modal: modal('รับเกินจำนวนในเอกสารอ้างอิง', `<p>${P[1][1]}: สั่ง 24 กรอกรับ 30</p>`, btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('เน้นราคาที่แก้', 'แก้ราคาต้นทุน: สีตัวอักษรเปลี่ยนทันที', 'ราคากาแฟ 17.00 → 18.00', () => gr({q: got, cost: [10, 18, 35], cHl: 1, foot: right(btn('บันทึก'))})),
+      S('API รับ e-Invoice', 'ทางที่ 2: รับ JSON e-Invoice จาก Middleware', 'สร้าง GR อัตโนมัติสถานะ Pending Approval', () => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title: 'รับข้อมูล e-Invoice', menu: 'e-Invoice Interface API', body: card('ข้อมูลที่ได้รับ', fields([field('eInvoiceNo', 'EINV-SAMPLE-001'), field('อ้างอิง PO', 'PO-SAMPLE-0009'), field('สาขา', BR), field('ผลลัพธ์', 'สร้าง GR-SAMPLE-0009 · Pending Approval')]) + note('ยังไม่เพิ่มสต็อกจนกว่าสาขาตรวจของและกด Approve') + right(btn('เปิด GR ที่สร้าง', {pri: true, hl: true})))})),
+      S('eInvoiceNo ซ้ำ', 'เลขซ้ำและเอกสารเดิมยังไม่อนุมัติ: อัปเดตทับใบเดิม', 'ไม่สร้าง GR ใบใหม่', () => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title: 'รับข้อมูล e-Invoice', menu: 'e-Invoice Interface API', body: alertBox('blue', 'พบ EINV-SAMPLE-001 ที่ยังไม่อนุมัติ', 'อัปเดตข้อมูลทับ GR-SAMPLE-0009', true) + tcard('บันทึกการรับข้อมูล', table(['ครั้งที่', 'eInvoiceNo', 'การทำงาน', 'GR'], [[1, 'EINV-SAMPLE-001', 'สร้างใหม่', 'GR-SAMPLE-0009'], [2, 'EINV-SAMPLE-001', 'อัปเดตทับ', 'GR-SAMPLE-0009']]))})),
+      S('ล็อกจำนวนรับ', 'GR จาก e-Invoice: ห้ามแก้จำนวนรับจริง', 'ถ้าของขาด ให้รับตามบิลแล้วทำใบคืนแยก', () => gr({title: 'ใบรับสินค้า GR-SAMPLE-0009', po: 'PO-SAMPLE-0009', src: 'e-Invoice EINV-SAMPLE-001', status: tag('Pending Approval', 'amber'), q: po, lock: true, top: alertBox('blue', '🔒 จำนวนรับจริงมาจาก e-Invoice แก้ไขไม่ได้', 'หากได้รับของไม่ครบ ให้รับตามบิลแล้วสร้างใบคืนสินค้า'), foot: right(btn('Approve GR', {pri: true, hl: true}))})),
+      S('Approve GR', 'GR อ้างอิง PO ที่รับไม่ครบ: กด Approve', 'ตัวอย่างต่อจาก GR อ้างอิง PO (รับกาแฟ 20/24)', () => gr({q: got, foot: right(btn('Approve GR', {pri: true})), modal: modal('ยืนยันอนุมัติใบรับสินค้า', '<p>ระบบจะเพิ่มสต็อกตามจำนวนรับจริง และปิด PO ต้นทางทันทีโดยไม่มียอดค้างรับ</p>', btn('ยกเลิก') + btn('ยืนยัน Approve', {pri: true, hl: true}))})),
+      S('สต็อกและปิด PO', 'GR = Approved · เพิ่มสต็อก · บันทึก Movement · PO = Closed', 'กาแฟที่ขาด 4 ไม่ถูกตั้งเป็นยอดค้างรับ', () => web({title: 'ผลการอนุมัติ GR-SAMPLE-0001', status: tag('Approved', 'green'), menu: GR_MENU, body: alertBox('green', '✓ PO-SAMPLE-0001 สถานะ Closed', 'ยอดค้างรับ 0 (ไม่สร้างยอดค้างรับ)', true) + tcard('Stock On Hand และ Movement', stockRows(got))}))
+    ]});
+})();
+
+/* ===== 06-04-03 ===== */
+(() => {
+  const gr = (q, o = {}) => web({title: 'ใบรับสินค้า GR-SAMPLE-0002', status: o.status || tag('ร่าง'), menu: GR_MENU, body: (o.top || '') + card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('อ้างอิง PO', 'PO-SAMPLE-0002'), field('เกณฑ์ผ่อนผันของ Brand', '±5%')])) + tcard('รายการรับสินค้า', table(['สินค้า', 'จำนวนตามเอกสาร', 'จำนวนรับจริง', 'ผลต่าง (คำนวณทันที)', '% ผลต่าง'], [[P[0][1], 100, cell(q, {hl: o.qHl}), q - 100, `${(q - 100).toFixed(2)}%`]], {num: [1, 3, 4]})) + right(btn('บันทึก / อนุมัติ', {pri: true, hl: o.save})), modal: o.modal});
+  const pop = (q, within) => modal(within ? '⚠ จำนวนรับไม่ตรง (อยู่ในเกณฑ์)' : '⚠ จำนวนรับไม่ตรง (เกินเกณฑ์ Tolerance)', fields([field('ตามเอกสาร', 100), field('รับจริง', q), field('ผลต่าง', `${q - 100} ขวด`), field('% ผลต่าง', `${(q - 100).toFixed(2)}%`)]) + note(`เกณฑ์ ±5% · ผลนี้${within ? 'อยู่ในเกณฑ์' : 'เกินเกณฑ์'} · เตือนเพื่อรับทราบ ไม่บล็อกการบันทึก`), btn('กลับไปตรวจนับ') + btn('ยืนยันรับทราบและบันทึก', {pri: true, hl: true}), {color: within ? 'amber' : 'red'});
+  T({code: 'BR-06-04-03', req: 'JFY-REQ-09', file: 'receiving-tolerance',
+    th: 'การตรวจสอบจำนวนรับและเกณฑ์ผ่อนผันการรับสินค้า', en: 'QTY Validation & Tolerance Limit',
+    notes: ['ตัวอย่างแสดงเฉพาะกรณีรับขาด เพราะ BR-06-04-01 ระบุว่าห้ามรับเกินจำนวนในเอกสารอ้างอิง ต้องยืนยันว่ากรณีรับเกินให้เตือนหรือบล็อก', 'แบบนี้ถือว่าผลต่างเท่ากับ 5% พอดีอยู่ในเกณฑ์', 'ผู้มีสิทธิ์ตั้งค่าเกณฑ์ใน HQ เป็นข้อสมมติ'],
+    steps: [
+      S('หน้าจอ Config', 'ตั้งค่า Receiving Tolerance Limit ระดับ Brand', 'ค่าเริ่มต้น ±5%', () => web({sys: 'hq', who: 'สำนักงานใหญ่', title: 'ตั้งค่าการรับสินค้า', menu: 'HQ Config > Brand', body: card('Brand ตัวอย่าง', fields([field('Tolerance กรณีรับขาด (%)', '5', {input: true}), field('Tolerance กรณีรับเกิน (%)', '5', {input: true}), field('ค่าเริ่มต้น', '±5%')]) + right(btn('บันทึกการตั้งค่า', {pri: true, hl: true})))})),
+      S('หน้าจอ GR', 'สาขาคีย์จำนวนรับจริงที่ไม่ตรงเอกสาร', 'ตัวอย่างที่ 1: รับ 97 จาก 100', () => gr(97, {qHl: true})),
+      S('คำนวณผลต่าง', 'กดบันทึกหรืออนุมัติ', 'ระบบคำนวณผลต่างตอนบันทึก/อนุมัติ', () => gr(97, {save: true})),
+      S('Popup: ในเกณฑ์', 'ผลต่าง −3.00% อยู่ในเกณฑ์', 'แจ้งเตือนจำนวนและ % ผลต่าง', () => gr(97, {modal: pop(97, true)})),
+      S('Popup: เกินเกณฑ์', 'ตัวอย่างที่ 2: รับ 90 ผลต่าง −10.00% เกินเกณฑ์', 'ยังบันทึกได้เมื่อกดยืนยัน ไม่ต้องใช้สิทธิ์ผู้จัดการ', () => gr(90, {modal: pop(90, false)})),
+      S('บันทึก GR', 'บันทึกสำเร็จหลังยืนยันรับทราบ', 'ไม่มีขั้นตอนปลดล็อกโดยผู้จัดการ', () => gr(90, {status: tag('บันทึกแล้ว', 'green'), top: alertBox('green', '✓ บันทึก GR แล้ว', 'เก็บค่าผลต่างไว้ตรวจสอบย้อนหลัง', true)})),
+      S('ตรวจสอบย้อนหลัง', 'ดูประวัติผลต่างการรับสินค้า', 'เก็บจำนวน % ผลต่าง และผลเทียบเกณฑ์', () => web({title: 'ประวัติผลต่างการรับสินค้า', menu: GR_MENU, body: tcard('ประวัติ', table(['เอกสาร', 'สินค้า', 'ตามเอกสาร', 'รับจริง', 'ผลต่าง', '%', 'เกณฑ์', 'ผล'], [['GR-SAMPLE-0002', P[0][1], 100, 90, -10, '-10.00%', '±5%', tag('เกินเกณฑ์', 'red')], ['GR-SAMPLE-0000', P[0][1], 100, 97, -3, '-3.00%', '±5%', tag('ในเกณฑ์', 'amber')]], {num: [2, 3, 4, 5], hlRow: 0}))}))
+    ]});
+})();
+
+/* ===== 06-04-04 ===== */
+(() => {
+  const poP = [10, 17, 35], inv = [10, 18, 35], vatI = [7, 7, 0], vatP = [7, 7, 7], qty = [48, 24, 10];
+  const grid = o => table(['สินค้า', 'รับจริง', 'ราคาตาม PO', 'ราคาตาม Invoice (คีย์)', 'ผลต่างราคา', 'VAT PO', 'VAT Invoice', 'ยอดภาษี', 'เหตุผลความแตกต่างของราคาทุน'], P.map((p, i) => { const d = inv[i] !== poP[i] || vatI[i] !== vatP[i]; return [p[1], qty[i], money(poP[i]), cell(money(inv[i]), {changed: inv[i] !== poP[i]}), money(inv[i] - poP[i]), vatP[i] + '%', vatI[i] !== vatP[i] ? `<b style="color:#d6336c">${vatI[i]}%</b>` : vatI[i] + '%', money(qty[i] * inv[i] * vatI[i] / 100), d ? cell(o.reason ? (i === 1 ? 'ผู้ขายปรับราคา' : 'อัตราภาษีตาม Invoice') : 'กรอกเหตุผล', {err: o.err, hl: o.rHl && i === 1}) : '—']; }), {num: [1, 2, 4, 7], rowClass: {1: 'warn', 2: 'warn'}, hl: o.tHl});
+  const sumLine = () => { const net = sum(P.map((p, i) => qty[i] * inv[i])), vat = sum(P.map((p, i) => qty[i] * inv[i] * vatI[i] / 100)); return `Net Amount <b>${money(net)}</b> · VAT Amount <b>${money(vat)}</b> · Total Amount <b>${money(net + vat)}</b>`; };
+  const gr = o => web({title: 'ใบรับสินค้า GR-SAMPLE-0003', status: o.status || tag('รออนุมัติ', 'amber'), menu: GR_MENU, body: (o.top || '') + card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('อ้างอิง PO', 'PO-SAMPLE-0003'), field('เลขที่ Invoice', 'INV-SAMPLE-0003')])) + tcard('เปรียบเทียบราคาและภาษี', grid(o), '', sumLine()) + (o.noBtn ? '' : right(btn('อนุมัติรับสินค้า', {pri: true, hl: o.ap}))), modal: o.modal});
+  T({code: 'BR-06-04-04', req: 'JFY-REQ-10', file: 'price-tax-validation',
+    th: 'การตรวจสอบราคาสินค้า ภาษี และการคำนวณต้นทุนใหม่', en: 'Price, Tax Validation & Cost Recalculation',
+    notes: ['อัตรา VAT และราคาเป็นข้อมูลสมมติ ไม่ใช่อัตราภาษีจริงของสินค้า', 'ข้อกำหนดไม่ได้ระบุว่าราคาที่ใช้คิด WAC รวมหรือไม่รวม VAT', 'ข้อกำหนดไม่ได้ระบุค่าคลาดเคลื่อนปัดเศษที่ยอมรับได้', 'รูปแบบช่องเหตุผล (พิมพ์หรือเลือกจากรายการ) ยังไม่กำหนด แบบนี้แสดงเป็นช่องกรอก'],
+    steps: [
+      S('หน้าจอ GR', 'เปรียบเทียบราคาและ VAT ระหว่าง PO กับ Invoice', 'แถวที่ต่างถูกเน้นสี', () => gr({tHl: true, noBtn: true})),
+      S('แจ้งเตือน', 'ราคาหรือ VAT ไม่ตรง: ระบบแจ้งเตือน', 'กาแฟราคาต่าง · แซนด์วิช VAT ต่าง', () => gr({modal: modal('⚠ ราคาหรือภาษีไม่ตรงกับ PO', `<p>${P[1][1]}: ราคา 17.00 → 18.00</p><p>${P[2][1]}: VAT 7% → 0%</p>`, btn('ตรวจสอบรายการ', {pri: true, hl: true}), {color: 'amber'})})),
+      S('บังคับเหตุผล', 'กดอนุมัติโดยยังไม่กรอกเหตุผล', 'ระบบไม่ให้อนุมัติ', () => gr({err: true, ap: false, modal: modal('อนุมัติไม่ได้', '<p>กรุณาระบุเหตุผลความแตกต่างของราคาทุน / ภาษี ให้ครบทุกแถวที่ไม่ตรง</p>', btn('กลับไปกรอก', {pri: true, hl: true}), {color: 'red'})})),
+      S('กรอกเหตุผล', 'กรอกเหตุผลครบ แล้วกดอนุมัติ', 'อนุมัติได้เมื่อทุกแถวที่ต่างมีเหตุผล', () => gr({reason: true, ap: true})),
+      S('อนุมัติสำเร็จ', 'GR ได้รับอนุมัติ', 'บันทึกจำนวนรับจริงและราคาทุนตาม Invoice', () => gr({reason: true, status: tag('Approved', 'green'), noBtn: true, top: alertBox('green', '✓ อนุมัติรับสินค้าแล้ว', 'เพิ่ม Stock On Hand ตามจำนวนรับจริง และพร้อมส่งต้นทุนจริงให้ระบบคำนวณ WAC สิ้นวัน', true)})),
+      S('ส่งค่าต้นทุน', 'ข้อมูลที่ส่งให้ระบบคำนวณ WAC สิ้นวัน', 'ใช้ราคาทุนตาม Invoice ไม่ใช่ราคาตาม PO', () => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title: 'คิวต้นทุนสำหรับ WAC สิ้นวัน', menu: 'Costing Engine', body: tcard(`รายการรับเข้าวันที่ ${DATE}`, table(['เอกสาร', 'สินค้า', 'จำนวนรับจริง', 'ทุนตาม Invoice', 'มูลค่า'], P.map((p, i) => ['GR-SAMPLE-0003', p[1], qty[i], money(inv[i]), money(qty[i] * inv[i])]), {num: [2, 3, 4], hl: true}))}))
+    ]});
+})();
+
+/* ===== 06-04-05 ===== */
+(() => {
+  // [จำนวนต้นวัน, BOD WAC, จำนวนรับ, ทุนรับ, ขาย POS, ตัดออกแบบไม่ใช่ขาย]
+  const D = [[100, 10, 50, 11.2, 40, 5], [60, 17, 0, 0, 12, 0], [20, 35, 30, 36, 18, 2]];
+  const C = D.map(d => { const bv = d[0] * d[1], rv = d[2] * d[3]; return {bv, rv, eod: d[2] === 0 ? d[1] : (bv + rv) / (d[0] + d[2])}; });
+  const ledger = (o = {}) => tcard('Daily WAC Ledger', table(['วันที่', 'สาขา', 'SKU', 'จำนวนต้นวัน', 'มูลค่าต้นวัน', 'BOD WAC', 'จำนวนรับ', 'มูลค่ารับ', 'EOD WAC'], P.map((p, i) => [DATE, '03018', p[0], D[i][0], money(C[i].bv), money(D[i][1]), D[i][2], money(C[i].rv), o.done ? `<b>${money(C[i].eod)}</b>` : 'รอปิดวัน']), {num: [3, 4, 5, 6, 7, 8], hl: o.hl, hlRow: o.row}));
+  const page = (title, body, modalHtml) => web({sys: 'batch', who: BR, title, menu: 'ต้นทุน > WAC', body, modal: modalHtml});
+  T({code: 'BR-06-04-05', req: 'JFY-REQ-11', file: 'wac-costing',
+    th: 'ระบบคำนวณต้นทุน WAC', en: 'Weighted Average Costing',
+    notes: ['หน้าจอเป็นภาพแสดงผลการทำงานของ Batch และ Ledger', 'ข้อกำหนดไม่ได้ระบุกรณีสต็อกติดลบ หรือจำนวนรวมเป็น 0', 'ข้อกำหนดไม่ได้ระบุจำนวนทศนิยมของ WAC แบบนี้แสดง 2 ตำแหน่ง', 'ข้อกำหนดไม่ได้ระบุการคำนวณย้อนหลังเมื่อมีเอกสารลงวันที่ย้อนหลัง'],
+    steps: [
+      S('Daily WAC Ledger', 'ต้นวัน: แต่ละ SKU มี BOD WAC ของสาขา', 'ยังไม่คำนวณ EOD WAC', () => page('ต้นทุนระหว่างวัน', ledger({hl: true}))),
+      S('รายการไม่ใช่การขาย', 'โอนออก / คืนผู้ขายไม่มี GR / ปรับสต็อก ใช้ BOD WAC ทันที', 'ตัดต้นทุนด้วย WAC ต้นวัน', () => page('ธุรกรรม Non-Sales', tcard('ต้นทุนที่ใช้ระหว่างวัน', table(['ธุรกรรม', 'สินค้า', 'จำนวน', 'แหล่งต้นทุน', 'ต้นทุน/หน่วย', 'ต้นทุนรวม'], [['โอนออก', P[0][1], 5, 'BOD WAC', money(10), money(50)], ['ปรับลดสต็อก', P[2][1], 2, 'BOD WAC', money(35), money(70)], ['เบิกใช้ภายใน', P[1][1], 1, 'BOD WAC', money(17), money(17)], ['ส่งคืน Supplier (ไม่อ้างอิง GR)', P[0][1], 2, 'BOD WAC', money(10), money(20)]], {num: [2, 4, 5], hl: true})))),
+      S('ขาย POS ระหว่างวัน', 'บิลขายรอ WAC สิ้นวันเพื่อคิด COGS', 'ยังไม่ใช้ BOD WAC เป็นต้นทุนขายสุดท้าย', () => page('รายการขาย POS', tcard(`ยอดขายวันที่ ${DATE}`, table(['สินค้า', 'จำนวนขาย', 'COGS/หน่วย', 'COGS รวม'], P.map((p, i) => [p[1], D[i][4], tag('รอ EOD', 'amber'), '—']), {num: [1], hl: true})))),
+      S('EOD Batch', 'เริ่ม Batch ปิดสิ้นวัน', 'รวมสต็อกต้นวันกับรายการรับเข้าทั้งวัน', () => page('ปิดสิ้นวัน (EOD)', ledger() + right(btn('รัน EOD WAC (ตัวอย่าง)', {pri: true, hl: true})))),
+      S('สูตร WAC สิ้นวัน', '(มูลค่าต้นวัน + มูลค่ารับ) ÷ (จำนวนต้นวัน + จำนวนรับ)', 'ไม่มีรับเข้า: ใช้ BOD WAC เป็น EOD WAC', () => page('ปิดสิ้นวัน (EOD)', ledger(), modal('การคำนวณ', table(['สินค้า', 'สูตร', 'EOD WAC'], P.map((p, i) => [p[1], D[i][2] ? `(${money(C[i].bv)} + ${money(C[i].rv)}) ÷ (${D[i][0]} + ${D[i][2]})` : 'ไม่มีรับเข้า → ใช้ BOD WAC', `<b>${money(C[i].eod)}</b>`]), {num: [2]}), btn('บันทึกผล', {pri: true, hl: true}), {wide: true}))),
+      S('อัปเดต COGS', 'อัปเดตต้นทุนขายของบิลวันนั้นด้วย EOD WAC', 'ใช้กับรายการขาย POS เท่านั้น', () => page('อัปเดต COGS บิลขาย', tcard(`COGS วันที่ ${DATE}`, table(['สินค้า', 'จำนวนขาย', 'ยอดขาย (ตัวอย่าง)', 'EOD WAC', 'COGS รวม', 'Gross Profit'], P.map((p, i) => [p[1], D[i][4], money(D[i][4] * SELL[i]), money(C[i].eod), money(D[i][4] * C[i].eod), money(D[i][4] * (SELL[i] - C[i].eod))]), {num: [1, 2, 3, 4, 5], hl: true})))),
+      S('บันทึก Ledger', 'เก็บประวัติรายวันครบทุกคอลัมน์', 'ตรวจสอบย้อนหลังได้', () => page('ผลปิดสิ้นวัน', ledger({done: true, hl: true}))),
+      S('ยกยอดวันถัดไป', 'EOD WAC เป็น BOD WAC ของวันถัดไปอัตโนมัติ', 'รายการเริ่มต้นวันที่ 28/11/2026', () => page('ต้นวันถัดไป', tcard('Daily WAC Ledger 28/11/2026', table(['SKU', 'สินค้า', 'EOD WAC 27/11', 'BOD WAC 28/11'], P.map((p, i) => [p[0], p[1], money(C[i].eod), `<b>${money(C[i].eod)}</b>`]), {num: [2, 3], hl: true}))))
+    ]});
+})();
+
+const RN_MENU = 'คลังสินค้า > ใบคืนสินค้าผู้จำหน่าย (RTM)';
+const REASONS = ['Damaged', 'Expired', 'Wrong Item', 'Overstock', 'Quality Issue'];
+
+/* ===== 06-05-01 ===== */
+(() => {
+  const head = o => card('ข้อมูลใบคืนสินค้า', fields([field('สาขา', BR), field('ผู้ขาย', o.sup ? 'เลือกผู้ขาย' : SUP, {input: true, drop: true, hl: o.sup}), field('เลข Invoice อ้างอิง', o.inv ? 'ระบุเลข Invoice' : 'INV-SAMPLE-0001', {input: true, hl: o.invHl})]));
+  const grid = (rows) => table(['สินค้า', 'หน่วย (UOM)', 'ต้นทุน/หน่วย', 'จำนวนคืน', 'เหตุผลการคืน (บังคับ)'], rows.map((r, i) => [P[i][1], P[i][2], money(P[i][3]), cell(r[0], {err: r[2]}), cell(r[1], {drop: true, err: r[3], hl: r[4]})]), {num: [2]});
+  const rn = o => web({title: 'สร้างใบคืนสินค้า', status: tag('ร่าง'), menu: RN_MENU, body: head(o) + tcard('รายการคืน', o.rows ? grid(o.rows) : '<div class="cb note">ยังไม่มีรายการ</div>', btn('＋ เลือกสินค้า', {hl: o.add})) + (o.rows ? right(btn('บันทึกใบคืน', {pri: true, hl: o.save})) : ''), modal: o.modal});
+  const ok = [[2, 'Damaged'], [1, 'Expired'], [3, 'Wrong Item']];
+  T({code: 'BR-06-05-01', req: 'JFY-REQ-12', file: 'return-note-reason',
+    th: 'การสร้างใบคืนสินค้าและการระบุเหตุผลการคืน', en: 'Return Note Creation & Reason Codes',
+    notes: ['ข้อกำหนดระบุว่ามีเหตุผลอย่างน้อย 5 รายการ แบบนี้แสดง 5 รายการตามที่ระบุ', 'ข้อกำหนดให้ระบุเลข Invoice อ้างอิง แต่ไม่ได้ระบุว่าบังคับกรอกหรือไม่ และต้องตรวจกับระบบหรือไม่', 'ข้อกำหนดไม่ได้ระบุการตรวจจำนวนคืนเทียบกับสต็อก'],
+    steps: [
+      S('หน้าจอ Return Note', 'สร้างใบคืนสินค้า แล้วเลือกผู้ขาย', 'ต้องเลือกผู้ขายก่อนเลือกสินค้า', () => rn({sup: true, inv: true})),
+      S('Invoice อ้างอิง', 'ระบุเลข Invoice อ้างอิง', '', () => rn({inv: true, invHl: true})),
+      S('กรองสินค้า', 'กด “เลือกสินค้า”', 'เลือกได้เฉพาะสินค้าของผู้ขายรายนั้น', () => rn({add: true})),
+      S('สินค้าของผู้ขาย', 'เลือกสินค้าที่จะคืน', 'แสดงเฉพาะสินค้าที่ผูกกับผู้ขาย', () => rn({modal: modal('สินค้าของ ' + SUP, table(['เลือก', 'รหัส', 'สินค้า'], P.map(p => [chk(true), p[0], p[1]])), btn('เพิ่มรายการ', {pri: true, hl: true}), {wide: true})})),
+      S('เหตุผลรายบรรทัด', 'เลือกเหตุผลการคืนจาก Dropdown', 'มี 5 เหตุผลตามข้อกำหนด', () => rn({rows: [[2, 'เลือกเหตุผล', false, false, true], [1, 'เลือกเหตุผล'], [3, 'เลือกเหตุผล']], modal: modal('เหตุผลการคืน', REASONS.map((r, i) => line(r, '', '○', i === 0)).join(''), btn('ปิด'))})),
+      S('Validation', 'แถวใดไม่ระบุจำนวนหรือเหตุผล: ห้ามบันทึก', 'ตัวอย่าง: แถว 2 ไม่มีเหตุผล แถว 3 ไม่มีจำนวน', () => rn({rows: [[2, 'Damaged'], [1, 'เลือกเหตุผล', false, true], ['', 'Wrong Item', true]], modal: modal('บันทึกไม่ได้', '<p>• แถว 2: กรุณาเลือกเหตุผลการคืน</p><p>• แถว 3: กรุณาระบุจำนวนคืน</p>', btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('บันทึก', 'กรอกครบทุกบรรทัด แล้วกดบันทึก', '', () => rn({rows: ok, save: true})),
+      S('ผลลัพธ์', 'บันทึกใบคืนสินค้าพร้อมเหตุผลรายบรรทัด', '', () => web({title: 'ใบคืนสินค้า RTN-SAMPLE-0001', status: tag('บันทึกแล้ว', 'green'), menu: RN_MENU, body: alertBox('green', '✓ บันทึกใบคืนสินค้าแล้ว', 'อ้างอิง INV-SAMPLE-0001', true) + tcard('รายการคืน', table(['สินค้า', 'จำนวน', 'เหตุผล'], ok.map((r, i) => [P[i][1], r[0], r[1]]), {num: [1]}))}))
+    ]});
+})();
+
+/* ===== 06-05-02 ===== */
+(() => {
+  const qty = 5;
+  const rn = o => web({title: 'ใบคืนสินค้า RTN-SAMPLE-0002', status: o.status || tag('ร่าง'), menu: RN_MENU, body: (o.top || '') + card('ข้อมูลใบคืนสินค้า', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('GR Reference (ใบรับสินค้าอ้างอิง)', o.gr, {input: true, hl: o.grHl}), field('วันที่ทำรายการ', DATE)])) + tcard('รายการคืนและต้นทุน', table(['สินค้า', 'จำนวนคืน', 'ต้นทุน/หน่วย', 'ต้นทุนรวม', 'Cost Source'], [[P[0][1], qty, o.cost ? money(o.cost) : '—', o.cost ? money(o.cost * qty) : '—', o.src ? tag(o.src, o.srcColor || 'blue') : '—']], {num: [1, 2, 3], hl: o.tHl}), btn('ดึงต้นทุน', {pri: true, hl: o.pull})) + (o.foot || ''), modal: o.modal});
+  T({code: 'BR-06-05-02', req: 'JFY-REQ-13', file: 'return-cost-logic',
+    th: 'การจัดการต้นทุนสินค้าส่งคืน', en: 'Return Cost Handling Logic',
+    notes: ['ต้นทุน GR 11.20 และ BOD WAC 10.00 เป็นข้อมูลสมมติ', 'ข้อกำหนดไม่ได้ระบุกรณีพบ GR แต่ไม่มีสินค้าที่คืนอยู่ใน GR นั้น หรือ GR เป็นของผู้ขายรายอื่น', 'ข้อกำหนดไม่ได้ระบุกรณีไม่มี BOD WAC', 'ปุ่ม “ดึงต้นทุน” ใส่เพื่อให้เห็นขั้นตอน ระบบจริงอาจดึงอัตโนมัติ'],
+    steps: [
+      S('เงื่อนไข 1: มี GR', 'ระบุเลขใบรับสินค้าอ้างอิง', 'ใส่ GR Reference บนใบคืน', () => rn({gr: 'GR-SAMPLE-0001', grHl: true})),
+      S('เงื่อนไข 1: มี GR', 'กด “ดึงต้นทุน”', 'ระบบค้นหา GR ในระบบ', () => rn({gr: 'GR-SAMPLE-0001', pull: true})),
+      S('เงื่อนไข 1: ผลลัพธ์', 'พบ GR: ใช้ต้นทุนจากใบ GR นั้น', 'Cost Source = Referenced GR', () => rn({gr: 'GR-SAMPLE-0001', cost: 11.2, src: 'Referenced GR', srcColor: 'green', tHl: true})),
+      S('เงื่อนไข 2: ไม่อ้างอิง GR', 'ไม่ระบุ GR: ใช้ WAC ต้นวันของวันที่ทำรายการ', 'Cost Source = Beginning of Day WAC', () => rn({gr: '(ไม่ระบุ)', cost: 10, src: 'Beginning of Day WAC', tHl: true})),
+      S('เงื่อนไข 3: หา GR ไม่พบ', 'ระบุเลข GR ที่ไม่มีในระบบ', 'ระบบแจ้งเตือนก่อนใช้ WAC ต้นวัน', () => rn({gr: 'GR-SAMPLE-9999', modal: modal('⚠ ไม่พบใบรับสินค้า', `<p>ไม่พบ GR-SAMPLE-9999 ในระบบ</p><p>ระบบจะใช้ WAC ต้นวันของวันที่ ${DATE}</p>`, btn('รับทราบ', {pri: true, hl: true}), {color: 'amber'})})),
+      S('เงื่อนไข 3: ผลลัพธ์', 'ใช้ WAC ต้นวัน และบันทึกแหล่งที่มา', '', () => rn({gr: 'GR-SAMPLE-9999 (ไม่พบ)', cost: 10, src: 'Beginning of Day WAC', tHl: true, foot: right(btn('บันทึกใบคืน', {pri: true, hl: true}))})),
+      S('Audit', 'ตรวจย้อนหลังแหล่งที่มาของต้นทุน', 'เก็บ Cost Source ในรายการคืนสินค้า', () => web({title: 'ประวัติต้นทุนสินค้าคืน', menu: RN_MENU, body: tcard('Audit', table(['ใบคืน', 'GR ที่ระบุ', 'Cost Source', 'ต้นทุน/หน่วย'], [['RTN-SAMPLE-0001', 'GR-SAMPLE-0001', 'Referenced GR', money(11.2)], ['RTN-SAMPLE-0003', '—', 'Beginning of Day WAC', money(10)], ['RTN-SAMPLE-0002', 'GR-SAMPLE-9999', 'Beginning of Day WAC', money(10)]], {num: [3], hl: true}))}))
+    ]});
+})();
+
+/* ===== 06-05-04 ===== */
+(() => {
+  const qty = [2, 1, 3], total = sum(P.map((p, i) => p[3] * qty[i]));
+  const stock = (after) => tcard('สต็อกคงเหลือ', table(['สินค้า', 'สต็อก', 'จำนวนคืน'], P.map((p, i) => [p[1], after ? [50, 30, 20][i] - qty[i] : [50, 30, 20][i], qty[i]]), {num: [1, 2], hl: after}));
+  const doc = o => web({title: 'ใบคืนสินค้า RTN-SAMPLE-0001', status: o.status, user: o.user, menu: RN_MENU, body: flow(['ร่าง', 'Pending Approval', 'Approved', 'Completed'], o.at) + (o.top || '') + card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ผู้ขาย', SUP), field('จำนวนรายการ', 3), field('มูลค่ารวม', money(total) + ' บาท')])) + stock(o.after) + (o.foot || ''), modal: o.modal});
+  T({code: 'BR-06-05-04', req: 'JFY-REQ-14', file: 'return-approval-email',
+    th: 'การอนุมัติใบคืนสินค้าและการแจ้งเตือน', en: 'Return Approval & Email Notification',
+    notes: ['DSD ให้ระบุเหตุผลเมื่อ Reject และกลับไปแก้ไขได้ แต่ยังไม่กำหนดว่าสถานะเป็น Draft หรือ Rejected', 'ผู้อนุมัติและที่อยู่อีเมลเป็นข้อมูลสมมติ'],
+    steps: [
+      S('Submit for Approval', 'พนักงานกด “Submit for Approval”', 'พนักงานไม่มีปุ่ม Approve / Reject', () => doc({status: tag('ร่าง'), user: 'พนักงานสาขา', at: 0, foot: right(btn('Submit for Approval', {pri: true, hl: true}))})),
+      S('Pending Approval', 'สถานะเปลี่ยนเป็นรออนุมัติ และส่งอีเมล', '', () => doc({status: tag('Pending Approval', 'amber'), user: 'พนักงานสาขา', at: 1, top: alertBox('blue', 'ส่งอีเมลแจ้งผู้อนุมัติของสาขาแล้ว', 'รอผู้จัดการสาขาดำเนินการ', true)})),
+      S('Email Notification', 'ผู้อนุมัติได้รับอีเมลสรุป พร้อมลิงก์เปิดเอกสาร', 'สาขา เลขที่ใบคืน ผู้ขาย จำนวนรายการ มูลค่ารวม ลิงก์', () => email({to: 'ผู้จัดการสาขา (ตัวอย่าง)', subject: 'รออนุมัติใบคืนสินค้า RTN-SAMPLE-0001', body: fields([field('สาขา', BR), field('เลขที่ใบคืน', 'RTN-SAMPLE-0001'), field('ผู้ขาย', SUP), field('จำนวนรายการ', 3), field('มูลค่ารวม', money(total) + ' บาท'), field('ผู้สร้างเอกสาร', 'พนักงานตัวอย่าง'), field('วันที่ส่งขออนุมัติ', DATE + ' 10:30')]), hl: true})),
+      S('สิทธิ์อนุมัติ', 'ผู้จัดการเห็นปุ่ม Approve / Reject', 'จำกัดเฉพาะผู้จัดการสาขาหรือผู้มีสิทธิ์อนุมัติ', () => doc({status: tag('Pending Approval', 'amber'), user: 'ผู้จัดการสาขา', at: 1, foot: right(btn('Reject', {danger: true}) + btn('Approve', {pri: true, hl: true}))})),
+      S('กรณี Reject', 'อีกทางเลือก: ผู้จัดการไม่อนุมัติ', 'ไม่มีการตัดสต็อก', () => doc({status: tag('Rejected', 'red'), user: 'ผู้จัดการสาขา', at: 1, top: alertBox('red', 'ใบคืนสินค้าไม่ได้รับอนุมัติ', 'สต็อกไม่เปลี่ยนแปลง', true)})),
+      S('Approved ยังไม่ตัดสต็อก', 'หลัง Approve: อนุมัติให้ส่งของคืนได้ แต่สต็อกยังเท่าเดิม', 'ต่อจากกรณี Approve', () => doc({status: tag('Approved', 'blue'), user: 'ผู้จัดการสาขา', at: 2, top: alertBox('blue', 'อนุมัติแล้ว ยังไม่ตัดสต็อก', 'รอส่งมอบของให้ผู้ขาย', true)})),
+      S('ยืนยันส่งคืนจริง', 'พนักงานส่งมอบของแล้ว กดยืนยันการส่งคืนจริง', '', () => doc({status: tag('Approved', 'blue'), user: 'พนักงานสาขา', at: 2, foot: right(btn('ยืนยันการส่งคืนจริง (Complete / Confirm Return)', {pri: true, hl: true}))})),
+      S('ตัดสต็อก', 'สถานะ Completed และตัดสต็อก', 'สต็อกลดลงตามจำนวนคืน', () => doc({status: tag('Completed', 'green'), user: 'พนักงานสาขา', at: 3, after: true}))
+    ]});
+})();
+
+/* ===== 06-05-05 ===== */
+(() => {
+  const L = [['RTN-SAMPLE-0001', '05/11/2026', SUP, 0, 'Damaged', 2, 10], ['RTN-SAMPLE-0001', '05/11/2026', SUP, 1, 'Expired', 1, 17], ['RTN-SAMPLE-0002', '12/11/2026', SUP, 0, 'Damaged', 5, 11.2], ['RTN-SAMPLE-0004', '20/11/2026', SUP2, 2, 'Quality Issue', 3, 35]];
+  const grp = key => { const m = {}; L.forEach(r => { const k = key(r); (m[k] = m[k] || []).push(r); }); return Object.entries(m); };
+  const val = rs => sum(rs.map(r => r[5] * r[6]));
+  const filters = hl => card('ตัวกรอง', fields([field('ช่วงวันที่', '01/11/2026 – 27/11/2026', {input: true}), field('สาขา (ล็อกตามสิทธิ์ผู้ใช้)', BR + ' 🔒'), field('ผู้ขาย', 'ทั้งหมด', {input: true, drop: true}), field('สินค้า', 'ทั้งหมด', {input: true, drop: true}), field('เหตุผลการคืน', 'ทั้งหมด', {input: true, drop: true}), field('เลขที่เอกสาร', 'ทั้งหมด', {input: true})]) + right(btn('แสดงรายงาน', {pri: true, hl})));
+  const sumTable = (by, hlRow) => table([by ? 'ผู้ขาย' : 'เหตุผลการคืน', 'จำนวนเอกสาร', 'จำนวนคืน', 'มูลค่าต้นทุน (บาท)'], grp(r => by ? r[2] : r[4]).map(([k, rs], i) => [`<span class="${i === hlRow ? 'link' : ''}">${k}</span>`, new Set(rs.map(r => r[0])).size, sum(rs.map(r => r[5])), money(val(rs))]).concat([['<b>รวม</b>', new Set(L.map(r => r[0])).size, sum(L.map(r => r[5])), `<b>${money(val(L))}</b>`]]), {num: [1, 2, 3], hlRow});
+  const itemTable = () => table(['รหัสสินค้า', 'สินค้า', 'จำนวนเอกสาร', 'จำนวนคืน', 'มูลค่าต้นทุน (บาท)'], grp(r => r[3]).map(([k, rs]) => [P[k][0], P[k][1], new Set(rs.map(r => r[0])).size, sum(rs.map(r => r[5])), money(val(rs))]).concat([['', '<b>รวม</b>', new Set(L.map(r => r[0])).size, sum(L.map(r => r[5])), `<b>${money(val(L))}</b>`]]), {num: [2, 3, 4], hl: true});
+  const rep = o => web({title: 'Return to Vendor Report', menu: 'รายงาน > คืนสินค้าให้ผู้ขาย', body: filters(o.run) + (o.view === undefined ? '' : tabs(['สรุปตามเหตุผลการคืน', 'สรุปตามผู้ขาย', 'สรุปตามสินค้า'], o.view, o.tabHl) + tcard(['Return by Reason Code', 'Return by Supplier', 'Return by Item'][o.view], o.view === 2 ? itemTable() : sumTable(o.view, o.row), btn('⭳ Export Excel', {hl: o.exp}))), modal: o.modal});
+  const dmg = L.filter(r => r[4] === 'Damaged');
+  T({code: 'BR-06-05-05', req: 'JFY-REQ-15', file: 'rtv-report',
+    th: 'รายงานสรุปการคืนสินค้าให้ผู้ขาย', en: 'Return to Vendor Reports',
+    notes: ['ข้อมูลในรายงานเป็นข้อมูลสมมติ มูลค่าใช้ต้นทุนเดียวกับที่ตัดสต็อกจริง', 'DSD ระบุว่านับเฉพาะเอกสารที่ยืนยันการส่งคืนสินค้าแล้ว', 'รูปแบบคอลัมน์ในไฟล์ Excel ยังไม่ได้กำหนด', 'ไม่ได้สร้างไฟล์ Excel จริง'],
+    steps: [
+      S('ตัวกรอง', 'กำหนดตัวกรอง แล้วกด “แสดงรายงาน”', 'วันที่ สาขา ผู้ขาย สินค้า เหตุผล เลขเอกสาร', () => rep({run: true})),
+      S('มุมมองที่ 1', 'สรุปตามเหตุผลการคืน (Return by Reason Code)', 'ใช้มูลค่าต้นทุนเดียวกับที่ตัดสต็อกจริง', () => rep({view: 0, row: 0})),
+      S('Drill-down', 'คลิกดูเอกสารย่อยของเหตุผล Damaged', 'ผลรวมตรงกับแถวสรุป', () => rep({view: 0, modal: modal('เอกสารที่คืนด้วยเหตุผล Damaged', table(['เอกสาร', 'วันที่', 'สินค้า', 'จำนวน', 'ต้นทุน', 'มูลค่า'], dmg.map(r => [`<span class="link">${r[0]}</span>`, r[1], P[r[3]][1], r[5], money(r[6]), money(r[5] * r[6])]), {num: [3, 4, 5]}) + `<p><b>รวม ${money(val(dmg))} บาท</b></p>`, btn('ปิด', {pri: true, hl: true}), {wide: true})})),
+      S('สลับมุมมอง', 'เลือกแท็บ “สรุปตามผู้ขาย”', '', () => rep({view: 0, tabHl: 1})),
+      S('มุมมองที่ 2', 'สรุปตามผู้ขาย (Return by Supplier)', 'คลิกชื่อผู้ขายเพื่อเจาะดูเอกสารได้', () => rep({view: 1, row: 0})),
+      S('มุมมองตามสินค้า', 'สรุปตามสินค้า (Return by Item)', 'สรุปได้ตาม Reason Code, Supplier และ Item', () => rep({view: 2})),
+      S('Export', 'กด “Export Excel”', 'ส่งออกตามมุมมองและตัวกรองปัจจุบัน', () => rep({view: 1, exp: true})),
+      S('ผลลัพธ์', 'สร้างไฟล์ Spreadsheet', 'ภาพตัวอย่างข้อความหลัง Export', () => rep({view: 1, modal: modal('✓ สร้างไฟล์แล้ว', '<p>return-to-vendor_by-supplier.xlsx (ตัวอย่าง)</p>', btn('ปิด', {pri: true, hl: true}), {color: 'green'})}))
+    ]});
+})();
+
+/* ===== 06-06-01 ===== */
+(() => {
+  const qty = [24, 12], got = [24, 10], on = [50, 30];
+  const outDoc = o => web({title: 'ใบโอนออก TO-SAMPLE-0001', status: o.status, menu: 'คลังสินค้า > โอนสินค้า (Transfer Out)', body: (o.top || '') + card('ข้อมูลการโอน', fields([field('สาขาต้นทาง', BR), field('สาขาปลายทาง', BR2), field('Transfer Reference No.', 'TRF-SAMPLE-0001')])) + tcard('รายการโอน', table(['สินค้า', 'สต็อกต้นทาง', 'จำนวนโอน', 'สต็อกหลังโอน'], qty.map((q, i) => [P[i][1], on[i], cell(o.q ? o.q[i] : q, {err: o.err === i}), o.after ? on[i] - q : '—']), {num: [1, 3], hl: o.after})) + (o.foot || ''), modal: o.modal});
+  const inDoc = o => web({who: BR2, title: 'ใบรับโอน TI-SAMPLE-0001', status: o.status, menu: 'คลังสินค้า > รับจากการโอน (Transfer In)', body: (o.top || '') + card('ข้อมูลการรับโอน', fields([field('จากสาขา', BR), field('Transfer Reference No.', 'TRF-SAMPLE-0001'), field('วันที่อนุมัติโอนออก', DATE)])) + tcard('รายการรับ', table(['สินค้า', 'จำนวนโอน', 'จำนวนรับจริง', 'หมายเหตุ (กรณีรับไม่ครบ)'], qty.map((q, i) => [P[i][1], q, cell(o.got[i], {hl: o.qHl === i}), i === 1 ? cell(o.got[i] < q ? 'บรรจุภัณฑ์ขาด 2 ชิ้น' : '—') : '—']), {num: [1]})) + (o.foot || ''), modal: o.modal});
+  T({code: 'BR-06-06-01', req: 'JFY-REQ-16', file: 'transfer-process',
+    th: 'กระบวนการโอนย้ายสินค้าและการแจ้งเตือนสาขาปลายทางเมื่อไม่ทำรับเข้า', en: 'Transfer Process',
+    notes: ['จำนวนวันครบกำหนด 3 วันเป็นค่าตัวอย่าง ข้อกำหนดไม่ได้ระบุค่าเริ่มต้น', 'DSD ให้ตั้งค่าเริ่มต้นระดับ Brand และ Override ระดับ Shop', 'ข้อกำหนดไม่ได้ระบุการจัดการสต็อกส่วนต่างเมื่อรับไม่ครบ และการนับวันหยุด', 'ข้อกำหนดไม่ได้ระบุว่า Overdue ยังกดรับได้หรือไม่'],
+    steps: [
+      S('ตั้งค่า SLA', 'ตั้งจำนวนวันครบกำหนดรับโอน และผู้รับอีเมลรายสาขา', 'Transfer Receiving Due Days นับจากวันที่อนุมัติโอนออก', () => web({sys: 'hq', who: 'สำนักงานใหญ่', title: 'ตั้งค่าการรับโอน', menu: 'Config > Stock Transfer', body: card('การตั้งค่า', fields([field('ระดับการตั้งค่า', 'Brand ตัวอย่าง', {input: true, drop: true}), field('Transfer Receiving Due Days (วัน)', '3', {input: true})])) + tcard('ผู้รับอีเมลรายสาขา', table(['สาขา', 'อีเมลผู้รับ'], [[BR, 'branch-03018@example.com'], [BR2, 'branch-test02@example.com']])) + right(btn('บันทึกการตั้งค่า', {pri: true, hl: true}))})),
+      S('Transfer Out: เช็คสต็อก', 'สต็อกไม่พอ: อนุมัติโอนออกไม่ได้', 'ตัวอย่างโอนน้ำดื่ม 60 แต่มี 50', () => outDoc({status: tag('ร่าง'), q: [60, 12], err: 0, modal: modal('สต็อกไม่เพียงพอ', `<p>${P[0][1]}: คงเหลือ 50 ต้องการโอน 60</p>`, btn('กลับไปแก้ไข', {pri: true, hl: true}), {color: 'red'})})),
+      S('Transfer Out: อนุมัติ', 'สต็อกพอ: กดอนุมัติใบโอนออก', '', () => outDoc({status: tag('รออนุมัติ', 'amber'), foot: right(btn('อนุมัติโอนออก', {pri: true, hl: true}))})),
+      S('ต้นทางจบงาน', 'ตัดสต็อกต้นทางและจบงานฝั่งต้นทางทันที', 'ไม่ต้องรอปลายทางกดรับ', () => outDoc({status: tag('อนุมัติแล้ว · จบฝั่งต้นทาง', 'green'), after: true, top: alertBox('green', '✓ ตัดสต็อกต้นทางแล้ว', 'ครบกำหนดรับ 30/11/2026')})),
+      S('Transfer In', 'สาขาปลายทางระบุจำนวนรับจริงและหมายเหตุ', 'รับกาแฟ 10 จาก 12', () => inDoc({status: tag('รอรับ', 'amber'), got, qHl: 1, foot: right(btn('อนุมัติรับโอน'))})),
+      S('อนุมัติรับเข้า', 'กดอนุมัติรับโอน: เพิ่มสต็อกตามที่รับจริง', '', () => inDoc({status: tag('รอรับ', 'amber'), got, foot: right(btn('อนุมัติรับโอน', {pri: true, hl: true}))})),
+      S('ผลฝั่งปลายทาง', 'สต็อกปลายทางเพิ่มตามจำนวนรับจริง', '', () => inDoc({status: tag('รับแล้ว (ไม่ครบ)', 'blue'), got, top: alertBox('green', '✓ เพิ่มสต็อกปลายทาง', `${P[0][1]} +24 · ${P[1][1]} +10`, true)})),
+      S('Overdue', 'อีกกรณี: เกินกำหนดแล้วยังไม่อนุมัติรับ ตอน EOD เปลี่ยนเป็น Overdue', 'ตรวจตอนปิดสิ้นวัน', () => web({sys: 'batch', who: 'ฐานข้อมูลกลาง', title: 'ตรวจกำหนดรับโอน (EOD)', menu: 'EOD', body: tcard('ผลการตรวจ', table(['Reference', 'ปลายทาง', 'อนุมัติโอนออก', 'ครบกำหนด', 'สถานะ'], [['TRF-SAMPLE-0002', BR2, '23/11/2026', '26/11/2026', tag('Overdue', 'red')]], {hlRow: 0}))})),
+      S('Email แจ้งเตือน', 'ส่งอีเมล Overdue พร้อมลิงก์เอกสาร', 'ผู้รับตามที่ตั้งค่ารายสาขา', () => email({to: 'branch-test02@example.com', subject: 'Overdue: ยังไม่ได้รับโอน TRF-SAMPLE-0002', body: fields([field('สาขาต้นทาง', BR), field('สาขาปลายทาง', BR2), field('วันที่โอน', '23/11/2026'), field('ครบกำหนด', '26/11/2026')]), hl: true})),
+      S('HQ Matching', 'ส่วนกลางจับคู่ใบโอนออกกับใบรับโอน', 'ตรงกัน · รับไม่ครบ · ค้างรับ', () => web({sys: 'hq', who: 'สำนักงานใหญ่', title: 'Transfer Matching', menu: 'รายงาน > จับคู่การโอน', body: kpis([['ตรงกัน', 1], ['รับไม่ครบ', 1], ['ค้างรับ / Overdue', 1]]) + tcard('จับคู่ด้วย Transfer Reference No.', table(['Reference', 'ใบโอนออก', 'ใบรับโอน', 'โอน', 'รับ', 'ผลจับคู่'], [['TRF-SAMPLE-0000', 'TO-SAMPLE-0000', 'TI-SAMPLE-0000', 20, 20, tag('ตรงกัน', 'green')], ['TRF-SAMPLE-0001', 'TO-SAMPLE-0001', 'TI-SAMPLE-0001', 36, 34, tag('รับไม่ครบ', 'amber')], ['TRF-SAMPLE-0002', 'TO-SAMPLE-0002', '—', 12, 0, tag('ค้างรับ · Overdue', 'red')]], {num: [3, 4], hl: true}))}))
+    ]});
+})();
+
+/* ===== 06-07-01 ===== */
+(() => {
+  const sys = [100, 60, 20], cnt = [96, 62, 20], wac = [10, 17, 35];
+  const MENU = 'คลังสินค้า > นับสต็อก';
+  const grid = o => table(['สินค้า', 'จำนวนในระบบ', 'จำนวนนับจริง', 'Variance'].concat(o.val ? ['Beginning WAC', 'มูลค่าผลต่าง'] : []), P.map((p, i) => [p[1], sys[i], cell(o.blank ? '' : cnt[i]), o.blank ? '—' : cnt[i] - sys[i]].concat(o.val ? [money(wac[i]), money((cnt[i] - sys[i]) * wac[i])] : [])), {num: [1, 3, 4, 5], hl: o.tHl});
+  const doc = o => web({title: o.title, status: o.status, user: o.user, menu: MENU, body: (o.top || '') + tcard('ผลการนับ', grid(o), '', o.val ? `<b>มูลค่าผลต่างรวม ${money(sum(P.map((p, i) => (cnt[i] - sys[i]) * wac[i])))} บาท</b>` : '') + (o.foot || '')});
+  const create = sel => web({title: 'สร้างใบนับสต็อก', menu: MENU, body: card('เลือกประเภทการตรวจนับ', tiles([['Store Count', 'พนักงานสาขานับ ดูผลต่างและเก็บประวัติ ไม่ปรับสต็อก', sel === 0], ['Audit Count', 'ทีม Audit นับ มีมูลค่าผลต่าง อนุมัติแล้วปรับสต็อก', sel === 1]]))});
+  const stock = (title, after, text, color) => web({title, menu: MENU, body: alertBox(color, text, '', true) + tcard('Stock On Hand', table(['สินค้า', 'ก่อน', 'นับจริง', 'หลัง'], P.map((p, i) => [p[1], sys[i], cnt[i], after ? cnt[i] : sys[i]]), {num: [1, 2, 3]}))});
+  T({code: 'BR-06-07-01', req: 'JFY-REQ-17', file: 'stock-count-types',
+    th: 'ประเภทการตรวจนับและการคำนวณผลต่างสต็อก', en: 'Stock Count Types & Variance Calculation',
+    notes: ['ข้อกำหนดไม่ได้ระบุการจัดการรายการขายหรือรับเข้าที่เกิดระหว่างการนับ', 'ข้อกำหนดไม่ได้ระบุผู้อนุมัติ Audit Count', 'ข้อกำหนดไม่ได้ระบุว่าหน้าจอนับของประเภทใดต้องซ่อนยอดในระบบ', 'WAC ต้นงวดเป็นข้อมูลสมมติ'],
+    steps: [
+      S('สร้างใบนับ', 'เลือกประเภท Store Count', 'กรณีที่ 1: พนักงานสาขานับเอง', () => create(0)),
+      S('Store Count', 'บันทึกจำนวนนับจริง', 'Variance = นับจริง − ในระบบ', () => doc({title: 'Store Count SC-SAMPLE-0001', status: tag('กำลังนับ', 'amber'), user: 'พนักงานสาขา', foot: right(btn('บันทึกผลการนับ', {pri: true, hl: true}))})),
+      S('Store Count ไม่ปรับสต็อก', 'เก็บผลต่างเป็นประวัติเท่านั้น', 'ห้ามแก้ Stock On Hand', () => stock('ผล Store Count SC-SAMPLE-0001', false, 'บันทึกประวัติแล้ว · Stock On Hand ไม่เปลี่ยนแปลง', 'blue')),
+      S('สร้างใบนับ', 'เลือกประเภท Audit Count', 'กรณีที่ 2: ทีม Audit นับ', () => create(1)),
+      S('Audit Count', 'บันทึกจำนวนนับจริง แล้วส่งอนุมัติ', 'คำนวณมูลค่า = Variance × Beginning WAC', () => doc({title: 'Audit Count AC-SAMPLE-0001', status: tag('กำลังนับ', 'amber'), user: 'ทีม Audit', val: true, foot: right(btn('ส่งอนุมัติ', {pri: true, hl: true}))})),
+      S('อนุมัติ', 'ผู้อนุมัติตรวจมูลค่าผลต่าง แล้วกด Approve', 'สต็อกยังไม่เปลี่ยนก่อนอนุมัติ', () => doc({title: 'Audit Count AC-SAMPLE-0001', status: tag('รออนุมัติ', 'amber'), user: 'ผู้อนุมัติ', val: true, foot: right(btn('Approve', {pri: true, hl: true}))})),
+      S('ปรับสต็อก', 'Stock On Hand เท่ากับจำนวนนับจริงทันที', 'หลังอนุมัติ Audit Count', () => stock('ผล Audit Count AC-SAMPLE-0001', true, '✓ อนุมัติแล้ว · ปรับ Stock On Hand ตามจำนวนนับจริง', 'green'))
+    ]});
+})();
+
+/* ===== 06-07-03 ===== */
+(() => {
+  const DEPT = ['เครื่องดื่ม', 'อาหารพร้อมทาน', 'ขนมขบเคี้ยว'];
+  const hqp = (title, body) => web({sys: 'hq', who: 'สำนักงานใหญ่', title, menu: 'Counting Policy / Schedule', body});
+  const policy = o => hqp('ตั้งค่ารอบการตรวจนับ', card('นโยบายการนับ', fields([field('Brand / กลุ่มสาขา', 'Brand ตัวอย่าง · กลุ่มสาขา A', {input: true, drop: true, hl: o.g}), field('ความถี่การนับ', 'เดือนละ 1 ครั้ง', {input: true, drop: true}), field('รอบเดือน', '12/2026', {input: true}), field('กำหนดส่งผล', '05/12/2026', {input: true})])) + card('Mandatory Count: เลือก 3 Department ต่อเดือน', ['เครื่องดื่ม', 'อาหารพร้อมทาน', 'ขนมขบเคี้ยว', 'ของใช้ส่วนตัว'].map((d, i) => `<p>${chk(i < 3)} ${d}</p>`).join(''), tag('เลือก 3/3', 'green'), {hl: o.d}) + right(btn('บันทึกและส่งไปสาขา', {pri: true, hl: o.save})));
+  const items = (done) => P.concat([]).map((p, i) => line(p[1], `${[DEPT[0], DEPT[0], DEPT[1]][i]} · ${p[0]}`, done ? [48, 30, 12][i] : '—')).join('') + line('ขนมตัวอย่าง', `${DEPT[2]} · JF-DEMO-004`, done ? 25 : '—');
+  const mon = (rows, hlRow) => hqp('ติดตามสถานะการนับรายสาขา', kpis([['Not Started', 1], ['In Progress', 1], ['Submitted', 1], ['Approved', 1], ['Overdue', 1]]) + tcard('รอบ 12/2026 (ตัวอย่าง ณ 06/12/2026)', table(['สาขา', 'กำหนดส่ง', 'สถานะ'], rows, {hlRow})));
+  T({code: 'BR-06-07-03', req: 'JFY-REQ-18', file: 'count-schedule-hq',
+    th: 'การกำหนดรอบเวลาการตรวจนับและการแจ้งเตือนจาก HQ', en: 'Counting Schedule & HQ Mandatory Count Alerts',
+    notes: ['ชื่อ Department วันที่ และกลุ่มสาขาเป็นข้อมูลสมมติ', 'เพิ่ม “ขนมตัวอย่าง” (JF-DEMO-004) เพื่อให้ครบ 3 Department', 'ข้อกำหนดไม่ได้ระบุกรณีผู้จัดการไม่อนุมัติผลการนับ', 'ข้อกำหนดไม่ได้ระบุตัวเลือกความถี่ และเวลาที่ถือว่า Overdue', 'หน้าจอติดตามเป็นภาพ ณ วันหลังครบกำหนด เพื่อให้เห็นครบ 5 สถานะ'],
+    steps: [
+      S('HQ: Brand/กลุ่มสาขา', 'เลือก Brand หรือกลุ่มสาขา และความถี่การนับ', '', () => policy({g: true})),
+      S('HQ: Mandatory Count', 'กำหนดหมวดบังคับนับ 3 Department ต่อเดือน', '', () => policy({d: true})),
+      S('HQ: ส่งไปสาขา', 'บันทึกและส่งตารางนับไปยังสาขา', 'ระบบสร้าง Counting Task ตามรอบอัตโนมัติ', () => policy({save: true})),
+      S('สาขา: Notification', 'สาขาได้รับการแจ้งเตือน Counting Task', 'สร้างอัตโนมัติตามรอบที่ HQ กำหนด', () => web({title: 'ศูนย์จัดการคลังสินค้า', menu: 'หน้าหลัก', body: tiles([['นับสต็อก', 'งานรอดำเนินการ 1']]), modal: modal('🔔 มีงานนับสต็อกจาก HQ', `<p>รหัสงาน TASK-SAMPLE-1226 · รอบ 12/2026<br>Department: ${DEPT.join(', ')}<br>กำหนดส่ง 05/12/2026 · สถานะ Not Started</p>`, btn('เปิดงานนับ', {pri: true, hl: true}))})),
+      S('HHT: รับงาน', 'รายการสินค้าใน 3 Departments ลงเครื่อง HHT', 'พนักงานเปิด Counting Task', () => hht({title: 'งานนับสต็อก', body: line('Mandatory Count 12/2026', DEPT.join(' · '), '4 รายการ', true)})),
+      S('HHT: Blind Count', 'สแกนนับโดยไม่แสดงยอดในระบบ', 'ไม่มียอดคงเหลือบนหน้าจอ', () => hht({title: 'Blind Count', body: scan('สแกนบาร์โค้ดสินค้า') + line(P[0][1], P[0][4], '') + field('จำนวนที่นับได้', '48', {input: true}) + btn('บันทึกรายการ', {pri: true, hl: true})})),
+      S('HHT: ส่งผล', 'นับครบแล้วส่งผลกลับให้ผู้จัดการ', 'ยังไม่แสดงยอดในระบบหรือผลต่าง', () => hht({title: 'ตรวจรายการที่นับ', body: items(true), foot: btn('ส่งผลการนับ', {pri: true, hl: true})})),
+      S('ผู้จัดการอนุมัติ', 'ผู้จัดการตรวจและอนุมัติผลการนับ', '', () => web({title: 'ผลการนับ CNT-SAMPLE-1226', status: tag('Submitted', 'blue'), user: 'ผู้จัดการสาขา', menu: 'คลังสินค้า > นับสต็อก', body: tcard('รายการที่ส่งจาก HHT', table(['สินค้า', 'Department', 'จำนวนนับ'], [[P[0][1], DEPT[0], 48], [P[1][1], DEPT[0], 30], [P[2][1], DEPT[1], 12], ['ขนมตัวอย่าง', DEPT[2], 25]], {num: [2]})) + right(btn('อนุมัติผลการนับ', {pri: true, hl: true}))})),
+      S('HQ: ติดตามสถานะ', 'HQ ดูสถานะรายสาขาครบ 5 สถานะ', 'Not Started · In Progress · Submitted · Approved · Overdue', () => mon([[BR, '05/12/2026', tag('Approved', 'green')], [BR2, '05/12/2026', tag('Overdue', 'red')], ['TEST-03 : สาขาตัวอย่าง 03', '08/12/2026', tag('Submitted', 'blue')], ['TEST-04 : สาขาตัวอย่าง 04', '08/12/2026', tag('In Progress', 'amber')], ['TEST-05 : สาขาตัวอย่าง 05', '08/12/2026', tag('Not Started')]], 1))
+    ]});
+})();
+
+/* ===== 06-08-01 ===== */
+(() => {
+  const R = [['ADJ-D01', 'สินค้าเสียหาย / หมดอายุ', 'ปรับลด', true], ['ADJ-D02', 'คืนจาก DC เพราะมีปัญหา', 'ปรับลด', true], ['ADJ-I01', 'รับเข้าจากการเคลม', 'ปรับเพิ่ม', true], ['ADJ-D99', 'เหตุผลที่ปิดใช้งาน (ตัวอย่าง)', 'ปรับลด', false]];
+  const master = o => web({sys: 'hq', who: 'สำนักงานใหญ่', title: 'Master Reason Code ปรับปรุงสต็อก', menu: 'Global Setting > Reason Code', body: (o.top || '') + tcard('รายการเหตุผล', table(['รหัส', 'เหตุผล', 'ประเภท', 'เปิดใช้งาน', ''], R.map(r => [r[0], r[1], r[2], chk(r[3]), btn('แก้ไข')])), btn('＋ เพิ่มเหตุผล', {pri: true, hl: o.add})), modal: o.modal});
+  const adj = (type, o) => web({title: `ใบ${type}สต็อก`, status: tag('ร่าง'), menu: 'คลังสินค้า > ปรับสต็อก', body: card('ข้อมูลเอกสาร', fields([field('สาขา', BR), field('ประเภท', type)])) + tcard('รายการ', table(['สินค้า', 'จำนวน', 'Reason Code'], [[P[0][1], cell(2), cell(o.reason || 'เลือกเหตุผล', {drop: true, hl: o.hl})]], {num: [1]})) + (o.open ? card('Dropdown เหตุผล (เฉพาะที่ HQ เปิดใช้งาน)', R.filter(r => r[3] && r[2] === type).map((r, i) => line(r[1], r[0], '○', i === 0)).join('') + note('สาขาไม่มีปุ่มเพิ่ม แก้ไข ลบ และพิมพ์เหตุผลเองไม่ได้')) : right(btn('บันทึก', {pri: true, hl: o.save})))});
+  T({code: 'BR-06-08-01', req: 'JFY-REQ-19', file: 'adjust-reason-master',
+    th: 'การกำหนดและการควบคุมเหตุผลการปรับปรุงสต็อก', en: 'Stock Adjustment Reason Codes & HQ Master Control',
+    notes: ['รหัสเหตุผลเป็นข้อมูลสมมติ ชื่อเหตุผลมาจากตัวอย่างในข้อกำหนด', 'แบบนี้กรองเหตุผลใน Dropdown ตามประเภทปรับเพิ่ม/ลด', 'การลบเหตุผลที่ HQ และผลต่อเอกสารเก่าเมื่อปิดใช้งานไม่ได้ระบุในข้อกำหนด', 'ข้อกำหนดไม่ได้ระบุรอบเวลาซิงค์ และการทำงานเมื่อสาขาออฟไลน์'],
+    steps: [
+      S('ฝั่ง HQ', 'เปิดหน้าจัดการ Master Reason Code แล้วกดเพิ่ม', 'สร้างและควบคุมจากส่วนกลางเท่านั้น', () => master({add: true})),
+      S('ฝั่ง HQ', 'ระบุเหตุผล ประเภทปรับเพิ่ม/ลด และสถานะเปิดใช้งาน', '', () => master({modal: modal('เพิ่ม Reason Code', fields([field('รหัส', 'ADJ-I01', {input: true}), field('ชื่อเหตุผล', 'รับเข้าจากการเคลม', {input: true}), field('ประเภท', 'ปรับเพิ่ม', {input: true, drop: true}), field('สถานะ', 'เปิดใช้งาน', {input: true, drop: true})]), btn('ยกเลิก') + btn('บันทึก', {pri: true, hl: true}))})),
+      S('ซิงค์อัตโนมัติ', 'บันทึกแล้วซิงค์ลงทุกสาขาอัตโนมัติ', '', () => master({top: alertBox('green', '✓ บันทึกแล้ว และซิงค์ไปทุกสาขาอัตโนมัติ', 'ตัวอย่างสถานะการซิงค์', true)})),
+      S('สาขา: ปรับลด', 'หน้าปรับลดสต็อก: กดช่อง Reason Code', 'เลือกได้จาก Dropdown เท่านั้น', () => adj('ปรับลด', {hl: true})),
+      S('สาขา: Dropdown', 'แสดงเฉพาะเหตุผลที่ HQ เปิดใช้งาน', 'เหตุผลที่ปิดใช้งานไม่แสดง', () => adj('ปรับลด', {open: true})),
+      S('สาขา: ปรับเพิ่ม', 'หน้าปรับเพิ่มสต็อกใช้ Dropdown เช่นเดียวกัน', '', () => adj('ปรับเพิ่ม', {reason: 'รับเข้าจากการเคลม', save: true})),
+      S('HHT', 'บน HHT เลือกเหตุผลจากรายการเท่านั้น', 'ไม่มีช่องพิมพ์เหตุผลเอง', () => hht({title: 'ปรับลดสต็อก', body: line(P[0][1], P[0][4], '2') + '<label>Reason Code</label>' + R.filter(r => r[3] && r[2] === 'ปรับลด').map((r, i) => line(r[1], r[0], i === 0 ? '●' : '○', i === 0)).join(''), foot: btn('บันทึก', {pri: true})}))
+    ]});
+})();
+
+/* ===== 06-08-02 ===== */
+(() => {
+  const qty = [5, 3, 2], wac = [10, 17, 35], total = sum(qty.map((q, i) => q * wac[i]));
+  const doc = o => web({title: 'ใบปรับลดสต็อก ADJ-SAMPLE-0001', status: o.status || tag('รออนุมัติ', 'amber'), user: o.user || 'ผู้จัดการสาขา', menu: 'คลังสินค้า > ปรับสต็อก', body: (o.top || '') + tcard('รายการปรับปรุง', table(['สินค้า', 'จำนวนปรับ', 'ราคาทุนต่อหน่วย (WAC)', 'ราคาทุนรวมรายรายการ', 'เหตุผล'], P.map((p, i) => { const miss = o.miss && i === 2; return [p[1], qty[i], miss ? tag('ไม่พบ WAC', 'red') : money(wac[i]), miss ? '—' : money(qty[i] * wac[i]), ['สินค้าเสียหาย / หมดอายุ', 'สินค้าเสียหาย / หมดอายุ', 'คืนจาก DC เพราะมีปัญหา'][i]]; }), {num: [1, 2, 3], hl: o.tHl})) + `<div class="alert c-${o.miss ? 'red' : 'blue'}${H(o.box)}"><span>มูลค่าต้นทุนรวมทั้งเอกสาร · จำนวนรวม ${sum(qty)} หน่วย</span><b style="font-size:28px">${o.miss ? 'คำนวณไม่ได้' : money(total) + ' บาท'}</b>${o.miss ? 'ไม่สามารถอนุมัติได้ เนื่องจากไม่พบมูลค่าต้นทุนรวม' : ''}</div>` + (o.foot || '')});
+  T({code: 'BR-06-08-02', req: 'JFY-REQ-20', file: 'adjust-cost-approval',
+    th: 'การแสดงมูลค่าต้นทุนและการอนุมัติรายการปรับปรุงสต็อก', en: 'Adjustment Cost Display & Approval Decision',
+    notes: ['ข้อกำหนดระบุว่า “WAC ปัจจุบัน” ต้องยืนยันว่าหมายถึง BOD WAC ของวันที่ทำรายการหรือค่าอื่น', 'ข้อกำหนดไม่ได้ระบุปุ่มไม่อนุมัติ จึงไม่ได้ออกแบบ', 'ข้อกำหนดไม่ได้ระบุว่าบันทึกต้นทุนค้างไว้ ณ ตอนสร้างหรือตอนอนุมัติ'],
+    steps: [
+      S('หน้าสร้างใบปรับ', 'แสดงราคาทุนต่อหน่วยและมูลค่ารายรายการ', 'ดึงค่า WAC ปัจจุบันมาคำนวณ', () => doc({status: tag('ร่าง'), user: 'พนักงานสาขา', tHl: true, foot: right(btn('ส่งอนุมัติ', {pri: true}))})),
+      S('กล่องสรุป', 'แสดงมูลค่าต้นทุนรวมทั้งเอกสารก่อนปุ่มอนุมัติ', 'เห็นชัดเจนเพื่อใช้ตัดสินใจ', () => doc({status: tag('ร่าง'), user: 'พนักงานสาขา', box: true, foot: right(btn('ส่งอนุมัติ', {pri: true}))})),
+      S('หน้าอนุมัติ', 'ผู้จัดการตรวจมูลค่า แล้วกดอนุมัติ', '', () => doc({foot: right(btn('อนุมัติ', {pri: true, hl: true}))})),
+      S('อนุมัติสำเร็จ', 'เอกสารได้รับอนุมัติ', '', () => doc({status: tag('อนุมัติแล้ว', 'green'), top: alertBox('green', '✓ อนุมัติใบปรับปรุงสต็อกแล้ว', `มูลค่าต้นทุนรวม ${money(total)} บาท`, true)})),
+      S('Validation ล็อกปุ่ม', 'กรณีดึง WAC ไม่ได้: ปุ่มอนุมัติถูกปิด', 'แสดงข้อความแจ้งเตือน', () => doc({miss: true, box: true, foot: right(btn('อนุมัติ', {pri: true, dis: true}))}))
+    ]});
+})();
+
+const SELL = [15, 25, 49]; // ราคาขายตัวอย่างสำหรับป้ายราคา
+
+/* ===== 06-10-01 ===== */
+(() => {
+  const NEW = [16, 27, 52];
+  const hqp = o => web({sys: 'hq', who: 'สำนักงานใหญ่', title: o.title, menu: 'สินค้า / ราคา', body: o.body, modal: o.modal});
+  const approve = o => hqp({title: 'อนุมัติปรับราคาขาย PRC-SAMPLE-0001', body: (o.top || '') + tcard('รายการเปลี่ยนราคา', table(['สินค้า', 'ราคาเดิม', 'ราคาใหม่'], P.map((p, i) => [p[1], money(SELL[i]), money(NEW[i])]), {num: [1, 2]})) + (o.btn ? right(btn('อนุมัติเปลี่ยนราคา', {pri: true, hl: true})) : '')});
+  const queue = o => web({sys: 'bo', title: 'รายการป้ายราคาปกติรอการพิมพ์', menu: 'Product / Price > ป้ายราคา', body: (o.top || '') + tcard('คิวพิมพ์', table(['เลือก', 'รหัส', 'สินค้า', 'ราคาใหม่', 'สถานะ'], P.map((p, i) => [chk(o.sel.includes(i), o.cHl === i), p[0], p[1], money(NEW[i]), tag((o.printed || []).includes(i) ? 'พิมพ์แล้ว' : 'รอพิมพ์', (o.printed || []).includes(i) ? 'green' : 'amber')]), {num: [3]}), btn(`พิมพ์ที่เลือก (${o.sel.length})`, {hl: o.some}) + btn('พิมพ์ทั้งหมด', {pri: true, hl: o.all})), modal: o.modal});
+  const lab = i => `<div class="label reg"><div class="lh">ราคาปกติ</div><div class="lb">${P[i][1]}<strong>฿${NEW[i]}</strong><small>${P[i][0]}</small></div></div>`;
+  T({code: 'BR-06-10-01', req: 'JFY-REQ-21', file: 'regular-price-tag',
+    th: 'การจัดการป้ายราคาปกติและการสั่งพิมพ์ ณ สาขา', en: 'Regular Price Tag Management',
+    notes: ['ราคาขายและรูปแบบป้ายราคาปกติเป็นข้อมูลสมมติ ข้อกำหนดไม่ได้ระบุขนาดและแม่แบบ', 'ข้อกำหนดไม่ได้ระบุกรณีราคามีผลล่วงหน้า (คิวควรเข้าเมื่ออนุมัติหรือเมื่อถึงวันมีผล)', 'ข้อกำหนดกล่าวถึงทั้ง POS และ Store Backoffice แบบนี้แสดง Popup บน POS และคิวพิมพ์บน Backoffice', 'การยืนยันผลพิมพ์สำเร็จขึ้นกับเครื่องพิมพ์ ยังไม่ได้ออกแบบกรณีพิมพ์ไม่สำเร็จ'],
+    steps: [
+      S('ฝั่ง HQ: ตั้งค่า', 'เปิดให้สร้างและส่งคิวป้ายราคาอัตโนมัติ', 'ทำงานทันทีเมื่ออนุมัติปรับราคา', () => hqp({title: 'ตั้งค่าคิวป้ายราคา', body: card('การตั้งค่า', `<p>${chk(true)} สร้างและส่งคิวป้ายราคาใหม่ไปยังสาขาอัตโนมัติ เมื่ออนุมัติปรับราคาสินค้า</p>` + right(btn('บันทึกการตั้งค่า', {pri: true, hl: true})))})),
+      S('ฝั่ง HQ: อนุมัติราคา', 'อนุมัติเปลี่ยนราคาขาย', '', () => approve({btn: true})),
+      S('ส่งคิวอัตโนมัติ', 'ระบบส่งสินค้าที่เปลี่ยนราคาเข้าคิวพิมพ์ของสาขา', '', () => approve({top: alertBox('green', '✓ อนุมัติแล้ว · ส่งคิวป้ายราคา 3 รายการไปยังสาขาอัตโนมัติ', BR, true)})),
+      S('สาขา: Popup', 'POS / Backoffice แจ้งเตือนมีคิวป้ายราคาใหม่', '', () => web({sys: 'pos', title: 'หน้าขาย', body: card('', 'หน้าจอการขาย (ตัวอย่าง)'), modal: modal('🔔 มีป้ายราคาใหม่รอพิมพ์ 3 รายการ', '<p>ราคาขายมีการเปลี่ยนแปลง กรุณาพิมพ์ป้ายราคาใหม่</p>', btn('ภายหลัง') + btn('ดูรายการรอพิมพ์', {pri: true, hl: true}))})),
+      S('รายการรอพิมพ์', 'เลือกพิมพ์เฉพาะรายการ', 'ติ๊กรายการที่ต้องการ', () => queue({sel: [0], cHl: 0})),
+      S('พิมพ์เฉพาะรายการ', 'กด “พิมพ์ที่เลือก”', '', () => queue({sel: [0], some: true})),
+      S('พิมพ์ทั้งหมด', 'อีกทางเลือก: กด “พิมพ์ทั้งหมด”', '', () => queue({sel: [0, 1, 2], all: true})),
+      S('ส่งเครื่องพิมพ์', 'ส่งป้ายออกเครื่องพิมพ์ป้ายราคาประจำสาขา', 'ตัวอย่างป้ายราคาปกติ', () => queue({sel: [0, 1, 2], modal: modal('ตัวอย่างก่อนพิมพ์ · เครื่องพิมพ์ป้ายราคาประจำสาขา', `<div class="labels">${[0, 1, 2].map(lab).join('')}</div>`, btn('ยกเลิก') + btn('ยืนยันพิมพ์', {pri: true, hl: true}), {wide: true})})),
+      S('ผลลัพธ์', 'รายการเปลี่ยนเป็นพิมพ์แล้ว', '', () => queue({sel: [], printed: [0, 1, 2], top: alertBox('green', '✓ ส่งคำสั่งพิมพ์แล้ว 3 รายการ', '', true)}))
+    ]});
+})();
+
+/* ===== 06-10-03 ===== */
+(() => {
+  const SIZES = [['3×2 นิ้ว', 'ขนาดปกติ', 's32'], ['5×8 นิ้ว', 'ขนาดกลาง', 's58'], ['8×10 นิ้ว', 'ขนาดใหญ่', 's810']];
+  const label = cls => `<div class="label ${cls}"><div class="lh">โปรโมชั่น</div><div class="lb"><b>${P[1][1]}</b><small>${P[1][0]}</small><span>ปกติ <del>฿${SELL[1]}</del></span><strong>฿20</strong><small>1 – 31 ธันวาคม 2026</small><small>ข้อความประชาสัมพันธ์ตัวอย่าง</small></div></div>`;
+  const page = o => web({sys: 'bo', title: 'ป้ายราคาโปรโมชั่น', menu: 'Product / Price > แม่แบบป้ายโปรโมชั่น', body: card('1. เลือกขนาดแม่แบบ', tiles(SIZES.map((s, i) => [s[0] + (o.size === i ? ' ✓' : ''), s[1], o.sHl === i]))) + card('2. เลือกโปรโมชั่นหรือสินค้า', fields([field('รหัสโปรโมชั่น / สินค้า', o.promo ? 'PROMO-SAMPLE-1226 · ' + P[1][0] : 'เลือกโปรโมชั่นหรือสินค้า', {input: true, drop: true, hl: o.pHl})])) + (o.promo ? card('3. ตัวอย่างป้าย (ย่อจากขนาดจริง)', `<div class="labels">${label(SIZES[o.size][2])}</div>`, btn('พิมพ์ป้าย', {pri: true, hl: o.print}), {hl: o.prevHl}) : ''), modal: o.modal});
+  T({code: 'BR-06-10-03', req: 'JFY-REQ-22', file: 'promo-price-tag',
+    th: 'แม่แบบป้ายราคาสำหรับสินค้าจัดรายการโปรโมชั่น', en: 'Promotion Price Tag Templates',
+    notes: ['การจัดวางบนป้าย สี และข้อมูลโปรโมชั่นเป็นข้อเสนอ ต้องให้ฝ่ายการตลาดยืนยัน', 'ขนาด 3×2 แสดงแนวนอน ส่วน 5×8 และ 8×10 แสดงแนวตั้ง ข้อกำหนดไม่ได้ระบุแนวกระดาษ', 'ภาพตัวอย่างรักษาสัดส่วนกว้าง×สูง แต่ย่อแต่ละขนาดไม่เท่ากัน และยังไม่ได้ทดสอบกับเครื่องพิมพ์', 'ข้อกำหนดไม่ได้ระบุการแก้ไขแม่แบบ จำนวนสำเนา และโปรโมชั่นแบบซื้อหลายชิ้น'],
+    steps: [
+      S('แม่แบบ 3 ขนาด', 'เลือกขนาดแม่แบบ 3×2 นิ้ว', '3×2 (ปกติ) · 5×8 (กลาง) · 8×10 (ใหญ่)', () => page({sHl: 0})),
+      S('เลือกข้อมูล', 'เลือกรหัสโปรโมชั่นหรือสินค้า', '', () => page({size: 0, pHl: true})),
+      S('ดึงข้อมูลอัตโนมัติ', 'ชื่อ รหัส ราคาปกติ ราคาโปรโมชั่น และระยะเวลา เติมบนป้าย', 'ขนาด 3×2 นิ้ว', () => page({size: 0, promo: true, prevHl: true})),
+      S('ขนาดกลาง', 'เปลี่ยนเป็นแม่แบบ 5×8 นิ้ว', 'ข้อมูลเดิมจัดวางตามแม่แบบใหม่', () => page({size: 1, promo: true, prevHl: true})),
+      S('ขนาดใหญ่', 'เปลี่ยนเป็นแม่แบบ 8×10 นิ้ว', '', () => page({size: 2, promo: true, prevHl: true})),
+      S('สั่งพิมพ์', 'กด “พิมพ์ป้าย”', 'ส่งออกเครื่องพิมพ์ป้ายราคาโดยตรง', () => page({size: 0, promo: true, print: true})),
+      S('ผลลัพธ์', 'ส่งคำสั่งพิมพ์แล้ว', '', () => page({size: 0, promo: true, modal: modal('✓ ส่งคำสั่งพิมพ์แล้ว', '<p>แม่แบบ 3×2 นิ้ว · เครื่องพิมพ์ป้ายราคาประจำสาขา</p>', btn('ปิด', {pri: true, hl: true}), {color: 'green'})}))
+    ]});
+})();
+
+/* ===== 06-11-01 ===== */
+(() => {
+  const FN = [['Smart Order', 'สแกนสั่งซื้อ'], ['นับสต็อก', 'Blind Count'], ['รับสินค้า', 'อ้างอิง PO / Invoice'], ['โอนย้ายสินค้า', 'ออก / เข้า'], ['ตรวจสอบสินค้า', 'ราคา / สต็อก / โปรโมชั่น']];
+  const menu = hl => FN.map((f, i) => line(`${i + 1}. ${f[0]}`, f[1], '›', hl === i)).join('');
+  const login = o => hht({title: 'เข้าสู่ระบบ', sub: 'vTec HHT App', body: field('รหัสพนักงาน', o.err ? 'staff-demo-02' : 'staff-demo-01', {input: true}) + field('รหัสผ่าน', '••••••', {input: true}) + (o.err ? alertBox('red', 'ไม่มีสิทธิ์ใช้งาน', 'กรุณาติดต่อผู้ดูแลระบบ') : '') + btn('เข้าสู่ระบบ', {pri: true, hl: true})});
+  T({code: 'BR-06-11-01', req: 'JFY-REQ-23', file: 'hht-core-app',
+    th: 'ฟังก์ชันหลักบนแอปพลิเคชัน HHT Device', en: 'HHT Device Core Application',
+    notes: ['ภาพเป็นแบบหน้าจอ ยังไม่ใช่แอป Android และยังไม่ได้ทดสอบกับหัวสแกนของเครื่อง HHT', 'ข้อกำหนดอ้างถึง BR-06-11-02 (Offline) และ BR-06-11-03 (สลับ Wi-Fi / 4G) ซึ่งไม่มีรายละเอียดในไฟล์นี้ จึงแสดงเฉพาะสถานะพักข้อมูลและซิงค์', 'รายละเอียดย่อยของแต่ละฟังก์ชันควรยึดข้อกำหนดของเรื่องนั้นโดยตรง', 'บาร์โค้ดและบัญชีผู้ใช้เป็นข้อมูลสมมติ'],
+    steps: [
+      S('Login', 'พนักงานเข้าสู่ระบบ', 'ระบบตรวจสิทธิ์พนักงาน', () => login({})),
+      S('Login: ไม่มีสิทธิ์', 'กรณีพนักงานไม่มีสิทธิ์: เข้าใช้งานไม่ได้', '', () => login({err: true})),
+      S('เมนูหลัก', 'เมนูหลัก 5 ฟังก์ชัน', 'เลือก Smart Order', () => hht({title: 'เมนูหลัก', body: menu(0)})),
+      S('1. Smart Order', 'สแกนสินค้าและระบุจำนวนสั่ง', '', () => hht({title: 'Smart Order', body: scan(P[0][4]) + line(P[0][1], P[0][0], 'ขวด') + field('จำนวนสั่ง', '24', {input: true}) + btn('เพิ่มรายการ', {pri: true, hl: true})})),
+      S('2. นับสต็อก', 'นับแบบ Blind Count ไม่แสดงยอดในระบบ', '', () => hht({title: 'นับสต็อก (Blind Count)', body: scan(P[1][4]) + line(P[1][1], P[1][0], '') + field('จำนวนที่นับได้', '30', {input: true}) + btn('บันทึกการนับ', {pri: true, hl: true})})),
+      S('3. รับสินค้า', 'บันทึกรับสินค้าอ้างอิง PO / Invoice', 'เลือกเอกสาร แล้วสแกนสินค้า', () => hht({title: 'รับสินค้า', body: field('เอกสารอ้างอิง', 'PO-SAMPLE-0001', {input: true}) + scan('สแกนสินค้าที่รับ') + line(P[0][1], 'ตาม PO 48', 'รับ 48') + line(P[1][1], 'ตาม PO 24', 'รับ 24'), foot: btn('ส่งข้อมูลรับสินค้า', {pri: true, hl: true})})),
+      S('4. โอนย้าย', 'โอนย้ายสินค้าออก / เข้า', 'ตัวอย่างโอนออกไปสาขาปลายทาง', () => hht({title: 'โอนย้ายสินค้า', body: tabs(['โอนออก', 'รับโอนเข้า'], 0) + field('สาขาปลายทาง', BR2, {input: true, drop: true}) + scan('สแกนสินค้า') + line(P[0][1], P[0][4], 12), foot: btn('ส่งข้อมูลโอน', {pri: true, hl: true})})),
+      S('5. ตรวจสอบสินค้า', 'สแกนดูราคา สต็อก และโปรโมชั่น', '', () => hht({title: 'ตรวจสอบข้อมูลสินค้า', body: scan(P[1][4], true) + line(P[1][1], P[1][0]) + line('ราคาขาย', 'บาท', money(SELL[1])) + line('สต็อกคงเหลือ', 'กระป๋อง', 30) + line('โปรโมชั่น', 'PROMO-SAMPLE-1226 (เริ่ม 01/12/2026)', '20.00')})),
+      S('Offline', 'ไม่มีสัญญาณ: พักข้อมูลไว้ในเครื่อง', 'ทำงานร่วมกับโหมด Offline', () => hht({title: 'ข้อมูลรอซิงค์', offline: true, body: alertBox('amber', 'ออฟไลน์ · พักข้อมูลในเครื่อง', 'รอส่ง 3 รายการ') + line('Smart Order', '10:15', 'รอส่ง') + line('นับสต็อก', '10:22', 'รอส่ง') + line('โอนออก', '10:30', 'รอส่ง', true)})),
+      S('API Sync', 'กลับมาออนไลน์: ส่งข้อมูลเข้า Cloud Inventory', 'สร้างหรืออัปเดตเอกสารอัตโนมัติผ่าน API', () => hht({title: 'ผลการซิงค์', body: alertBox('green', '✓ ซิงค์สำเร็จ 3 รายการ', 'สร้าง / อัปเดตเอกสารใน vTec Cloud Inventory แล้ว', true) + line('Smart Order', 'ส่งแล้ว', '✓') + line('นับสต็อก', 'ส่งแล้ว', '✓') + line('โอนออก', 'ส่งแล้ว', '✓')}))
+    ]});
+})();
+
+/* ส่วนที่เพิ่มหลังเทียบกับเอกสาร DSD (หมวด BA-06 เฉพาะข้อ GAP)
+   gap(รหัส, { เลขStepเดิม: [Step ใหม่ที่แทรกต่อท้าย Step นั้น] })  เลข 0 = แทรกก่อน Step แรก
+   Step ใหม่เก็บคำอธิบายสำหรับ Dev ไว้ในตัว (U ผู้ใช้ทำ, S ระบบ, D ข้อมูล/ผลลัพธ์, ! รอยืนยัน) */
+TOPICS.forEach(t => t.steps.forEach((s, i) => { s.o = i + 1; }));
+function gap(code, inserts) {
+  const t = TOPICS.find(x => x.code === code);
+  const out = [...(inserts[0] || [])];
+  t.steps.forEach(s => { out.push(s); out.push(...(inserts[s.o] || [])); });
+  t.steps = out;
+}
+const ADD = (g, t, d, s, dev) => ({g: 'เพิ่มตาม DSD: ' + g, t, d, s, dev: dev.map(x => [x[0], x.slice(2)])});
+const page = (title, body, o = {}) => web(Object.assign({title, body}, o));
+const ok = (t, d) => alertBox('green', t, d, true);
+
+(() => {
+  gap('BR-06-02-01', {
+    4: [ADD('แสดงขนาดบรรจุ', 'HHT แสดงชื่อสินค้าและ Pack size สำหรับสั่งซื้อ', 'ข้อมูลมาจาก Master Data ในเครื่อง',
+      () => hht({title: 'Smart Order', body: scan(P[0][4]) + line(P[0][1], P[0][0] + ' · หน่วยสั่ง: ลัง', '') + line('Pack size สำหรับสั่งซื้อ', '1 ลัง', '24 ขวด', true) + field('จำนวนสั่ง (ลัง)', '1', {input: true}) + btn('เพิ่มรายการ', {pri: true})}),
+      ['S เมื่อสแกนแล้วแสดงชื่อสินค้าและ Pack size สำหรับสั่งซื้อ โดยอ่านจาก Master Data ที่เก็บในเครื่อง', '! หน่วยและขนาดบรรจุในภาพเป็นข้อมูลสมมติ'])],
+    5: [
+      ADD('ช่องทาง Smart Order บนเว็บ', 'สร้างใบสั่งซื้อผ่าน Smart Order ใน vTec Cloud Inventory', 'อีกช่องทางหนึ่งที่ไม่ใช้ HHT',
+        () => page('สร้างเอกสารใบสั่งซื้อผ่าน Smart Order', tcard('ตรวจสอบรายการสินค้า', table(['สินค้า', 'จำนวนสั่ง', 'ผู้จัดส่ง'], [[P[0][1], 24, 'คลัง DC'], [P[1][1], 12, 'คลัง DC'], [P[2][1], 10, SUP], [P[1][1], 6, SUP2]], {num: [1]})) + right(btn('ยืนยันการสร้างใบสั่งซื้อ', {pri: true, hl: true})), {menu: 'การจัดการคลังสินค้า/จัดซื้อ > Smart Order'}),
+        ['U เลือกเมนูสร้างเอกสารใบสั่งซื้อผ่าน Smart Order ตรวจรายการ แล้วกดยืนยัน', 'S ส่งรายการเข้ากระบวนการ Auto Split PO เดียวกับช่องทาง HHT', 'D ผลของช่องทางนี้แสดง Popup สรุปบนหน้าจอ vTec Cloud Inventory'])],
+    7: [ADD('ส่งผลกลับ HHT', 'ทำรายการผ่าน HHT: ส่งผลสรุปกลับไปแสดงบนเครื่อง', 'แสดงเลขที่เอกสารทั้งหมดที่สร้าง',
+      () => hht({title: 'ผลการ Sync', body: ok('✓ สร้างใบสั่งซื้อ 3 ใบ', '') + line('03018PO11260001', 'คลัง DC', '2 รายการ') + line('03018PO11260002', 'Direct A', '1 รายการ') + line('03018PO11260003', 'Direct B', '1 รายการ')}),
+      ['S เมื่อ Sync จาก HHT สำเร็จ ส่งผลสรุปกลับไปแสดง Popup บนเครื่อง HHT พร้อมเลขที่ PO ทุกใบ', '! DSD ระบุให้แยก Prefix ตามประเภทผู้จัดส่ง แต่ตัวอย่างใช้รูปแบบเดียวกันทั้ง DC และ Direct ต้องยืนยัน'])]
+  });
+
+  gap('BR-06-03-02', {
+    0: [ADD('ค้นหาเอกสารและสถานะ', 'ค้นหาและเปิดเอกสารใบสั่งซื้อที่ต้องการส่ง', 'รายการแสดงสถานะเอกสารของสาขา',
+      () => page('เอกสารใบสั่งซื้อ', tcard('รายการเอกสารของสาขา', table(['เลขเอกสาร', 'ผู้ขาย', 'สถานะ', ''], [['ORD-SAMPLE-0001', SUP, tag('รอยืนยัน', 'amber'), btn('เปิดเอกสาร', {pri: true, hl: true})], ['ORD-SAMPLE-0000', SUP, tag('ผูกเลข PO แล้ว', 'green'), btn('เปิดเอกสาร')]])), {menu: 'การจัดการคลังสินค้า/จัดซื้อ > เอกสารใบสั่งซื้อ'}),
+      ['U ค้นหาและเปิดเอกสารที่ต้องการส่ง', 'S แสดงและอัปเดตสถานะเอกสารคำสั่งซื้อของสาขาตลอดกระบวนการ', '! ชื่อสถานะจริงยึดตามที่ระบบกำหนด ชื่อในภาพเป็นข้อสมมติ'])]
+  });
+
+  gap('BR-06-04-01', {
+    6: [ADD('เปิด GR รออนุมัติ', 'สาขาค้นหาและเปิด GR สถานะรอตรวจสอบ / รออนุมัติ', 'เมื่อสินค้าถูกจัดส่งถึงสาขา',
+      () => page('เอกสารการรับสินค้า', tcard('GR รอตรวจสอบ / รออนุมัติ', table(['GR', 'e-Invoice No.', 'Invoice / DN No.', 'PO No.', 'สถานะ', ''], [['GR-SAMPLE-0009', 'EINV-SAMPLE-001', 'DN-SAMPLE-009', 'PO-SAMPLE-0009', tag('Pending Approval', 'amber'), btn('เปิด', {pri: true, hl: true})]])), {menu: 'การจัดการคลังสินค้า/จัดซื้อ > เอกสารการรับสินค้า'}),
+      ['U ไปที่เมนูเอกสารการรับสินค้า แล้วค้นหาและเปิด GR ที่รออนุมัติ', 'S แสดงข้อมูลอ้างอิง e-Invoice และ PO ของเอกสาร'])],
+    7: [ADD('อนุมัติ GR จาก e-Invoice', 'อนุมัติ GR จาก e-Invoice: เพิ่มสต็อกและปิด PO', 'ใช้จำนวนตามบิลซึ่งแก้ไม่ได้',
+      () => page('ผลการอนุมัติ GR-SAMPLE-0009', ok('✓ GR = Approved / Completed · PO-SAMPLE-0009 = Closed / Completed', 'บันทึก Inventory Movement แล้ว') + tcard('Stock On Hand', stockRows([48, 24, 10])), {status: tag('Approved', 'green')}),
+      ['S เพิ่ม Stock On Hand ตามจำนวนใน GR บันทึก Inventory Movement ปรับ GR เป็น Approved / Completed และ PO เป็น Closed / Completed', 'D หากของจริงไม่ครบ สาขาต้องทำ Return Inventory สำหรับรายการที่ขาด'])]
+  });
+
+  gap('BR-06-04-03', {
+    1: [ADD('กรณีรับตรง', 'กรณีที่ 1: รับตรงตามเอกสาร บันทึกได้โดยไม่มีคำเตือน', 'ผลต่าง 0',
+      () => page('ใบรับสินค้า GR-SAMPLE-0002', ok('✓ จำนวนรับตรงตามเอกสาร', 'บันทึกได้ตามปกติ ไม่มี Popup เตือน') + tcard('รายการรับสินค้า', table(['สินค้า', 'ตามเอกสาร', 'รับจริง', 'ผลต่าง', '%'], [[P[0][1], 100, cell(100), 0, '0.00%']], {num: [1, 3, 4]}))),
+      ['S ถ้าจำนวนรับเท่ากับเอกสารอ้างอิง ไม่แสดง Warning และบันทึกได้ตามปกติ'])]
+  });
+
+  gap('BR-06-04-04', {
+    1: [ADD('กรณีข้อมูลตรง', 'ราคาและ VAT ตรงกับ PO: แสดงสถานะข้อมูลถูกต้อง', 'คำนวณยอดเงินตามปกติ',
+      () => page('ใบรับสินค้า GR-SAMPLE-0004', ok('✓ ราคาและ VAT ตรงกับ PO', 'ข้อมูลถูกต้อง ไม่ต้องระบุเหตุผล') + tcard('เปรียบเทียบราคาและภาษี', table(['สินค้า', 'ราคา PO', 'ราคา Invoice', 'VAT PO', 'VAT Invoice'], P.map(p => [p[1], money(p[3]), cell(money(p[3])), '7%', '7%']), {num: [1]}))),
+      ['S ราคาและ VAT ตรงกัน ให้แสดงสถานะว่าข้อมูลถูกต้อง และคำนวณยอดเงินตามปกติ', '! อัตรา VAT ในภาพเป็นข้อมูลสมมติ'])]
+  });
+
+  gap('BR-06-04-05', {
+    1: [ADD('หลายเอกสารรับเข้า', 'รวบรวมรายการรับเข้าที่อนุมัติแล้วทุกเอกสารของวัน', 'ต้นทุนแต่ละเอกสารต่างกันได้ (ตัวอย่างตาม DSD)',
+      () => page('รายการรับเข้าระหว่างวัน (ตัวอย่างการคำนวณ)', tcard('สินค้าตัวอย่าง · ต้นวัน 100 ชิ้น @ 10.00', table(['เอกสารรับ', 'จำนวน', 'ต้นทุน/หน่วย', 'มูลค่า'], [['PO-001', 100, '9.00', money(900)], ['PO-002', 200, '10.50', money(2100)], ['PO-003', 150, '11.00', money(1650)], ['<b>รวมรับเข้า</b>', 450, '', `<b>${money(4650)}</b>`]], {num: [1, 2, 3], hl: true}), '', '<b>WAC EOD = (1,000 + 4,650) ÷ (100 + 450) = 10.27</b>'), {sys: 'batch'}),
+      ['S เก็บเอกสารรับ, SKU, จำนวน, ต้นทุนต่อหน่วย และมูลค่า แล้วรวมทุกเอกสารที่อนุมัติของวันนั้น', 'D ตัวอย่างตาม DSD: 5,650 ÷ 550 = 10.2727 หรือประมาณ 10.27'])],
+    5: [ADD('สินค้าใหม่', 'สินค้าใหม่ไม่มีสต็อกต้นวัน: คำนวณจากรายการรับเข้า', 'WAC สิ้นวัน = มูลค่ารับเข้ารวม ÷ จำนวนรับเข้ารวม',
+      () => page('กรณีสินค้าใหม่', tcard('SKU ใหม่ (ตัวอย่าง)', table(['ต้นวัน', 'รับครั้งที่ 1', 'รับครั้งที่ 2', 'การคำนวณ', 'WAC EOD'], [[0, '10 @ 20.00', '30 @ 22.00', '(200 + 660) ÷ 40', '<b>21.50</b>']], {hl: true})), {sys: 'batch'}),
+      ['S ถ้า SKU รับเข้าครั้งแรกและไม่มีสต็อกต้นวัน ให้ WAC EOD = มูลค่ารับรวม ÷ จำนวนรับรวม', 'D ค่าที่ได้เป็น WAC BOD ของวันถัดไป'])]
+  });
+
+  gap('BR-06-05-01', {
+    8: [ADD('รายงานประวัติการคืน', 'ตรวจสอบประวัติการคืนสินค้าย้อนหลัง', 'เอกสาร ผู้จำหน่าย สินค้า จำนวน เหตุผล ผู้ทำรายการ วันเวลา',
+      () => page('ประวัติการคืนสินค้า', tcard('ประวัติ', table(['เอกสาร', 'ผู้จำหน่าย', 'สินค้า', 'จำนวนคืน', 'เหตุผล', 'ผู้ทำรายการ', 'วันที่/เวลา'], [['RTN-SAMPLE-0001', 'SUP-TEST-A', P[0][1], 2, 'Damaged', 'พนักงานตัวอย่าง', DATE + ' 10:20'], ['RTN-SAMPLE-0001', 'SUP-TEST-A', P[1][1], 1, 'Expired', 'พนักงานตัวอย่าง', DATE + ' 10:20'], ['RTN-SAMPLE-0001', 'SUP-TEST-A', P[2][1], 3, 'Wrong Item', 'พนักงานตัวอย่าง', DATE + ' 10:20']], {num: [3], hl: true})), {menu: 'รายงาน > ประวัติการคืนสินค้า'}),
+      ['S มีรายงานประวัติการคืน แสดงเอกสาร ผู้จำหน่าย สินค้า จำนวนคืน เหตุผล ผู้ทำรายการ และวันที่/เวลา', 'D ใช้ตรวจสอบย้อนหลัง'])]
+  });
+
+  gap('BR-06-05-02', {
+    6: [ADD('ยืนยันคืนและตัดต้นทุน', 'ยืนยันเอกสาร: ตัดสต็อกและมูลค่าสินค้าคงคลัง', 'บันทึก Cost Transaction พร้อมแหล่งที่มาต้นทุน',
+      () => page('ผลการยืนยัน RTN-SAMPLE-0002', ok('✓ ตัด Stock On Hand และมูลค่าสินค้าคงคลังแล้ว', 'Return Cost = 5 × 10.00 = 50.00 บาท') + tcard('Cost Transaction / Inventory Movement', table(['สินค้า', 'จำนวน', 'ต้นทุน/หน่วย', 'มูลค่า', 'Cost Source', 'WAC Date / GR No.'], [[P[0][1], -5, '10.00', '-50.00', 'Beginning of Day WAC', DATE]], {num: [1, 2, 3]})), {status: tag('ยืนยันแล้ว', 'green')}),
+      ['S Return Cost = Return Qty × Return Unit Cost แล้วลด Stock On Hand และมูลค่าสินค้าคงคลังของสาขา', 'D บันทึก Cost Source: ถ้าเป็น GR เก็บ GR No. และ Unit Cost ถ้าเป็น BOD WAC เก็บ WAC Date และ WAC Unit Cost', '! ขั้นที่มีผลต่อสต็อกให้สอดคล้องกับการอนุมัติใน BR-06-05-04'])]
+  });
+
+  const rn = (st, body, o = {}) => page('ใบคืนสินค้า RTN-SAMPLE-0001', body, Object.assign({status: st, menu: 'การจัดการคลังสินค้า/จัดซื้อ > เอกสารใบคืนสินค้า'}, o));
+  const rnItems = () => tcard('รายการคืน', table(['สินค้า', 'จำนวน', 'เหตุผล'], [[P[0][1], 2, 'Damaged'], [P[1][1], 1, 'Expired'], [P[2][1], 3, 'Wrong Item']], {num: [1]}));
+  gap('BR-06-05-04', {
+    0: [ADD('บันทึกร่าง', 'สร้างใบคืนสินค้าแล้วกดบันทึก: สถานะ Draft', 'ก่อนส่งขออนุมัติ',
+      () => rn(tag('กำลังสร้าง'), rnItems() + right(btn('บันทึก', {pri: true, hl: true})), {user: 'พนักงานสาขา'}),
+      ['U ระบุผู้จำหน่าย สินค้า จำนวน และเหตุผล แล้วกดบันทึก', 'S กำหนดสถานะเป็น Draft และยังส่งคืนหรือตัดสต็อกไม่ได้'])],
+    4: [ADD('Reject ต้องมีเหตุผล', 'กด Reject แล้วระบุเหตุผล', 'ระบบบันทึกเหตุผล',
+      () => rn(tag('Pending Approval', 'amber'), rnItems(), {user: 'ผู้จัดการสาขา', modal: modal('ไม่อนุมัติใบคืนสินค้า', field('เหตุผลที่ไม่อนุมัติ', 'จำนวนคืนไม่ตรงกับสินค้าจริง', {input: true}), btn('ยกเลิก') + btn('ยืนยัน Reject', {danger: true, hl: true}))}),
+      ['U ผู้จัดการกด Reject และระบุเหตุผล', 'S บันทึกเหตุผลและเปลี่ยนสถานะตามที่ระบบกำหนด (Draft หรือ Rejected)', '! DSD ยังไม่กำหนดว่าเลือกสถานะใด'])],
+    5: [ADD('กลับไปแก้ไข', 'พนักงานนำเอกสารที่ถูก Reject กลับไปแก้ไข', 'แก้แล้วส่งขออนุมัติใหม่ได้ตามสิทธิ์',
+      () => rn(tag('Rejected', 'red'), alertBox('red', 'เหตุผลที่ไม่อนุมัติ', 'จำนวนคืนไม่ตรงกับสินค้าจริง') + rnItems() + right(btn('นำกลับไปแก้ไข', {pri: true, hl: true})), {user: 'พนักงานสาขา'}),
+      ['U พนักงานเปิดเอกสาร ดูเหตุผล แล้วนำกลับไปแก้ไขตามสิทธิ์', 'S เมื่อแก้แล้วต้อง Submit for Approval ใหม่'])],
+    8: [
+      ADD('ยกเลิกเอกสาร', 'Cancel เอกสารตามสิทธิ์และเงื่อนไข', 'Draft / Pending Approval / Approved ยกเลิกได้',
+        () => rn(tag('Approved', 'blue'), rnItems() + right(btn('Cancel', {danger: true})), {user: 'ผู้จัดการสาขา', modal: modal('ยกเลิกใบคืนสินค้า', '<p>เอกสาร Approved ยกเลิกได้เมื่อยังไม่ประมวลผล EOD และยังไม่ปิดบัญชีประจำวันของสาขา</p><p>' + tag('ยังไม่ EOD', 'green') + ' ' + tag('ยังไม่ปิดบัญชี', 'green') + '</p>', btn('ปิด') + btn('ยืนยันยกเลิก', {danger: true, hl: true}), {color: 'amber'})}),
+        ['S ปุ่ม Cancel แสดงตามสิทธิ์และสถานะ: Draft, Pending Approval, Approved เปลี่ยนเป็น Cancelled ได้', 'S กรณี Approved ต้องทำก่อน EOD และก่อนปิดบัญชีประจำวันของสาขา', '! เงื่อนไขอ้างตาม BR-06-05-03 และเอกสารที่ Completed แล้วไม่อยู่ในเส้นทางยกเลิก']),
+      ADD('Approval Audit Log', 'ตรวจประวัติการอนุมัติ', 'ผู้อนุมัติ วันที่ เวลา และผลการอนุมัติ',
+        () => page('Approval Audit Log', tcard('ประวัติ (ตัวอย่างหลายเอกสาร)', table(['เอกสาร', 'การดำเนินการ', 'ผู้ดำเนินการ', 'วันที่/เวลา', 'ผล / เหตุผล'], [['RTN-SAMPLE-0001', 'Approve', 'ผู้จัดการตัวอย่าง', DATE + ' 11:05', tag('Approved', 'blue')], ['RTN-SAMPLE-0005', 'Reject', 'ผู้จัดการตัวอย่าง', DATE + ' 11:12', 'จำนวนคืนไม่ตรงกับสินค้าจริง']], {hl: true})), {menu: 'เอกสารใบคืนสินค้า > ประวัติการอนุมัติ'}),
+        ['D บันทึกผู้อนุมัติ วันที่ เวลา และผลการอนุมัติลง Approval Audit Log'])]
+  });
+
+  gap('BR-06-06-01', {
+    2: [ADD('ส่งขออนุมัติโอนออก', 'สต็อกพอ: ส่งใบโอนออกเข้าสู่การอนุมัติ', 'ผู้มีอำนาจจึงอนุมัติใน Step ถัดไป',
+      () => page('ใบโอนออก TO-SAMPLE-0001', card('ข้อมูลการโอน', fields([field('สาขาปลายทาง', BR2), field('ผลตรวจสต็อก', 'เพียงพอทุกรายการ')])) + right(btn('ส่งขออนุมัติ', {pri: true, hl: true})), {status: tag('ร่าง'), menu: 'การจัดการคลังสินค้า/จัดซื้อ > Transfer Out'}),
+      ['U พนักงานต้นทางเลือกสาขาปลายทาง สินค้า และจำนวน แล้วส่งขออนุมัติ', 'S ตรวจ Stock On Hand ก่อนส่ง ถ้าพอจึงเข้าสู่ Approval Workflow'])],
+    4: [ADD('รายการโอนเข้า', 'สาขาปลายทางเห็นรายการ Transfer In สถานะรอรับ', 'In-Transit / Pending Receipt ก่อนถึงกำหนด',
+      () => page('Transfer In', tcard('รายการที่ส่งมายังสาขา', table(['Reference', 'จากสาขา', 'วันที่อนุมัติโอนออก', 'ครบกำหนด', 'สถานะ', ''], [['TRF-SAMPLE-0001', BR, DATE, '30/11/2026', tag('In-Transit / Pending Receipt', 'blue'), btn('เปิดรับ', {pri: true, hl: true})]])), {who: BR2, menu: 'Transfer In'}),
+      ['S ส่ง Transfer Out ที่อนุมัติแล้วให้ปลายทางเรียกดูเป็น Transfer In', 'S ก่อนถึงกำหนดแสดง In-Transit / Pending Receipt', '! DSD ใช้ทั้งคำว่า “Approve” และ “In-Transit” กับสถานะต้นทางหลังอนุมัติ ต้องยืนยันชื่อสถานะ'])],
+    5: [ADD('ส่งขออนุมัติรับเข้า', 'ส่งใบรับโอนเข้าสู่การอนุมัติ', 'ผู้มีอำนาจจึงอนุมัติ Transfer In',
+      () => page('ใบรับโอน TI-SAMPLE-0001', tcard('จำนวนรับจริง', table(['สินค้า', 'โอน', 'รับจริง', 'หมายเหตุ'], [[P[0][1], 24, 24, '—'], [P[1][1], 12, 10, 'บรรจุภัณฑ์ขาด 2 ชิ้น']], {num: [1, 2]})) + right(btn('ส่งขออนุมัติรับเข้า', {pri: true, hl: true})), {who: BR2, status: tag('กำลังตรวจรับ', 'amber')}),
+      ['U ตรวจสินค้าจริง ระบุจำนวนรับ และหมายเหตุกรณีรับไม่ครบหรือผิดปกติ แล้วส่งอนุมัติ', 'S ยังไม่เพิ่มสต็อกจนกว่าจะอนุมัติ'])],
+    1: [ADD('Brand และ Shop', 'ตั้งค่าเริ่มต้นระดับ Brand และ Override ระดับ Shop', 'Override ได้ตามสิทธิ์',
+      () => page('Transfer Receiving Due Days', tcard('ค่าที่มีผลของแต่ละสาขา', table(['ระดับ', 'สาขา', 'ค่าที่ตั้ง (วัน)', 'ค่าที่มีผล', 'ผู้รับอีเมล'], [['Brand (ค่าเริ่มต้น)', 'ทุกสาขา', cell(3), 3, '—'], ['Shop: สืบทอด', BR, cell('ใช้ค่า Brand', {drop: true}), 3, 'branch-03018@example.com'], ['Shop: Override', BR2, cell(5, {hl: true}), 5, 'branch-test02@example.com']])), {sys: 'hq', who: 'สำนักงานใหญ่'}),
+      ['S กำหนดค่าเริ่มต้นระดับ Brand ถ่ายทอดไปสาขา และให้ Override ระดับ Shop ตามสิทธิ์', 'D ถ้าสาขา Override ให้ใช้ค่าของสาขา ไม่เช่นนั้นใช้ค่า Brand', '! จำนวนวันในภาพเป็นค่าตัวอย่าง'])],
+    10: [ADD('ประวัติสถานะ', 'ดูประวัติสถานะและการดำเนินการของเอกสารโอน', 'ตรวจย้อนหลังได้ตลอดเส้นทาง',
+      () => page('ประวัติเอกสาร TRF-SAMPLE-0001', tcard('ประวัติ', table(['วันที่/เวลา', 'การดำเนินการ', 'สาขา', 'ผู้ดำเนินการ'], [[DATE + ' 09:00', 'สร้างและส่งขออนุมัติโอนออก', BR, 'พนักงานตัวอย่าง'], [DATE + ' 09:20', 'อนุมัติโอนออก · ตัดสต็อกต้นทาง', BR, 'ผู้อนุมัติตัวอย่าง'], [DATE + ' 15:00', 'ส่งขออนุมัติรับเข้า', BR2, 'พนักงานตัวอย่าง'], [DATE + ' 15:10', 'อนุมัติรับเข้า · เพิ่มสต็อกปลายทาง', BR2, 'ผู้อนุมัติตัวอย่าง']], {hl: true}))),
+      ['D เก็บประวัติสถานะและการดำเนินการของเอกสาร Transfer ทุกขั้น'])]
+  });
+
+  gap('BR-06-07-01', {
+    1: [ADD('นับผ่าน HHT', 'บันทึกผลนับได้ทั้งผ่านระบบและ HHT Device', 'สแกนแล้วระบุจำนวนที่นับได้',
+      () => hht({title: 'ตรวจนับสต็อก · Store Count', body: scan(P[0][4]) + line(P[0][1], P[0][0]) + field('จำนวนที่นับได้', '96', {input: true}) + btn('บันทึกผลการตรวจนับ', {pri: true, hl: true})}),
+      ['U สแกนและบันทึกจำนวนที่นับได้บน HHT หรือบนระบบ', '! BR-06-07-01 ระบุให้แสดงยอดในระบบสำหรับการนับ ส่วน BR-06-07-03 กำหนด Blind Count สำหรับงานจาก HQ จึงต้องยืนยันขอบเขตการซ่อนยอด'])],
+    7: [ADD('Stock Movement / Cost Ledger', 'บันทึกการปรับจาก Audit Count เป็น Non-Sales Transaction', 'เก็บ Beginning WAC ที่ใช้',
+      () => page('Stock Movement / Cost Ledger', tcard('จาก Audit Count AC-SAMPLE-0001', table(['สินค้า', 'ประเภท', 'จำนวนปรับ', 'Beginning WAC', 'มูลค่าปรับ'], [[P[0][1], 'Non-Sales', -4, '10.00', '-40.00'], [P[1][1], 'Non-Sales', 2, '17.00', '34.00']], {num: [2, 3, 4], hl: true}), '', '<b>มูลค่าปรับรวม -6.00 บาท</b>'), {sys: 'batch'}),
+      ['S บันทึกรายการปรับเป็น Non-Sales Transaction ใช้ Beginning WAC เป็นต้นทุน', 'D เก็บ Beginning WAC ไว้ใน Stock Movement / Cost Ledger และเก็บประวัติการอนุมัติ'])]
+  });
+
+  gap('BR-06-07-03', {
+    2: [ADD('รายละเอียด Policy', 'กำหนดรอบ ช่วงวันที่ ประเภทการนับ และสถานะ Policy', 'ข้อมูลขั้นต่ำของ Counting Schedule',
+      () => page('รายละเอียด Counting Policy', card('Policy', fields([field('Brand', 'Brand ตัวอย่าง', {input: true, drop: true}), field('สาขา / กลุ่มสาขา', 'กลุ่มสาขา A', {input: true, drop: true}), field('Department / กลุ่มสินค้า', '3 รายการที่เลือก', {input: true}), field('รอบการตรวจนับ', 'ทุกเดือน', {input: true, drop: true}), field('วันที่เริ่มต้น', '01/12/2026', {input: true}), field('วันที่สิ้นสุด Policy', '31/12/2026', {input: true}), field('ประเภทการนับ', 'Store Count', {input: true, drop: true}), field('สถานะ Policy', 'เปิดใช้งาน', {input: true, drop: true})]), '', {hl: true}) + note('รอบที่เลือกได้ เช่น ทุกสัปดาห์ · ทุกวันจันทร์ · ทุกเดือน · กำหนดเฉพาะวันที่'), {sys: 'hq', who: 'สำนักงานใหญ่'}),
+      ['U กำหนด Brand, สาขาหรือกลุ่มสาขา, Department, รอบ, วันเริ่ม-สิ้นสุด, ประเภทการนับ และสถานะ Policy', 'S รองรับความถี่ตามหมวดสินค้า เช่น รายสัปดาห์ รายเดือน หรือกำหนดวันที่ และเปลี่ยน Mandatory Department ได้ทุกเดือน', 'D Publish แล้วส่ง Policy และ Counting Task ไปสาขา'])],
+    4: [ADD('รายการ Counting Task', 'สาขาดูรายการงานตรวจนับที่ได้รับจาก HQ', 'รอบ Department วันครบกำหนด รหัสงาน และสถานะ',
+      () => page('งานตรวจนับที่ได้รับมอบหมาย', tcard('Counting Task', table(['รหัส Task', 'รอบ', 'Department', 'ครบกำหนด', 'สถานะ', ''], [['TASK-SAMPLE-1226', '12/2026', 'เครื่องดื่ม · อาหารพร้อมทาน · ขนมขบเคี้ยว', '05/12/2026', tag('Not Started'), btn('เปิดงาน', {pri: true, hl: true})]])), {menu: 'การจัดการคลังสินค้า/จัดซื้อ > Counting Task'}),
+      ['S แสดงรายการ Counting Task และสร้าง Counting Checklist ตาม Department ที่ HQ กำหนด', 'D การแจ้งเตือนต้องมีรอบ, Department, วันครบกำหนด, รหัส Task และสถานะ'])],
+    7: [ADD('คำนวณผลต่าง', 'ระบบคำนวณ Variance จากผลที่ส่ง ด้วย Beginning WAC', 'แสดงหลังส่งผล ไม่แสดงบน HHT ระหว่างนับ',
+      () => page('ผลต่าง CNT-SAMPLE-1226', tcard('Variance (ข้อมูลตัวอย่าง)', table(['สินค้า', 'ในระบบ', 'นับได้', 'Variance', 'Beginning WAC', 'มูลค่าผลต่าง'], [[P[0][1], 50, 48, -2, '10.00', '-20.00'], [P[1][1], 30, 30, 0, '17.00', '0.00'], [P[2][1], 12, 12, 0, '35.00', '0.00']], {num: [1, 2, 3, 4, 5], hl: true})), {status: tag('Submitted', 'blue'), user: 'ผู้จัดการสาขา'}),
+      ['S หลังส่งผล คำนวณ Variance ตาม BR-06-07-01 โดยใช้ Beginning WAC', 'D ผู้มีอำนาจตรวจและอนุมัติตามประเภท Count แล้วส่งสถานะกลับ HQ'])],
+    9: [ADD('HQ ดูรายละเอียดสาขา', 'HQ เปิดดูผลการนับและผลต่างของสาขา', 'แยกตาม Brand สาขา Department และรอบเวลา',
+      () => page('รายละเอียดผลการนับ', card('ตัวกรอง', fields([field('Brand', 'Brand ตัวอย่าง', {input: true, drop: true}), field('สาขา', BR, {input: true, drop: true}), field('Department', 'ทุก Department', {input: true, drop: true}), field('รอบ', '12/2026', {input: true, drop: true})])) + tcard('ผลต่าง', table(['สินค้า', 'Department', 'นับได้', 'Variance', 'มูลค่าผลต่าง'], [[P[0][1], 'เครื่องดื่ม', 48, -2, '-20.00'], [P[1][1], 'เครื่องดื่ม', 30, 0, '0.00']], {num: [2, 3, 4], hl: true})), {sys: 'hq', who: 'สำนักงานใหญ่'}),
+      ['U HQ กรองตาม Brand, สาขา, Department และรอบเวลา แล้วเปิดดูรายละเอียด', 'D แสดงผลการนับและผลต่างของสาขา'])]
+  });
+
+  gap('BR-06-10-01', {
+    4: [ADD('คิวพิมพ์บน POS', 'เปิดรายการป้ายรอพิมพ์จากระบบ POS ได้โดยตรง', 'เลือกพิมพ์เฉพาะรายการหรือทั้งหมด',
+      () => page('รายการป้ายราคาปกติรอการพิมพ์', tcard('คิวจาก HQ', table(['เลือก', 'สินค้า', 'ราคาใหม่'], [[chk(true), P[0][1], '16.00'], [chk(false), P[1][1], '27.00'], [chk(false), P[2][1], '52.00']], {num: [2], hl: true}), '', btn('พิมพ์ที่เลือก') + ' ' + btn('พิมพ์ทั้งหมด', {pri: true})), {sys: 'pos', menu: 'การจัดการป้ายราคา > รายการรอการพิมพ์'}),
+      ['S หน้ารายการรอพิมพ์ต้องเปิดใช้ได้ทั้งบน POS และ Store Backoffice', 'D คิวเดียวกัน สถานะการพิมพ์ต้องตรงกันทั้งสองระบบ', '! การป้องกันการพิมพ์ซ้ำจากสองระบบพร้อมกันต้องกำหนด'])]
+  });
+
+  gap('BR-06-10-03', {
+    0: [ADD('จัดการแม่แบบ', 'จัดวาง Layout และผูกฟิลด์ข้อมูลลงแม่แบบ', 'สร้างหรือเลือกใช้แม่แบบ 3 ขนาด',
+      () => page('จัดทำแม่แบบป้ายราคาโปรโมชั่น', tcard('แม่แบบ', table(['ขนาด', 'ชื่อสินค้า', 'รหัสสินค้า', 'ราคาปกติ', 'ราคาโปรฯ', 'ระยะเวลา', 'ข้อความประชาสัมพันธ์', ''], ['3×2 นิ้ว', '5×8 นิ้ว', '8×10 นิ้ว'].map((z, i) => [z, chk(true), chk(true), chk(true), chk(true), chk(true), chk(true), btn('จัดวาง Layout', {hl: i === 0})])), btn('＋ สร้างแม่แบบ')), {sys: 'bo', menu: 'การจัดการป้ายราคา > แม่แบบป้ายราคาโปรโมชั่น'}),
+      ['U สร้างหรือแก้ไขแม่แบบของแต่ละขนาด จัด Layout และผูกฟิลด์', 'D ฟิลด์: ชื่อสินค้า, รหัสสินค้า, ราคาปกติ, ราคาโปรโมชั่น, ระยะเวลาโปรโมชั่น, ข้อความประชาสัมพันธ์', '! รายละเอียดเครื่องมือจัดวาง Layout ยังไม่ได้กำหนด ภาพนี้เป็นข้อเสนอ'])]
+  });
+
+  gap('BR-06-11-01', {
+    4: [ADD('ยอดแนะนำและร่างใบสั่ง', 'Smart Order: ดูสต็อกและยอดแนะนำ แล้วส่งร่างใบสั่งซื้อ', 'เดินสแกนที่ชั้นวาง',
+      () => hht({title: 'Smart Order', body: scan(P[0][4]) + line(P[0][1], P[0][0]) + line('สต็อกคงเหลือ', 'ขวด', 18) + line('ยอดแนะนำสั่งซื้อ', 'ตัวอย่าง', 31, true) + field('จำนวนสั่ง', '31', {input: true}), foot: btn('ยืนยันส่งร่างใบสั่งซื้อ', {pri: true})}),
+      ['S แสดงยอดสต็อกและยอดแนะนำสั่งซื้อของสินค้าที่สแกน', 'U ระบุจำนวนสั่ง แล้วยืนยันส่งร่างใบสั่งซื้อเข้า vTec Cloud Inventory', '! การแสดงสต็อกที่นี่ใช้กับการสั่งซื้อ ไม่ใช่การนับแบบ Blind Count'])],
+    0: [],
+    5: [ADD('รูปแบบการนับ', 'เลือกรอบการนับ: Cycle Count หรือ Full Count', 'นับรายวันหรือนับเต็มสาขา',
+      () => hht({title: 'เลือกรอบการนับ', body: line('Cycle Count', 'นับรายวัน', '›', true) + line('Full Count', 'นับเต็มสาขา', '›')}),
+      ['U เลือกรอบการนับก่อนสแกน', 'S รองรับ Cycle Count (รายวัน) และ Full Count (เต็มสาขา)'])],
+    7: [ADD('รับโอนเข้า', 'สแกนตรวจรับสินค้าโอนเข้า', 'เปิดรายการที่ส่งมายังสาขา',
+      () => hht({title: 'รับโอนเข้า', sub: BR2, body: tabs(['โอนออก', 'รับโอนเข้า'], 1) + field('เอกสารโอนเข้า', 'TRF-SAMPLE-0001', {input: true}) + scan('สแกนตรวจรับสินค้า') + line(P[0][1], 'โอน 12', 'รับ 12'), foot: btn('ยืนยันรับโอนเข้า', {pri: true, hl: true})}),
+      ['U เปิดรายการโอนเข้า สแกนตรวจรับ และยืนยัน', 'S ส่งผ่าน API ทันทีเมื่อยืนยัน และแสดงผลบันทึกสำเร็จบนเครื่อง', '! การอนุมัติและการเพิ่มสต็อกให้ยึด BR-06-06-01'])]
+  });
+})();
+
+/* แถบคำอธิบายการทำงานสำหรับ Dev: ใช้ร่วมกันทุกหัวข้อ */
+const DEV_KIND = {U: 'ผู้ใช้ทำ', S: 'ระบบประมวลผล', D: 'ข้อมูล / ผลลัพธ์', '!': 'รอยืนยัน / ข้อควรระวัง'};
+function devPanel(lines, tables) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = 0;
+  return `<section class="dev"><h4>คำอธิบายการทำงานสำหรับ Dev</h4><ul>${lines.map(l => {
+    const k = l[0], num = k === '!' ? '' : ++n;
+    return `<li class="k${k === '!' ? 'W' : k}"><i>${num || '!'}</i><b>${DEV_KIND[k]}</b><span>${esc(l[1])}</span></li>`;
+  }).join('')}</ul>${tables ? `<p>ตารางที่เกี่ยวข้องตามไฟล์ข้อกำหนด (ใช้กับทั้งหัวข้อ): ${esc(tables)}</p>` : ''}</section>`;
+}
+
+const DEV={"notes": {"1": [["U", "เปิดหน้าสร้างใบสั่งซื้อ แล้วเลือกผู้ขาย (Supplier)"], ["S", "ยังไม่ให้ดึงสินค้าจนกว่าจะเลือกผู้ขาย เพราะรายการสินค้าต้องกรองตามผู้ขาย"], ["D", "รหัสผู้ขายที่เลือกใช้เป็นเงื่อนไขค้นหาสินค้าใน Step ถัดไป"]], "2": [["U", "กดปุ่ม “เลือกสินค้า”"], ["S", "เปิด Popup ค้นหาสินค้า พร้อมส่งรหัสผู้ขายของเอกสารเป็นตัวกรอง"]], "3": [["U", "ค้นหาด้วยรหัส ชื่อ หรือบาร์โค้ด"], ["D", "ตารางเลือกสินค้าแสดงหน่วยสั่งซื้อที่กำหนดของสินค้าแต่ละรายการ"], ["S", "แสดงเฉพาะสินค้าที่ผูกกับผู้ขายที่เลือก และมี Checkbox ทุกแถว"], ["D", "ยังไม่มีการเลือก ปุ่มเพิ่มรายการต้องกดไม่ได้"]], "4": [["U", "ติ๊กเลือกหลายรายการ แล้วกดเพิ่มเข้า PO"], ["S", "เพิ่มทุกรายการที่ติ๊กลงตารางสินค้าของ PO ในครั้งเดียว"], ["D", "1 สินค้าที่เลือก = 1 บรรทัดใหม่ โดยยังไม่กำหนดหน่วยและจำนวน"]], "5": [["U", "เลือกหน่วยสั่งซื้อ (UOM) ของแต่ละบรรทัด และกรอกจำนวน"], ["S", "ให้เปลี่ยน UOM ได้รายบรรทัด โดยเลือกจากหน่วยของสินค้านั้น"], ["!", "อัตราแปลงหน่วยในภาพ (ลัง 24, แพ็ค 6) เป็นข้อมูลสมมติ"]], "6": [["U", "เพิ่มสินค้าเดิมอีกบรรทัด เลือกหน่วยที่ต่างจากเดิม แล้วกดบันทึก"], ["S", "อนุญาตรหัสสินค้าซ้ำใน PO เดียวกันได้ เมื่อหน่วยสั่งซื้อต่างกัน"], ["D", "คีย์ตรวจซ้ำคือ รหัสสินค้า + หน่วยสั่งซื้อ ภายในเอกสารเดียวกัน"]], "7": [["S", "ตอนบันทึก ตรวจ: มีรายการสินค้า, เลือกหน่วยแล้ว, จำนวนเป็นจำนวนเต็มบวก > 0, สินค้า+หน่วยไม่ซ้ำบรรทัด และข้อมูลรหัส ชื่อ ราคา/หน่วย ราคารวมครบ"], ["!", "DSD ข้อ 3 ของ vTec Cloud Inventory เขียนว่าไม่อนุญาตสินค้าเดิมหลายแถวต่างหน่วย ซึ่งขัดกับ Business Requirement และขั้นตอนข้อ 6 ของ DSD เอง ต้องยืนยัน"], ["S", "ถ้าไม่ผ่านข้อใด ห้ามบันทึก แสดง Popup พร้อมเลขบรรทัด และเน้นช่องที่ผิด"], ["U", "ปิด Popup แล้วกลับไปแก้ไข ข้อมูลที่กรอกไว้ต้องไม่หาย"], ["!", "การแสดงทุกข้อผิดพลาดพร้อมกันเป็นข้อสมมติของแบบ"]], "8": [["S", "ผ่านการตรวจแล้วบันทึกหัวเอกสารและรายการ โดยเก็บหน่วยสั่งซื้อรายบรรทัด"], ["D", "PO ใบเดียวมีสินค้าเดียวกันต่างหน่วยได้ (บรรทัด 1 และ 4)"]]}, "tables": "document, docdetail, products, productshop, vendors, unitlarge, unitsmall, unitratio"};
+const TOPIC_CODE="BR-06-01-02";
+/* แสดงทีละ Step: กดจุดที่มีกรอบสีม่วงเพื่อไปขั้นถัดไป */
+const topic = TOPICS.find(t => t.code === TOPIC_CODE);
+const N = topic.steps.length;
+let idx = 0;
+const params = new URLSearchParams(location.search);
+function show(i) {
+  idx = Math.max(0, Math.min(N - 1, i));
+  const s = topic.steps[idx];
+  document.getElementById('cap').innerHTML = `<b>Step ${idx + 1}/${N}</b><div><h3>${s.t}</h3><p>${[s.g, s.d].filter(Boolean).join(' · ')}</p></div>`;
+  document.getElementById('screen').innerHTML = s.s();
+  document.getElementById('dev').innerHTML = devPanel(s.dev || DEV.notes[s.o] || [], DEV.tables);
+  const pick = document.getElementById('pick'); if (pick) pick.value = idx;
+}
+document.getElementById('pick').innerHTML = topic.steps.map((s, i) => `<option value="${i}">${i + 1}. ${s.t}</option>`).join('');
+document.getElementById('pick').addEventListener('change', e => show(+e.target.value));
+document.addEventListener('click', e => {
+  if (e.target.id === 'prev') show(idx - 1);
+  else if (e.target.id === 'next' || e.target.closest('.hl')) show(idx + 1);
+});
+if (params.has('measure')) {
+  // ตรวจทุก Step และวัดความสูงสำหรับถ่ายภาพ
+  document.querySelector('.demo').remove();
+  document.fonts.ready.then(() => {
+    const out = topic.steps.map((s, i) => {
+      try {
+        show(i);
+        const sc = document.getElementById('screen'), ov = sc.querySelector('.ov .modal');
+        const dev = document.getElementById('dev').offsetHeight;
+        let h = document.getElementById('cap').offsetHeight + sc.offsetHeight + dev;
+        if (ov) h = Math.max(h, ov.getBoundingClientRect().bottom + scrollY + 24 + dev);
+        const wide = [...sc.querySelectorAll('.scroll')].some(x => x.scrollWidth > x.clientWidth + 1);
+        const text = sc.innerText;
+        return {h: Math.ceil(h), hl: sc.querySelectorAll('.hl').length, wide, junk: /undefined|NaN|\[object/.test(text)};
+      } catch (err) { return {error: String(err)}; }
+    });
+    document.body.setAttribute('data-measure', encodeURIComponent(JSON.stringify(out)));
+  });
+} else {
+  if (params.has('shot')) document.querySelector('.demo').remove();
+  const first = +(params.get('step') || 1) - 1;
+  if (params.has('shot')) show(first);
+  else { show(first); }
+}
+</script></body></html>
