@@ -4,6 +4,14 @@ body{margin:0;background:#eff8ff;color:#1f2d3d;font:14px/1.5 'IBM Plex Sans Thai
 button,select{font:inherit}
 .demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#111c28;color:#fff;padding:7px 16px;font-size:13px}
 .demo button,.demo select{background:#fff;color:#1f2d3d;border:0;border-radius:7px;padding:3px 10px;cursor:pointer;max-width:100%}
+.demo{position:sticky;top:0;z-index:1000}
+.demo #prev,.demo #next{font-size:16px;font-weight:700;line-height:1.4;min-height:42px;min-width:132px;padding:7px 22px;border-radius:10px;border:2px solid #ffb020;cursor:pointer}
+.demo #prev{background:#fff;color:#1f2d3d}
+.demo #next{background:#ffb020;color:#111b27;box-shadow:0 0 0 3px #ffb02055}
+.demo #prev:hover:not(:disabled){background:#fff1d1}
+.demo #next:hover:not(:disabled){background:#ffc453}
+.demo #prev:focus-visible,.demo #next:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.demo #prev:disabled,.demo #next:disabled{opacity:.35;cursor:default;box-shadow:none}
 .cap{display:flex;gap:14px;align-items:center;background:#1f2d3d;color:#fff;padding:10px 20px;min-height:72px;position:relative;z-index:20}
 .cap>b{background:#7c3aed;border-radius:10px;padding:4px 14px;font-size:20px;white-space:nowrap}
 .cap h3{margin:0;font-size:18px;font-weight:600}
@@ -834,6 +842,9 @@ function show(i) {
   document.getElementById('screen').innerHTML = s.s();
   document.getElementById('dev').innerHTML = devPanel(s.dev || DEV.notes[s.o] || [], DEV.tables);
   const pick = document.getElementById('pick'); if (pick) pick.value = idx;
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  if (prev) prev.disabled = idx === 0;
+  if (next) next.disabled = idx === N - 1;
 }
 document.getElementById('pick').innerHTML = topic.steps.map((s, i) => `<option value="${i}">${i + 1}. ${s.t}</option>`).join('');
 document.getElementById('pick').addEventListener('change', e => show(+e.target.value));

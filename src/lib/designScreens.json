@@ -170,7 +170,7 @@
  "BR-06-03-01": {
   "name": "BR-06-03-01 ระบบตารางเวลาการสั่งซื้อ (Schedule Order)",
   "mockup": "/designs/BR-06-03-01/mockup.html",
-  "version": 1795752221,
+  "version": 1795753228,
   "steps": [
    {
     "src": "/designs/BR-06-03-01/01-setup.png",
@@ -260,7 +260,7 @@
  "BR-06-03-03": {
   "name": "BR-06-03-03 แดชบอร์ดตรวจสอบสถานะการสั่งซื้อของสาขา (HQ Order Monitoring Dashboard)",
   "mockup": "/designs/BR-06-03-03/mockup.html",
-  "version": 1795752262,
+  "version": 1795753267,
   "steps": [
    {
     "src": "/designs/BR-06-03-03/01-permission.png",
@@ -323,7 +323,7 @@
  "BR-06-03-04": {
   "name": "BR-06-03-04 ระบบการส่งรายการสั่งซื้อซ้ำ (Re-submit Order Capability)",
   "mockup": "/designs/BR-06-03-04/mockup.html",
-  "version": 1795752295,
+  "version": 1795753300,
   "steps": [
    {
     "src": "/designs/BR-06-03-04/01-login-home.png",

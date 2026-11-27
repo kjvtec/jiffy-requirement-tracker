@@ -205,5 +205,111 @@ document.addEventListener('input',e=>{
 setInterval(()=>{if($('#clock'))$('#clock').textContent=hms()},1000);
 reset();render();
 </script>
+<!--step-player:start-->
+<style>.dev{background:#fff;border-top:4px solid #1f2d3d;padding:12px 20px 14px;font:14px/1.55 'IBM Plex Sans Thai',sans-serif;color:#1f2d3d}
+.dev h4{margin:0 0 8px;font-size:16px}
+.dev ul{list-style:none;margin:0;padding:0}
+.dev li{display:grid;grid-template-columns:24px 150px 1fr;gap:10px;align-items:start;padding:5px 0;border-bottom:1px solid #e6eef5}
+.dev li i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;background:#1f2d3d;color:#fff;display:grid;place-items:center;font-size:12px}
+.dev li b{font-size:13px;color:#46566a}
+.dev li.kW{background:#fff6dd;border-radius:6px;border-bottom-color:#fff}
+.dev li.kW i{background:#a86400}
+.dev li.kW b{color:#7a4a00}
+.dev p{margin:8px 0 0;font-size:12.5px;color:#5b7089}
+@media (max-width:700px){.dev li{grid-template-columns:24px 1fr}.dev li span{grid-column:2}}
+
+.sp-top{position:sticky;top:0;z-index:1000;font-family:'IBM Plex Sans Thai',sans-serif}
+.sp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#111b27;color:#fff;padding:6px 14px;font-size:13px}
+.sp-bar button,.sp-bar select{font:inherit;background:#fff;color:#1f2d3d;border:0;border-radius:7px;padding:3px 12px;cursor:pointer}
+.sp-bar select{min-width:0;max-width:100%;flex:0 1 420px}
+.sp-bar button:disabled{opacity:.4;cursor:default}
+.sp-bar button[data-sp=prev],.sp-bar button[data-sp=next]{font-size:16px;font-weight:700;line-height:1.4;min-height:42px;min-width:132px;padding:7px 22px;border-radius:10px;border:2px solid #ffb020;cursor:pointer}
+.sp-bar button[data-sp=prev]{background:#fff;color:#1f2d3d}
+.sp-bar button[data-sp=next]{background:#ffb020;color:#111b27;box-shadow:0 0 0 3px #ffb02055}
+.sp-bar button[data-sp=prev]:hover:not(:disabled){background:#fff1d1}
+.sp-bar button[data-sp=next]:hover:not(:disabled){background:#ffc453}
+.sp-bar button[data-sp=prev]:focus-visible,.sp-bar button[data-sp=next]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sp-bar button[data-sp=prev]:disabled,.sp-bar button[data-sp=next]:disabled{opacity:.35;cursor:default;box-shadow:none}
+.sp-cap{display:flex;gap:14px;align-items:center;background:#1f2d3d;color:#fff;padding:10px 20px}
+.sp-cap>b{background:#7c3aed;border-radius:10px;padding:4px 14px;font-size:20px;white-space:nowrap}
+.sp-cap h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.sp-cap p{margin:0;font-size:13px;opacity:.8}
+.sp-stage{position:relative;transform:translateZ(0)}
+.sp-stage .demo,.sp-stage .card:has(#sc){display:none}
+.sp-stage .shell{min-height:inherit}
+.sp-hl{outline:4px solid #7c3aed!important;outline-offset:2px;cursor:pointer}
+.sp-free{position:fixed;right:14px;bottom:14px;z-index:1000;font:600 13px 'IBM Plex Sans Thai',sans-serif;background:#7c3aed;color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 10px #0004}
+</style>
+<script>
+(()=>{
+/* แถบคำอธิบายการทำงานสำหรับ Dev: ใช้ร่วมกันทุกหัวข้อ */
+const DEV_KIND = {U: 'ผู้ใช้ทำ', S: 'ระบบประมวลผล', D: 'ข้อมูล / ผลลัพธ์', '!': 'รอยืนยัน / ข้อควรระวัง'};
+function devPanel(lines, tables) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = 0;
+  return `<section class="dev"><h4>คำอธิบายการทำงานสำหรับ Dev</h4><ul>${lines.map(l => {
+    const k = l[0], num = k === '!' ? '' : ++n;
+    return `<li class="k${k === '!' ? 'W' : k}"><i>${num || '!'}</i><b>${DEV_KIND[k]}</b><span>${esc(l[1])}</span></li>`;
+  }).join('')}</ul>${tables ? `<p>ตารางที่เกี่ยวข้องตามไฟล์ข้อกำหนด (ใช้กับทั้งหัวข้อ): ${esc(tables)}</p>` : ''}</section>`;
+}
+
+const TABLES="";
+const STEPS=[
+{t:"เข้าสู่ระบบ vTec Cloud Inventory",g:"1) สาขา · ข้อ 1-1 · หน้าหลังเข้าสู่ระบบ กดเมนู “การจัดการคลังสินค้า/จัดซื้อ”",h:560,hl:"#menu",dev:[["U", "เข้าสู่ระบบ vTec Cloud Inventory แล้วเลือกเมนูการจัดการคลังสินค้า/จัดซื้อ"]],run:()=>{}},
+{t:"เมนูการจัดการคลังสินค้า/จัดซื้อ > เอกสารใบสั่งซื้อ",g:"1) สาขา · ข้อ 1-2 · กด “เอกสารใบสั่งซื้อ”",h:560,hl:"#menupo",dev:[["U", "เลือก “เอกสารใบสั่งซื้อ”"], ["S", "แสดงเมนูตามสิทธิ์ผู้ใช้"]],run:()=>{fly=true;render();}},
+{t:"ค้นหาและเปิดใบสั่งซื้อที่อนุมัติแล้ว",g:"1) สาขา · ข้อ 1-3 · พิมพ์เลขเอกสาร แล้วกด “เปิดเอกสาร”",h:560,hl:"#polist [data-act=open]",dev:[["U", "ค้นหาและเปิดใบสั่งซื้อที่อนุมัติแล้วและต้องการแก้ไข"], ["S", "แสดงเลขเอกสาร ผู้จำหน่าย วันที่ และสถานะ"]],run:()=>{view='list';search='0001';render();}},
+{t:"กดปุ่ม “ปรับปรุงรายการและส่งซ้ำ”",g:"1) สาขา · ข้อ 1-4 · เอกสารเดิมสถานะ “อนุมัติแล้ว”",h:720,hl:"#resubmit",dev:[["S", "แสดงปุ่ม “ปรับปรุงรายการและส่งซ้ำ” กับเอกสารที่อนุมัติแล้ว"], ["!", "วิธีส่งซ้ำของใบที่ยังไม่อนุมัติ ไม่ได้กำหนดขั้นตอนไว้"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();}},
+{t:"ระบุเหตุผลการปรับปรุง แล้วกด “ยืนยัน”",g:"1) สาขา · ข้อ 1-4 · ต้องระบุเหตุผลก่อนดำเนินการต่อ",h:720,hl:".modal .btn.pri",dev:[["U", "ระบุเหตุผลการปรับปรุง แล้วกดยืนยัน"], ["S", "ไม่มีเหตุผลให้ดำเนินการต่อไม่ได้ และบันทึกเหตุผลไว้กับเอกสารใหม่"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';}},
+{t:"กรณีก่อนเวลาปิดรับ: ยกเลิกฉบับเดิม และสร้างฉบับใหม่อัตโนมัติ",g:"1) สาขา · ข้อ 1-5 · ดึงรายการสินค้าเดิมมาแสดง สถานะ “รอแก้ไข”",h:860,hl:"#banner",dev:[["S", "ดึงเวลาปัจจุบันเทียบ Cutoff ของรอบของผู้จำหน่ายรายนั้น ถ้ายังไม่ถึง: ยกเลิกใบเดิม สร้างใบใหม่ คัดลอกรายการ สถานะ “รอแก้ไข”"], ["D", "ใบใหม่เก็บเลขอ้างอิงใบเดิม · ควรทำเป็น Transaction เดียวและกันการกดซ้ำ"], ["!", "เวลาตรงกับ Cutoff พอดีถือว่าเกินเวลา (ข้อสมมติ)"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();}},
+{t:"กรณีเกินเวลาปิดรับ: ระบบปฏิเสธและแสดงป๊อปอัป",g:"1) สาขา · ข้อ 1-5 · อีกทางเลือกของข้อ 5 · จบการทำรายการ เอกสารเดิมไม่เปลี่ยนแปลง",h:720,hl:".modal",dev:[["S", "ถ้าเกิน Cutoff: ปฏิเสธ แสดง Popup ว่าเกินเวลาปิดรับของรอบนี้แล้ว ไม่อนุญาตให้แก้ไขหรือส่งซ้ำ"], ["D", "ใบเดิมไม่เปลี่ยน ไม่สร้างใบใหม่ และไม่เปลี่ยนตารางกลาง"]],run:()=>{setTime('12:15');view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();}},
+{t:"แก้ไขจำนวนสินค้าในเอกสารฉบับใหม่",g:"1) สาขา · ข้อ 1-6 · ช่องที่เปลี่ยนจะเน้นสี และเทียบกับจำนวนเดิม (ต่อจากกรณีก่อนเวลาปิดรับ)",h:860,hl:"#items",dev:[["U", "แก้จำนวนสินค้าในใบใหม่"], ["S", "เน้นช่องที่เปลี่ยนและแสดงจำนวนเดิมเทียบ · จำนวนต้องเป็นจำนวนเต็ม ≥ 0 และมีอย่างน้อย 1 รายการ > 0"], ["!", "การบังคับให้เปลี่ยนอย่างน้อย 1 รายการเป็นข้อสมมติ"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();document.querySelectorAll('.qty').forEach((e,i)=>{e.value=[30,10,8][i];e.dispatchEvent(new Event('input',{bubbles:true}))});}},
+{t:"กด “บันทึกและส่งอนุมัติ”",g:"1) สาขา · ข้อ 1-7 · ระบบตรวจเวลาอีกครั้งขณะกดส่ง",h:860,hl:"#send",dev:[["U", "กดบันทึกและส่งอนุมัติ"], ["S", "ตรวจ Cutoff ซ้ำ ถ้าเกินเวลาจะปฏิเสธการส่ง"], ["!", "ใบเดิมถูกยกเลิกแล้ว สาขาอาจไม่เหลือใบที่ใช้ได้ (ยืนยันให้คงแบบนี้ไว้ก่อน)"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();document.querySelectorAll('.qty').forEach((e,i)=>{e.value=[30,10,8][i];e.dispatchEvent(new Event('input',{bubbles:true}))});}},
+{t:"ส่วนงานประมวลผลข้อมูลกลาง: อัปเดตฉบับเดิมเป็น “ยกเลิก”",g:"2) ระบบกลาง · ข้อ 2-1, 2-2 · รับข้อมูลการยกเลิกทันทีที่ผ่านการตรวจเวลาในข้อ 1-5",h:620,hl:"#central tr[data-no=PO-SAMPLE-0001]",dev:[["S", "ระบบกลางรับข้อมูลการยกเลิก และอัปเดตสถานะใบเดิมในตารางจัดเตรียมข้อมูลกลางเป็น “ยกเลิก”"], ["D", "ใบที่ยกเลิกต้องไม่ถูกนำไปประมวลผล"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();view='central';render();}},
+{t:"บันทึกรายการสั่งซื้อฉบับใหม่ลงตารางจัดเตรียมข้อมูลกลาง",g:"2) ระบบกลาง · ข้อ 2-3 · รับข้อมูลเมื่อสาขาส่งอนุมัติ และใช้ฉบับล่าสุดในการประมวลผล",h:700,hl:"#central tr[data-no=PO-SAMPLE-0002]",dev:[["S", "บันทึกรายการชุดใหม่เข้าตารางกลาง และกำหนดเป็นฉบับล่าสุดสำหรับประมวลผล"], ["!", "สมมติว่าประมวลผลได้ขณะ “รออนุมัติ” ต้องยืนยันว่าต้องรออนุมัติก่อนหรือไม่"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();document.querySelectorAll('.qty').forEach((e,i)=>{e.value=[30,10,8][i];e.dispatchEvent(new Event('input',{bubbles:true}))});send();view='central';render();}},
+{t:"บันทึกและเสร็จสิ้นกระบวนการส่งรายการสั่งซื้อซ้ำ",g:"2) ระบบกลาง · ข้อ 2-4 · ตรวจผลได้จากบันทึกการประมวลผล",h:700,hl:"#done",dev:[["D", "กระบวนการเสร็จสิ้น ตรวจได้จากสถานะในตารางกลางและบันทึกการประมวลผล"]],run:()=>{view='doc';current='PO-SAMPLE-0001';render();reasonModal();$('#reason').value='สาขาขอปรับจำนวนสินค้าตามความต้องการล่าสุด';confirmResubmit();document.querySelectorAll('.qty').forEach((e,i)=>{e.value=[30,10,8][i];e.dispatchEvent(new Event('input',{bubbles:true}))});send();view='central';render();}}
+];
+const params=new URLSearchParams(location.search);
+const go=q=>{location.search=q};
+const el=(tag,cls,html)=>{const x=document.createElement(tag);x.className=cls;x.innerHTML=html;return x};
+if(params.has('free')){
+  const b=el('button','sp-free','ดูแบบทีละ Step');
+  b.type='button';b.addEventListener('click',()=>go('?step=1'));
+  document.body.appendChild(b);
+  return;
+}
+const N=STEPS.length,i=Math.max(0,Math.min(N-1,(parseInt(params.get('step'),10)||1)-1)),s=STEPS[i];
+const stage=el('div','sp-stage','');
+[...document.body.children].filter(x=>x.tagName!=='SCRIPT').forEach(x=>stage.appendChild(x));
+stage.style.minHeight=(s.h-72)+'px';
+const top=el('div','sp-top',`<nav class="sp-bar" aria-label="ดูทีละ Step"><span>แบบจำลอง: กดกรอบสีม่วงเพื่อไปต่อ</span>
+<button type="button" data-sp="prev">‹ ก่อนหน้า</button><select aria-label="เลือก Step">${STEPS.map((x,n)=>`<option value="${n+1}" ${n===i?'selected':''}>${n+1}. ${x.t}</option>`).join('')}</select>
+<button type="button" data-sp="next">ถัดไป ›</button><button type="button" data-sp="free">ทดลองใช้งานเอง</button></nav>
+<div class="sp-cap"><b>Step ${i+1}/${N}</b><div><h3>${s.t}</h3><p>${s.g}</p></div></div>`);
+top.querySelector('[data-sp=prev]').disabled=i===0;
+top.querySelector('[data-sp=next]').disabled=i===N-1;
+const dev=el('div','sp-dev',devPanel(s.dev,TABLES));
+document.body.prepend(top,stage);
+stage.after(dev);
+s.run();
+const mark=()=>{const x=stage.querySelector(s.hl);if(x&&!x.classList.contains('sp-hl'))x.classList.add('sp-hl')};
+mark();setInterval(mark,300);
+const next=()=>{if(i<N-1)go('?step='+(i+2))};
+top.addEventListener('change',e=>{if(e.target.tagName==='SELECT')go('?step='+e.target.value)});
+// ในโหมดทีละ Step หน้าจอเป็นภาพนิ่ง: กดได้เฉพาะแถบควบคุมและกรอบสีม่วง
+['click','change','input'].forEach(type=>window.addEventListener(type,e=>{
+  const bar=e.target.closest&&e.target.closest('.sp-top');
+  if(bar){
+    if(type!=='click')return;
+    const b=e.target.closest('[data-sp]');
+    if(b){const a=b.dataset.sp;if(a==='next')next();else if(a==='prev')go('?step='+i);else go('?free=1')}
+    e.stopImmediatePropagation();return;
+  }
+  e.stopImmediatePropagation();e.preventDefault();
+  if(type==='click'&&e.target.closest('.sp-hl'))next();
+},true));
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0)go('?step='+i)});
+})();
+</script>
+<!--step-player:end-->
 </body>
 </html>

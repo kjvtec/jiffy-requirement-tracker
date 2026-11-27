@@ -335,5 +335,113 @@ setInterval(()=>{
 },1000);
 render();
 </script>
+<!--step-player:start-->
+<style>.dev{background:#fff;border-top:4px solid #1f2d3d;padding:12px 20px 14px;font:14px/1.55 'IBM Plex Sans Thai',sans-serif;color:#1f2d3d}
+.dev h4{margin:0 0 8px;font-size:16px}
+.dev ul{list-style:none;margin:0;padding:0}
+.dev li{display:grid;grid-template-columns:24px 150px 1fr;gap:10px;align-items:start;padding:5px 0;border-bottom:1px solid #e6eef5}
+.dev li i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;background:#1f2d3d;color:#fff;display:grid;place-items:center;font-size:12px}
+.dev li b{font-size:13px;color:#46566a}
+.dev li.kW{background:#fff6dd;border-radius:6px;border-bottom-color:#fff}
+.dev li.kW i{background:#a86400}
+.dev li.kW b{color:#7a4a00}
+.dev p{margin:8px 0 0;font-size:12.5px;color:#5b7089}
+@media (max-width:700px){.dev li{grid-template-columns:24px 1fr}.dev li span{grid-column:2}}
+
+.sp-top{position:sticky;top:0;z-index:1000;font-family:'IBM Plex Sans Thai',sans-serif}
+.sp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#111b27;color:#fff;padding:6px 14px;font-size:13px}
+.sp-bar button,.sp-bar select{font:inherit;background:#fff;color:#1f2d3d;border:0;border-radius:7px;padding:3px 12px;cursor:pointer}
+.sp-bar select{min-width:0;max-width:100%;flex:0 1 420px}
+.sp-bar button:disabled{opacity:.4;cursor:default}
+.sp-bar button[data-sp=prev],.sp-bar button[data-sp=next]{font-size:16px;font-weight:700;line-height:1.4;min-height:42px;min-width:132px;padding:7px 22px;border-radius:10px;border:2px solid #ffb020;cursor:pointer}
+.sp-bar button[data-sp=prev]{background:#fff;color:#1f2d3d}
+.sp-bar button[data-sp=next]{background:#ffb020;color:#111b27;box-shadow:0 0 0 3px #ffb02055}
+.sp-bar button[data-sp=prev]:hover:not(:disabled){background:#fff1d1}
+.sp-bar button[data-sp=next]:hover:not(:disabled){background:#ffc453}
+.sp-bar button[data-sp=prev]:focus-visible,.sp-bar button[data-sp=next]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sp-bar button[data-sp=prev]:disabled,.sp-bar button[data-sp=next]:disabled{opacity:.35;cursor:default;box-shadow:none}
+.sp-cap{display:flex;gap:14px;align-items:center;background:#1f2d3d;color:#fff;padding:10px 20px}
+.sp-cap>b{background:#7c3aed;border-radius:10px;padding:4px 14px;font-size:20px;white-space:nowrap}
+.sp-cap h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.sp-cap p{margin:0;font-size:13px;opacity:.8}
+.sp-stage{position:relative;transform:translateZ(0)}
+.sp-stage .demo,.sp-stage .card:has(#sc){display:none}
+.sp-stage .shell{min-height:inherit}
+.sp-hl{outline:4px solid #7c3aed!important;outline-offset:2px;cursor:pointer}
+.sp-free{position:fixed;right:14px;bottom:14px;z-index:1000;font:600 13px 'IBM Plex Sans Thai',sans-serif;background:#7c3aed;color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 10px #0004}
+</style>
+<script>
+(()=>{
+/* แถบคำอธิบายการทำงานสำหรับ Dev: ใช้ร่วมกันทุกหัวข้อ */
+const DEV_KIND = {U: 'ผู้ใช้ทำ', S: 'ระบบประมวลผล', D: 'ข้อมูล / ผลลัพธ์', '!': 'รอยืนยัน / ข้อควรระวัง'};
+function devPanel(lines, tables) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = 0;
+  return `<section class="dev"><h4>คำอธิบายการทำงานสำหรับ Dev</h4><ul>${lines.map(l => {
+    const k = l[0], num = k === '!' ? '' : ++n;
+    return `<li class="k${k === '!' ? 'W' : k}"><i>${num || '!'}</i><b>${DEV_KIND[k]}</b><span>${esc(l[1])}</span></li>`;
+  }).join('')}</ul>${tables ? `<p>ตารางที่เกี่ยวข้องตามไฟล์ข้อกำหนด (ใช้กับทั้งหัวข้อ): ${esc(tables)}</p>` : ''}</section>`;
+}
+
+const TABLES="document, docdetail, shop_data, vendors, staffaccessshop";
+const STEPS=[
+{t:"กำหนดสิทธิ์ตามบทบาท และเกณฑ์แจ้งเตือนก่อนเวลาปิดรับ แล้วกด “บันทึกสิทธิ์”",g:"ตั้งค่าสิทธิ์ · ผู้ดูแลระบบ · เกณฑ์ตัวอย่าง: เสี่ยง ≤ 120 นาที, วิกฤต ≤ 30 นาที",h:720,hl:"[data-act=saveperm]",dev:[["U", "ผู้ดูแลระบบกำหนดสิทธิ์ตามบทบาท และเกณฑ์แจ้งเตือนก่อนเวลาปิดรับ"], ["S", "สิทธิ์ที่ตั้งมีผลกับเมนู ข้อมูล drill-down และการแสดงมูลค่า"], ["!", "หน้าตั้งค่าและเกณฑ์ 120/30 นาทีเป็นข้อเสนอ ไฟล์ระบุเพียงการแยกสิทธิ์ HQ กับสาขา (ตารางที่เกี่ยวข้องมี staffaccessshop)"]],run:()=>{role='admin';view='perm';render();}},
+{t:"เข้าระบบ: หน้าแรกเป็น Dashboard KPI การสั่งซื้อ",g:"หน้าแรก · สำนักงานใหญ่ · การ์ด KPI 8 ใบตามไฟล์ข้อกำหนด · ข้อมูลตัวอย่าง ณ 11:10 น.",h:900,hl:"#kpis",dev:[["S", "หน้าแรกของ HQ แสดง KPI 8 ค่า: Supplier, สาขาทั้งหมด, สาขาที่สั่งแล้ว, ยังไม่สั่ง, ใบสั่งซื้อ, สินค้ารวม, มูลค่ารวม, ค่าเฉลี่ยต่อสาขา"], ["D", "สั่งแล้ว = สาขาที่มีใบส่งแล้วอย่างน้อย 1 ใบ · ใบ/จำนวน/มูลค่านับเฉพาะใบที่ส่ง · ค่าเฉลี่ย = มูลค่ารวม ÷ สาขาที่สั่งแล้ว"], ["D", "การ์ด Supplier แสดงชื่อ Supplier ที่เลือกดู (Supplier Name ตาม DSD) ถ้าไม่เลือกแสดง “ทุก Supplier”"], ["!", "นิยามการนับข้างบนเป็นข้อสมมติ"]],run:()=>{role='hq';view='overview';render();}},
+{t:"กรองข้อมูลตาม Supplier, รอบวันที่สั่ง และเขตการขาย",g:"หน้าแรก · สำนักงานใหญ่ · ตัวอย่าง: SUP-TEST-A และเขตตัวอย่าง 1 · KPI คำนวณใหม่ตามตัวกรอง",h:900,hl:"#filters",dev:[["U", "กรองด้วย Supplier, รอบวันที่สั่ง และเขตการขาย (เลือกร่วมกันได้)"], ["S", "ใช้ตัวกรองชุดเดียวกับ KPI, สถานะ, รายชื่อสาขา และ drill-down ของ HQ · กรองสิทธิ์และข้อมูลที่ฝั่งเซิร์ฟเวอร์"], ["D", "เขตการขายกรองสาขา · Supplier กรองเอกสาร สาขาทั้งหมดจึงไม่ลดลง · รอบที่ปิดแล้วไม่นับถอยหลัง"], ["!", "สมมติว่าทุกสาขาต้องสั่งกับ Supplier ที่เลือก และชื่อเขต/Supplier เป็นข้อมูลสมมติ"]],run:()=>{role='hq';view='overview';render();fSup='SUP-TEST-A';fZone='เขตตัวอย่าง 1';render();}},
+{t:"กดการ์ด “สาขาที่ยังไม่ได้สั่ง” เพื่อดูรายชื่อ",g:"หน้าแรก · สำนักงานใหญ่ · การ์ดที่มีข้อความ “ดูรายชื่อสาขา” กดต่อไปหน้าติดตามสถานะได้",h:900,hl:".kpi[data-v=notordered]",dev:[["U", "คลิกการ์ดกลุ่มสถานะสาขา เช่น “สาขาที่ยังไม่ได้สั่ง”"], ["S", "เปิดหน้าติดตามพร้อมกรองรายชื่อ โดยคงตัวกรอง Supplier รอบวันที่ และเขต"]],run:()=>{role='hq';view='overview';render();}},
+{t:"หน้าติดตามสถานะแสดงเฉพาะสาขาที่ยังไม่ได้สั่ง",g:"ติดตามสถานะ · กด “ล้างตัวกรอง” เพื่อดูทุกสาขา",h:980,hl:"#clear",dev:[["S", "แสดงเฉพาะสาขาตามการ์ดที่เลือก และบอกชื่อตัวกรองที่ใช้อยู่"], ["U", "กด “ล้างตัวกรอง” ของรายชื่อเพื่อดูทุกสาขาภายใต้ตัวกรองด้านบน"]],run:()=>{role='hq';view='dash';render();filter='notordered';render();}},
+{t:"ดูจำนวนสาขาแยกตามสถานะ 4 กลุ่ม",g:"ติดตามสถานะ · ระบบจัดกลุ่มให้อัตโนมัติ กดกลุ่มเพื่อกรองรายชื่อสาขา",h:1240,hl:"#groups",dev:[["S", "จัดกลุ่ม: ส่งทันเวลา = ส่งเรียบร้อย · ส่งหลังเวลาหรือถึงเวลาแล้วยังไม่ส่ง = เลยกำหนด · มีร่าง/รออนุมัติ = อยู่ระหว่างจัดทำ · ไม่มีเอกสาร = ยังไม่เริ่ม"], ["!", "ไฟล์ระบุ 3 สถานะ แบบนี้คง 4 กลุ่มตามข้อความในแชต · กรณีเลือกทุก Supplier แล้วส่งบางรายยังต้องกำหนดกฎ"]],run:()=>{role='hq';view='dash';render();}},
+{t:"เฝ้าระวังสาขาเสี่ยงส่งไม่ทันเวลาปิดรับ",g:"ติดตามสถานะ · เปิดจากปุ่ม “ดูเฉพาะสาขาเสี่ยง” · สีส้ม = วิกฤต, สีเหลือง = เสี่ยง",h:860,hl:"#list",dev:[["S", "เตือนสาขาที่ยังไม่ส่ง: เหลือ ≤ 120 นาที = เสี่ยง, ≤ 30 นาที = วิกฤต เรียงตามความเร่งด่วน"], ["D", "ใช้เวลาปิดรับของสาขาเทียบเวลาเซิร์ฟเวอร์ และแสดงสีคู่กับไอคอนและข้อความ"]],run:()=>{role='hq';view='dash';render();filter='risk';render();}},
+{t:"เปิดดูรายการสินค้าในร่างใบสั่งซื้อของสาขา",g:"Drill-down · ดูได้อย่างเดียว ไม่แก้ไขเอกสารจากแดชบอร์ด",h:900,hl:".po",dev:[["U", "คลิกสาขาเพื่อ drill-down"], ["S", "แสดงร่างหรือใบสั่งซื้อพร้อม Supplier และรายการสินค้า แบบอ่านอย่างเดียว"]],run:()=>{role='hq';view='dash';render();drill='03018';tab='po';openPo=scoped().find(b=>b.code==='03018').pos[0].no;drawer();}},
+{t:"สลับแท็บ “ประวัติการทำรายการ”",g:"Drill-down · แสดงรายการของวันนี้ และประวัติการสั่งซื้อย้อนหลัง (ข้อมูลตัวอย่าง)",h:900,hl:"[data-act=tab][data-v=hist]",dev:[["S", "แสดงประวัติการทำรายการของสาขา"], ["!", "ประวัติย้อนหลังในภาพเป็นตัวอย่างคงที่ ไม่ได้เปลี่ยนตามตัวกรอง"]],run:()=>{role='hq';view='dash';render();drill='03018';tab='hist';openPo=scoped().find(b=>b.code==='03018').pos[0].no;drawer();}},
+{t:"ถึงเวลาปิดรับ 12:00 น. สถานะเปลี่ยนกลุ่มอัตโนมัติ",g:"เรียลไทม์ · สาขาที่ถึงเวลาปิดรับแต่ยังไม่ส่ง ย้ายไปกลุ่ม “เลยกำหนดเวลาหรือไม่ได้ส่ง”",h:1240,hl:"#groups",dev:[["S", "อัปเดตข้อมูลแบบเรียลไทม์ เมื่อถึงเวลาปิดรับ สาขาที่ยังไม่ส่งย้ายเป็นเลยกำหนดอัตโนมัติ"], ["!", "รอบการรีเฟรชหรือวิธี push ข้อมูลต้องกำหนด (mockup วาดใหม่เมื่อสถานะเปลี่ยนหรือทุก 30 วินาที)"]],run:()=>{base=at('12:00:05');lastSync=base;started=Date.now();role='hq';view='dash';render();}},
+{t:"ผู้ใช้สาขาเห็น Dashboard ของสาขาตนเองเท่านั้น",g:"หน้าแรก · ระดับสาขา · สาขา 03018 ณ 11:10 น. · กด “ดูใบสั่งซื้อของสาขา”",h:720,hl:"#todocs",dev:[["S", "ผู้ใช้ระดับสาขาเห็นสถานะและยอดของสาขาตนเองเท่านั้น ไม่มีตัวกรองข้ามสาขา"], ["D", "API ต้องไม่ส่งข้อมูลสาขาอื่นมาที่หน้าจอ"]],run:()=>{role='branch';view='overview';render();}},
+{t:"ดูใบสั่งซื้อของสาขาวันนี้ แล้วกด “ดูร่างและประวัติ”",g:"ระดับสาขา · ไม่แสดงข้อมูลของสาขาอื่น",h:620,hl:"#list [data-act=drill]",dev:[["S", "แสดงใบสั่งซื้อของสาขาตนเองในรอบวันนี้ พร้อม Supplier"], ["U", "สาขาคลิกเปิดเอกสารใบสั่งซื้อเพื่อสร้าง แก้ไข หรือส่งเข้าระบบได้"], ["!", "การให้สาขาเลือกดูรอบย้อนหลัง ยังไม่ได้ออกแบบ"]],run:()=>{role='branch';view='dash';render();}},
+{t:"สาขาเปิดดูร่างใบสั่งซื้อของตนเอง",g:"ระดับสาขา · เจาะลึกได้เฉพาะข้อมูลของสาขาตนเอง",h:900,hl:".po",dev:[["U", "สาขาเปิดดูร่างและประวัติของตนเอง"], ["S", "ตรวจว่ารหัสสาขาที่ขอตรงกับสิทธิ์ของผู้ใช้"]],run:()=>{role='branch';view='dash';render();drill='03018';tab='po';openPo=scoped().find(b=>b.code==='03018').pos[0].no;drawer();}},
+{t:"ผู้ที่ไม่มีสิทธิ์จะไม่เห็นเมนู และเปิดหน้าแดชบอร์ดไม่ได้",g:"ควบคุมสิทธิ์ · ตัวอย่างกรณีเปิดจากลิงก์โดยตรง",h:560,hl:"#app .alert",dev:[["S", "ผู้ไม่มีสิทธิ์ไม่เห็นเมนู และถ้าเรียกหน้าโดยตรงต้องถูกปฏิเสธ"], ["D", "ปฏิเสธที่ API ด้วย ไม่ใช่เพียงซ่อนเมนู"]],run:()=>{role='staff';view='dash';render();}}
+];
+const params=new URLSearchParams(location.search);
+const go=q=>{location.search=q};
+const el=(tag,cls,html)=>{const x=document.createElement(tag);x.className=cls;x.innerHTML=html;return x};
+if(params.has('free')){
+  const b=el('button','sp-free','ดูแบบทีละ Step');
+  b.type='button';b.addEventListener('click',()=>go('?step=1'));
+  document.body.appendChild(b);
+  return;
+}
+const N=STEPS.length,i=Math.max(0,Math.min(N-1,(parseInt(params.get('step'),10)||1)-1)),s=STEPS[i];
+const stage=el('div','sp-stage','');
+[...document.body.children].filter(x=>x.tagName!=='SCRIPT').forEach(x=>stage.appendChild(x));
+stage.style.minHeight=(s.h-72)+'px';
+const top=el('div','sp-top',`<nav class="sp-bar" aria-label="ดูทีละ Step"><span>แบบจำลอง: กดกรอบสีม่วงเพื่อไปต่อ</span>
+<button type="button" data-sp="prev">‹ ก่อนหน้า</button><select aria-label="เลือก Step">${STEPS.map((x,n)=>`<option value="${n+1}" ${n===i?'selected':''}>${n+1}. ${x.t}</option>`).join('')}</select>
+<button type="button" data-sp="next">ถัดไป ›</button><button type="button" data-sp="free">ทดลองใช้งานเอง</button></nav>
+<div class="sp-cap"><b>Step ${i+1}/${N}</b><div><h3>${s.t}</h3><p>${s.g}</p></div></div>`);
+top.querySelector('[data-sp=prev]').disabled=i===0;
+top.querySelector('[data-sp=next]').disabled=i===N-1;
+const dev=el('div','sp-dev',devPanel(s.dev,TABLES));
+document.body.prepend(top,stage);
+stage.after(dev);
+s.run();
+const mark=()=>{const x=stage.querySelector(s.hl);if(x&&!x.classList.contains('sp-hl'))x.classList.add('sp-hl')};
+mark();setInterval(mark,300);
+const next=()=>{if(i<N-1)go('?step='+(i+2))};
+top.addEventListener('change',e=>{if(e.target.tagName==='SELECT')go('?step='+e.target.value)});
+// ในโหมดทีละ Step หน้าจอเป็นภาพนิ่ง: กดได้เฉพาะแถบควบคุมและกรอบสีม่วง
+['click','change','input'].forEach(type=>window.addEventListener(type,e=>{
+  const bar=e.target.closest&&e.target.closest('.sp-top');
+  if(bar){
+    if(type!=='click')return;
+    const b=e.target.closest('[data-sp]');
+    if(b){const a=b.dataset.sp;if(a==='next')next();else if(a==='prev')go('?step='+i);else go('?free=1')}
+    e.stopImmediatePropagation();return;
+  }
+  e.stopImmediatePropagation();e.preventDefault();
+  if(type==='click'&&e.target.closest('.sp-hl'))next();
+},true));
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0)go('?step='+i)});
+})();
+</script>
+<!--step-player:end-->
 </body>
 </html>

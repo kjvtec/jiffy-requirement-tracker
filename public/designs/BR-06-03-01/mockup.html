@@ -338,5 +338,111 @@ setInterval(()=>{
 },1000);
 render();
 </script>
+<!--step-player:start-->
+<style>.dev{background:#fff;border-top:4px solid #1f2d3d;padding:12px 20px 14px;font:14px/1.55 'IBM Plex Sans Thai',sans-serif;color:#1f2d3d}
+.dev h4{margin:0 0 8px;font-size:16px}
+.dev ul{list-style:none;margin:0;padding:0}
+.dev li{display:grid;grid-template-columns:24px 150px 1fr;gap:10px;align-items:start;padding:5px 0;border-bottom:1px solid #e6eef5}
+.dev li i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;background:#1f2d3d;color:#fff;display:grid;place-items:center;font-size:12px}
+.dev li b{font-size:13px;color:#46566a}
+.dev li.kW{background:#fff6dd;border-radius:6px;border-bottom-color:#fff}
+.dev li.kW i{background:#a86400}
+.dev li.kW b{color:#7a4a00}
+.dev p{margin:8px 0 0;font-size:12.5px;color:#5b7089}
+@media (max-width:700px){.dev li{grid-template-columns:24px 1fr}.dev li span{grid-column:2}}
+
+.sp-top{position:sticky;top:0;z-index:1000;font-family:'IBM Plex Sans Thai',sans-serif}
+.sp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#111b27;color:#fff;padding:6px 14px;font-size:13px}
+.sp-bar button,.sp-bar select{font:inherit;background:#fff;color:#1f2d3d;border:0;border-radius:7px;padding:3px 12px;cursor:pointer}
+.sp-bar select{min-width:0;max-width:100%;flex:0 1 420px}
+.sp-bar button:disabled{opacity:.4;cursor:default}
+.sp-bar button[data-sp=prev],.sp-bar button[data-sp=next]{font-size:16px;font-weight:700;line-height:1.4;min-height:42px;min-width:132px;padding:7px 22px;border-radius:10px;border:2px solid #ffb020;cursor:pointer}
+.sp-bar button[data-sp=prev]{background:#fff;color:#1f2d3d}
+.sp-bar button[data-sp=next]{background:#ffb020;color:#111b27;box-shadow:0 0 0 3px #ffb02055}
+.sp-bar button[data-sp=prev]:hover:not(:disabled){background:#fff1d1}
+.sp-bar button[data-sp=next]:hover:not(:disabled){background:#ffc453}
+.sp-bar button[data-sp=prev]:focus-visible,.sp-bar button[data-sp=next]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sp-bar button[data-sp=prev]:disabled,.sp-bar button[data-sp=next]:disabled{opacity:.35;cursor:default;box-shadow:none}
+.sp-cap{display:flex;gap:14px;align-items:center;background:#1f2d3d;color:#fff;padding:10px 20px}
+.sp-cap>b{background:#7c3aed;border-radius:10px;padding:4px 14px;font-size:20px;white-space:nowrap}
+.sp-cap h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.sp-cap p{margin:0;font-size:13px;opacity:.8}
+.sp-stage{position:relative;transform:translateZ(0)}
+.sp-stage .demo,.sp-stage .card:has(#sc){display:none}
+.sp-stage .shell{min-height:inherit}
+.sp-hl{outline:4px solid #7c3aed!important;outline-offset:2px;cursor:pointer}
+.sp-free{position:fixed;right:14px;bottom:14px;z-index:1000;font:600 13px 'IBM Plex Sans Thai',sans-serif;background:#7c3aed;color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 10px #0004}
+</style>
+<script>
+(()=>{
+/* แถบคำอธิบายการทำงานสำหรับ Dev: ใช้ร่วมกันทุกหัวข้อ */
+const DEV_KIND = {U: 'ผู้ใช้ทำ', S: 'ระบบประมวลผล', D: 'ข้อมูล / ผลลัพธ์', '!': 'รอยืนยัน / ข้อควรระวัง'};
+function devPanel(lines, tables) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = 0;
+  return `<section class="dev"><h4>คำอธิบายการทำงานสำหรับ Dev</h4><ul>${lines.map(l => {
+    const k = l[0], num = k === '!' ? '' : ++n;
+    return `<li class="k${k === '!' ? 'W' : k}"><i>${num || '!'}</i><b>${DEV_KIND[k]}</b><span>${esc(l[1])}</span></li>`;
+  }).join('')}</ul>${tables ? `<p>ตารางที่เกี่ยวข้องตามไฟล์ข้อกำหนด (ใช้กับทั้งหัวข้อ): ${esc(tables)}</p>` : ''}</section>`;
+}
+
+const TABLES="vendors, document, docdetail, shop_data (+ ตารางใหม่ vendor_order_schedule)";
+const STEPS=[
+{t:"เปิดแท็บ “รอบสั่งซื้อ & จัดส่ง” แล้วกด “เพิ่มรอบ”",g:"ตั้งค่า · หน้าจัดการข้อมูลผู้จำหน่าย แสดงรอบที่ตั้งไว้แยกตามสาขา",h:900,hl:"[data-act=add]",dev:[["U", "เปิดข้อมูลผู้จำหน่าย แท็บ “รอบสั่งซื้อ & จัดส่ง” แล้วกด “เพิ่มรอบ”"], ["S", "แสดงรอบที่ตั้งไว้ แยกตามผู้จำหน่ายและสาขา พร้อมปฏิทินรายสัปดาห์"], ["D", "ตารางใหม่ตามไฟล์: vendor_order_schedule"]],run:()=>{}},
+{t:"เลือกสาขา วันสั่งซื้อ เวลาตัดรอบ วันและช่วงเวลาจัดส่ง แล้วกด “บันทึก”",g:"ตั้งค่า · ตัวอย่าง: เพิ่มรอบวันอังคาร ตัดรอบ 13:30 น. ของสาขา BK Srinakarin KM.10 (OB)",h:900,hl:"[data-act=save]",dev:[["U", "เลือกสาขา วันสั่งซื้อ เวลาตัดรอบ วันจัดส่ง และช่วงเวลาจัดส่ง แล้วบันทึก"], ["S", "ตรวจ: เลือกสาขาและวันอย่างน้อย 1, เวลารูปแบบ HH:MM, เวลาสิ้นสุดส่งหลังเวลาเริ่ม, ไม่มีรอบซ้ำวันเดียวกัน"], ["!", "กฎ 1 สาขาต่อ 1 วันสั่งมี 1 รอบ เป็นข้อสมมติ"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();}},
+{t:"ตรวจสอบรอบใหม่ในตารางและปฏิทินรายสัปดาห์",g:"ตั้งค่า · รอบที่บันทึกแล้วถูกนำไปใช้ตรวจตอนเปิดใบสั่งซื้อ",h:1010,hl:"#app tbody tr:nth-child(2)",dev:[["S", "รอบใหม่แสดงในตารางและปฏิทิน และใช้ตรวจตอนเปิดใบสั่งซื้อทันที"], ["!", "วันหยุด และช่วงวันที่เริ่มหรือสิ้นสุดของรอบ ยังไม่ได้ออกแบบ"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);}},
+{t:"เปิดใบสั่งซื้อ: ระบบกำหนดวันและช่วงเวลาจัดส่งให้อัตโนมัติ",g:"กรณีตรงรอบ · ตัวอย่าง: ศุกร์ 10:15 น. ก่อนเวลาตัดรอบ 12:00 น. จากนั้นกด “บันทึกเอกสาร”",h:900,hl:"[data-act=submit]",dev:[["S", "ตอนเปิด PO ตรวจเวลาเซิร์ฟเวอร์กับรอบของสาขา+ผู้จำหน่าย ถ้าเป็นวันสั่งและยังไม่ถึงเวลาตัดรอบ ถือว่าตรงรอบ"], ["S", "เติมวันจัดส่งและช่วงเวลาจัดส่งอัตโนมัติ พร้อมนับถอยหลัง"], ["!", "เวลาตรงกับเวลาตัดรอบพอดีถือว่าเกินรอบ (ข้อสมมติ)"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='ontime';scenStart=Date.now();openPO();}},
+{t:"บันทึกเอกสารสำเร็จ (จบกรณีตรงรอบ)",g:"กรณีตรงรอบ · ใบที่บันทึกถูกจัดเตรียมใน Data Staging View เช่นกัน",h:900,hl:".alert",dev:[["S", "ตรวจรอบอีกครั้งตอนบันทึก ถ้าตรงรอบให้บันทึกพร้อมกำหนดส่ง"], ["D", "PO ที่บันทึกทุกใบถูกจัดเตรียมใน Data Staging View ให้ Middleware / Ordering ดึงไปตัดรอบ"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='ontime';scenStart=Date.now();openPO();submit();}},
+{t:"เปิดใบสั่งซื้อ: ระบบแจ้งเตือน แล้วกด “สร้างเอกสารต่อ”",g:"กรณีเกินเวลาตัดรอบ · ตัวอย่าง: ศุกร์ 12:25 น. เกินเวลาตัดรอบ (กรณีไม่ใช่วันสั่งซื้อแจ้งเตือนในลักษณะเดียวกัน)",h:900,hl:".modal .btn.pri",dev:[["S", "เกินเวลาตัดรอบหรือไม่ใช่วันสั่ง: แสดง Popup พร้อมรอบถัดไปโดยประมาณ"], ["U", "กด “สร้างเอกสารต่อ”"], ["!", "ไฟล์ข้อกำหนดระบุให้ห้ามสร้าง PO แบบนี้ยังคงให้สร้างต่อตามที่ยืนยันให้คงไว้ก่อน"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='late';scenStart=Date.now();openPO();}},
+{t:"กรอกเอกสารต่อ แล้วกด “บันทึกเอกสาร”",g:"กรณีเกินเวลาตัดรอบ · วันและเวลาจัดส่งแสดงเป็นค่าคาดการณ์ รอ Middleware ประมวลผล",h:900,hl:"[data-act=submit]",dev:[["S", "เอกสารแสดงวันและเวลาจัดส่งเป็นค่าคาดการณ์ รอ Middleware ประมวลผล ยังไม่ใช่กำหนดส่งจริง"], ["U", "กด “บันทึกเอกสาร”"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='late';scenStart=Date.now();openPO();close_();}},
+{t:"ระบบตรวจรอบซ้ำตอนบันทึก แล้วกด “ยืนยันบันทึกเอกสาร”",g:"กรณีเกินเวลาตัดรอบ · ผลตรวจรอบยึดเวลาตอนบันทึก",h:900,hl:"[data-act=commit]",dev:[["S", "ตรวจรอบซ้ำด้วยเวลา ณ ตอนบันทึก และให้ผู้ใช้ยืนยันเมื่อผลยังนอกรอบ"], ["D", "ผลตรวจที่บันทึกยึดเวลาตอนบันทึก ไม่ใช่เวลาเปิดเอกสาร"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='late';scenStart=Date.now();openPO();close_();submit();}},
+{t:"บันทึกสำเร็จ และเพิ่มข้อมูลเข้า Data Staging View",g:"กรณีเกินเวลาตัดรอบ · เอกสารรอ Middleware ดึงข้อมูล",h:900,hl:".alert",dev:[["S", "บันทึกเอกสาร และเตรียมข้อมูลลง Data Staging View ในสถานะรอ Middleware ดึง"], ["!", "DSD กำหนดการตั้งค่าเฉพาะวันสั่งและวันจัดส่ง ส่วนเวลาตัดรอบและช่วงเวลาจัดส่งมาจากข้อความในแชต"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='late';scenStart=Date.now();openPO();close_();submit();commit();}},
+{t:"Middleware ดึงข้อมูลจาก Data Staging View ไปตัดรอบเข้ารอบถัดไป",g:"ส่งต่อ Middleware · หน้านี้เป็นตัวอย่างโครงสร้างข้อมูลสำหรับทีมพัฒนา ไม่ใช่หน้าจอของผู้ใช้สาขา",h:900,hl:"#app tbody tr:first-child",dev:[["S", "Middleware อ่าน View เพื่อประมวลผลตัดรอบเข้ารอบถัดไป"], ["D", "คอลัมน์ในภาพเป็นร่างเสนอ: อ้างอิง PO, ผู้จำหน่าย, สาขา, เวลาเปิด/ตรวจ, ผลตรวจ, เวลาตัดรอบ, รอบถัดไป, กำหนดส่งคาดการณ์"], ["!", "ชื่อ View ชนิดข้อมูล และวิธีบอกว่าดึงแล้ว ต้องตกลงกับทีม Middleware"]],run:()=>{ruleModal(null);const t=$('#grid tr[data-day="2"]');t.querySelector('.on').checked=true;t.querySelector('.cut').value='13:30';syncRows();saveRules(null);view='po';po.scenario='late';scenStart=Date.now();openPO();close_();submit();commit();view='staging';render();document.querySelector('#app table').style.zoom=.68;}},
+{t:"สาขาได้รับข่าวสารแจ้งเตือนในระบบ",g:"แจ้งเตือนออเดอร์ไม่ผ่านรอบ · เฉพาะคลัง DC (99001), Chill (99002), Xdock (99003)",h:720,hl:"#newsitem",dev:[["S", "ระบบ Ordering ส่งสถานะเมื่อออเดอร์ถูกตัดออกจากรอบหรือไม่ผ่านการ Process แล้วแสดงข่าวสารประชาสัมพันธ์ให้สาขา"], ["S", "แจ้งเฉพาะรอบสั่งของคลัง DC (99001), Chill (99002) และ Xdock (99003)"], ["!", "รูปแบบการรับสถานะจาก Ordering ข้อความ และชื่อสถานะในภาพยังเป็นข้อสมมติ"]],run:()=>{view='news';render();}},
+{t:"อีกช่องทาง: แจ้งเตือนสาขาทางอีเมล",g:"แจ้งเตือนออเดอร์ไม่ผ่านรอบ · ระบบ Ordering ส่งสถานะให้สาขา",h:720,hl:"#mailitem",dev:[["S", "ช่องทางอีเมลใช้แจ้งสถานะเดียวกันกับสาขาที่เกี่ยวข้อง"], ["!", "DSD ระบุ “ข่าวสารประชาสัมพันธ์ในระบบหรืออีเมล” ต้องยืนยันว่าส่งทั้งสองช่องทางหรือเลือกตั้งค่าได้ รวมถึงผู้รับของแต่ละสาขา"]],run:()=>{view='mail';render();}}
+];
+const params=new URLSearchParams(location.search);
+const go=q=>{location.search=q};
+const el=(tag,cls,html)=>{const x=document.createElement(tag);x.className=cls;x.innerHTML=html;return x};
+if(params.has('free')){
+  const b=el('button','sp-free','ดูแบบทีละ Step');
+  b.type='button';b.addEventListener('click',()=>go('?step=1'));
+  document.body.appendChild(b);
+  return;
+}
+const N=STEPS.length,i=Math.max(0,Math.min(N-1,(parseInt(params.get('step'),10)||1)-1)),s=STEPS[i];
+const stage=el('div','sp-stage','');
+[...document.body.children].filter(x=>x.tagName!=='SCRIPT').forEach(x=>stage.appendChild(x));
+stage.style.minHeight=(s.h-72)+'px';
+const top=el('div','sp-top',`<nav class="sp-bar" aria-label="ดูทีละ Step"><span>แบบจำลอง: กดกรอบสีม่วงเพื่อไปต่อ</span>
+<button type="button" data-sp="prev">‹ ก่อนหน้า</button><select aria-label="เลือก Step">${STEPS.map((x,n)=>`<option value="${n+1}" ${n===i?'selected':''}>${n+1}. ${x.t}</option>`).join('')}</select>
+<button type="button" data-sp="next">ถัดไป ›</button><button type="button" data-sp="free">ทดลองใช้งานเอง</button></nav>
+<div class="sp-cap"><b>Step ${i+1}/${N}</b><div><h3>${s.t}</h3><p>${s.g}</p></div></div>`);
+top.querySelector('[data-sp=prev]').disabled=i===0;
+top.querySelector('[data-sp=next]').disabled=i===N-1;
+const dev=el('div','sp-dev',devPanel(s.dev,TABLES));
+document.body.prepend(top,stage);
+stage.after(dev);
+s.run();
+const mark=()=>{const x=stage.querySelector(s.hl);if(x&&!x.classList.contains('sp-hl'))x.classList.add('sp-hl')};
+mark();setInterval(mark,300);
+const next=()=>{if(i<N-1)go('?step='+(i+2))};
+top.addEventListener('change',e=>{if(e.target.tagName==='SELECT')go('?step='+e.target.value)});
+// ในโหมดทีละ Step หน้าจอเป็นภาพนิ่ง: กดได้เฉพาะแถบควบคุมและกรอบสีม่วง
+['click','change','input'].forEach(type=>window.addEventListener(type,e=>{
+  const bar=e.target.closest&&e.target.closest('.sp-top');
+  if(bar){
+    if(type!=='click')return;
+    const b=e.target.closest('[data-sp]');
+    if(b){const a=b.dataset.sp;if(a==='next')next();else if(a==='prev')go('?step='+i);else go('?free=1')}
+    e.stopImmediatePropagation();return;
+  }
+  e.stopImmediatePropagation();e.preventDefault();
+  if(type==='click'&&e.target.closest('.sp-hl'))next();
+},true));
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0)go('?step='+i)});
+})();
+</script>
+<!--step-player:end-->
 </body>
 </html>
